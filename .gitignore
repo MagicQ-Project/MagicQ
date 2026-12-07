@@ -11,3 +11,12 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Python packaging and tool caches
+/dist/
+/wheelhouse/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

@@ -1,0 +1,22 @@
+# Ruff lint configuration. CI runs `ruff check` only; formatting is not enforced, so no
+# whole-tree reformat is ever needed. The target Python version is inferred from
+# requires-python in pyproject.toml.
+extend-exclude = ["third_party", "build*", "docs/_build", "docs/_doxygen"]
+line-length = 100
+
+[lint]
+select = [
+  "E4", "E7", "E9", # import placement, statements, syntax errors
+  "F",              # pyflakes: undefined names, unused imports and variables
+  "B",              # bugbear: likely bugs
+  "UP",             # syntax the supported Python versions make obsolete
+  "PIE", "PLE", "YTT",
+  "RUF100",         # unused noqa comments
+]
+
+[lint.per-file-ignores]
+# Archived research, benchmark and plotting scripts of the v0 release use a compact style.
+# They are checked for real errors (syntax, undefined names, unused imports) only.
+"applications/**" = ["E4", "E7", "B", "UP", "PIE"]
+"benchmarks/**" = ["E4", "E7", "B", "UP", "PIE"]
+"hpc/**" = ["E4", "E7", "B", "UP", "PIE"]

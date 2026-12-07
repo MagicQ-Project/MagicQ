@@ -1,16 +1,135 @@
+# Native C++ checks: the full build and CTest suite on three toolchains, an installed-package
+# consumer, the suite under AddressSanitizer + UndefinedBehaviorSanitizer, and a FetchContent
+# consumer built with the minimum CMake version from a git archive of the commit, under a
+# plain CMake parent and under a scikit-build parent.
 name: C++ verification
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+  CTEST_PARALLEL_LEVEL: 4
+
 jobs:
-  cpu:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+  native:
+    name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux GCC 14
+            os: ubuntu-24.04
+            cxx: g++-14
+          - name: Linux Clang 18
+            os: ubuntu-24.04
+            cxx: clang++-18
+          - name: macOS arm64 Apple Clang
+            os: macos-15
+            cxx: clang++
+    env:
+      CXX: ${{ matrix.cxx }}
     steps:
-      - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure
-      - run: cmake --install build --prefix "$PWD/stage"
-      - run: cmake -S tests/consumer -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/stage"
-      - run: cmake --build build-consumer && ./build-consumer/first_magic
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure (library, tests, examples, applications, benchmarks)
+        run: cmake --preset release
+      - name: Build
+        run: cmake --build --preset release
+      - name: Test
+        run: ctest --preset release
+      - name: Install
+        run: cmake --install build/release --prefix "$RUNNER_TEMP/magicq"
+      - name: Installed tree holds no programs
+        run: |
+          if [ -e "$RUNNER_TEMP/magicq/bin" ]; then
+            echo "::error::executables were installed"; ls -lR "$RUNNER_TEMP/magicq/bin"; exit 1
+          fi
+      - name: Build and test a consumer of the installed CMake package
+        run: |
+          cmake -S tests/consumer -B "$RUNNER_TEMP/consumer" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/magicq"
+          cmake --build "$RUNNER_TEMP/consumer"
+          ctest --test-dir "$RUNNER_TEMP/consumer" --output-on-failure --no-tests=error
+
+  sanitizers:
+    name: ASan + UBSan (Linux Clang 18)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CXX: clang++-18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Older ASan runtimes crash at start-up with the 32 bits of mmap randomization of recent
+      # kernels (actions/runner-images#9491); 28 bits is safe for every runtime.
+      - name: Limit mmap randomization for ASan
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
+      - name: Configure (all programs except benchmarks)
+        run: cmake --preset asan-ubsan
+      - name: Build
+        run: cmake --build --preset asan-ubsan
+      - name: Test (leak detection on, any report fails the test)
+        run: ctest --preset asan-ubsan
+
+  fetchcontent:
+    name: FetchContent consumer, ${{ matrix.parent }} parent (minimum CMake)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parent: CMake
+            skbuild: ""
+          # A Python package built by scikit-build-core that vendors MagicQ (SKBUILD is set).
+          - parent: scikit-build
+            skbuild: "1"
+    env:
+      PARENT_SKBUILD: ${{ matrix.skbuild }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the minimum CMake declared by CMakeLists.txt
+        run: |
+          minimum=$(sed -nE 's/^cmake_minimum_required\(VERSION ([0-9]+\.[0-9]+).*/\1/p' CMakeLists.txt)
+          python -m pip install "cmake==${minimum}.*"
+          cmake --version
+      - name: Archive the commit exactly as tracked
+        run: git archive --format=tar.gz --prefix=MagicQ/ -o "$RUNNER_TEMP/magicq.tar.gz" HEAD
+      - name: Configure (fails if MagicQ adds programs, modules or tests to the consumer)
+        run: |
+          cmake -S tests/fetchcontent -B "$RUNNER_TEMP/fetch" -DCMAKE_BUILD_TYPE=Release \
+            -DMAGICQ_SOURCE_ARCHIVE="$RUNNER_TEMP/magicq.tar.gz" ${PARENT_SKBUILD:+"-DSKBUILD=$PARENT_SKBUILD"}
+      - name: Build
+        run: cmake --build "$RUNNER_TEMP/fetch"
+      - name: Test (only the consumer's own test may run)
+        working-directory: ${{ runner.temp }}/fetch
+        run: |
+          ctest --output-on-failure
+          test "$(ctest -N | sed -nE 's/^Total Tests: ([0-9]+)$/\1/p')" = 1
+      - name: Install nothing into the parent's wheel
+        if: matrix.skbuild != ''
+        run: |
+          cmake --install "$RUNNER_TEMP/fetch" --prefix "$RUNNER_TEMP/parent-wheel"
+          if [ -n "$(find "$RUNNER_TEMP/parent-wheel" -type f 2>/dev/null)" ]; then
+            echo "::error::MagicQ installed files into the parent project"
+            find "$RUNNER_TEMP/parent-wheel" -type f; exit 1
+          fi

@@ -1,0 +1,75 @@
+name: Unexpected numerical result
+description: A value that disagrees with an analytic result, another implementation or a published figure.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Precise comparisons help us find the cause quickly. Please state exactly what you compared and how precise the reference is.
+  - type: textarea
+    id: quantity
+    attributes:
+      label: Quantity and input
+      description: The function or program (for example `moments(rho).witness2` or `magicq_ising`), its arguments, and the state, circuit or model you used.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducer
+      description: A short C++ program, Python script or command line that prints the value.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Values
+      description: The value MagicQ returns, printed with enough digits, and the value you expected.
+      placeholder: |
+        MagicQ:   0.4150374992788444
+        Expected: 0.41503749927884376 = log2(4/3)
+    validations:
+      required: true
+  - type: dropdown
+    id: reference
+    attributes:
+      label: Source of the expected value
+      options:
+        - Analytic result
+        - Another implementation (give its name and version below)
+        - Value read from a published figure (digitized)
+        - Published table or text
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: reference-details
+    attributes:
+      label: Reference details
+      description: The paper, equation or figure, or the other implementation and its version. For a digitized value, say how it was read and how precise it is.
+    validations:
+      required: true
+  - type: checkboxes
+    id: conventions
+    attributes:
+      label: Conventions checked
+      options:
+        - label: Units (bits or nats) and logarithm base match.
+        - label: Qubit order matches (in MagicQ, qubit 0 is the least significant bit).
+        - label: The noise parameter means the same thing (for depolarization, the weight of the maximally mixed state).
+        - label: For sampled or truncated results, I checked the seed, the sample count and the bond cap.
+  - type: input
+    id: version
+    attributes:
+      label: MagicQ version
+      description: "`magicq.__version__`, `magicq::version`, a release tag, or the output of `git rev-parse HEAD`."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and CPU, compiler, the Python and NumPy versions if relevant, and the worker count (`threads`) if you set one.
+    validations:
+      required: true

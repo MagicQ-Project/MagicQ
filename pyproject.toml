@@ -1,0 +1,71 @@
+[build-system]
+requires = ["scikit-build-core>=0.11", "nanobind>=2.4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "magicq"
+dynamic = ["version"]
+description = "Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND MPL-2.0 AND Apache-2.0"
+# MagicQ itself, and the notices of the Eigen headers compiled into the extension (Eigen is
+# MPL-2.0; Eigen/Core also includes the Apache-2.0 BFloat16 header).
+license-files = [
+  "LICENSE",
+  "third_party/eigen/COPYING.*",
+  "third_party/eigen/LICENSE",
+]
+authors = [{ name = "MagicQ contributors" }]
+keywords = ["quantum", "magic", "nonstabilizerness", "stabilizer", "tensor networks"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Typing :: Typed",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/MagicQ-Project/MagicQ"
+Issues = "https://github.com/MagicQ-Project/MagicQ/issues"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.version = ">=3.15"
+cmake.build-type = "Release"
+build-dir = "build/python-{wheel_tag}"
+# Only the package directory and what CMake installs (the extension and its stub) enter the
+# wheel: no C++ headers, libraries, test programs, examples or research data.
+wheel.packages = ["python/magicq"]
+wheel.exclude = ["**.cpp", "**.hpp", "**.csv"]
+# The sdist holds everything a rebuild needs; research data and cluster scripts stay out.
+sdist.exclude = [
+  ".github",
+  "applications/data",
+  "benchmarks/data",
+  "docs/data",
+  "hpc",
+  "build*",
+]
+
+[tool.scikit-build.cmake.define]
+MAGICQ_PYTHON = "ON"
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.regex"
+input = "include/magicq/version.hpp"
+regex = '''(?sm)^#define MAGICQ_VERSION_MAJOR (?P<major>\d+)$.*^#define MAGICQ_VERSION_MINOR (?P<minor>\d+)$.*^#define MAGICQ_VERSION_PATCH (?P<patch>\d+)$'''
+result = "{major}.{minor}.{patch}"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = ["-ra"]

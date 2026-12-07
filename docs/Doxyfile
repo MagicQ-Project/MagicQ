@@ -1,0 +1,48 @@
+# Doxygen 1.9.8 or later. Run from the repository root:
+#   doxygen docs/Doxyfile
+# Writes only XML, to docs/_doxygen/xml, which Sphinx reads through Breathe.
+# Settings not listed keep the Doxygen defaults.
+
+PROJECT_NAME          = MagicQ
+OUTPUT_DIRECTORY      = docs/_doxygen
+CREATE_SUBDIRS        = NO
+
+INPUT                 = include/magicq
+FILE_PATTERNS         = *.hpp
+RECURSIVE             = NO
+FULL_PATH_NAMES       = YES
+STRIP_FROM_PATH       = include
+STRIP_FROM_INC_PATH   = include
+
+# The headers are the public interface. Document every declaration in them,
+# including members without a comment, but not private members.
+EXTRACT_ALL           = YES
+EXTRACT_PRIVATE       = NO
+EXTRACT_STATIC        = YES
+EXTRACT_LOCAL_CLASSES = NO
+HIDE_FRIEND_COMPOUNDS = YES
+# A private tag type of MPO. Doxygen's XML keeps private members, which the
+# Sphinx pages skip through the :sections: option of each doxygenfile directive.
+EXCLUDE_SYMBOLS       = magicq::MPO::Verified
+HIDE_UNDOC_RELATIONS  = YES
+JAVADOC_AUTOBRIEF     = YES
+QT_AUTOBRIEF          = YES
+MARKDOWN_SUPPORT      = YES
+SORT_MEMBER_DOCS      = NO
+
+ENABLE_PREPROCESSING  = YES
+MACRO_EXPANSION       = NO
+SEARCH_INCLUDES       = YES
+INCLUDE_PATH          = include
+
+GENERATE_HTML         = NO
+GENERATE_LATEX        = NO
+GENERATE_XML          = YES
+XML_OUTPUT            = xml
+XML_PROGRAMLISTING    = NO
+
+QUIET                 = YES
+WARNINGS              = YES
+WARN_IF_UNDOCUMENTED  = NO
+WARN_IF_DOC_ERROR     = YES
+WARN_NO_PARAMDOC      = NO

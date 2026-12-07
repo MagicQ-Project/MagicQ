@@ -49,9 +49,13 @@ inline Complex iphase(unsigned power) {
 inline void probability(double p) {
     require(std::isfinite(p) && p >= 0 && p <= 1, "probability outside [0,1]");
 }
+inline void finite(const Complex *a, std::size_t size) {
+    for (std::size_t k = 0; k < size; ++k)
+        require(std::isfinite(a[k].real()) && std::isfinite(a[k].imag()),
+                "non-finite matrix or amplitude");
+}
 inline void finite(const Amplitudes &a) {
-    for (auto z : a)
-        require(std::isfinite(z.real()) && std::isfinite(z.imag()), "non-finite matrix or amplitude");
+    finite(a.data(), a.size());
 }
 void validate_kraus(std::size_t dimension, const std::vector<Amplitudes> &operators);
 void check_sites(unsigned n, const std::vector<unsigned> &sites);
@@ -83,6 +87,8 @@ struct Eigensystem {
     Matrix vectors;
 };
 Eigensystem eigen(unsigned n, const Amplitudes &row_major, bool vectors = true);
+// The same on borrowed row-major storage of `size` elements.
+Eigensystem eigen(unsigned n, const Complex *row_major, std::size_t size, bool vectors);
 double entropy_bits(const std::vector<double> &probabilities);
 double frob(const Matrix &m);
 } // namespace magicq::detail

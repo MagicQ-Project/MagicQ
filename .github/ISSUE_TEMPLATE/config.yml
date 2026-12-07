@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation (English)
+    url: https://magicq-project.github.io/MagicQ/en/index.html
+    about: Installation, quickstart, tutorials and the C++ and Python API reference.
+  - name: 文档（中文）
+    url: https://magicq-project.github.io/MagicQ/zh/index.html
+    about: 安装、快速入门、教程，以及 C++ 与 Python API 参考。
