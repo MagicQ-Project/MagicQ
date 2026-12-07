@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15)
+project(MagicQConsumer LANGUAGES CXX)
+find_package(MagicQ CONFIG REQUIRED)
+add_executable(first_magic main.cpp)
+target_link_libraries(first_magic PRIVATE MagicQ::magicq)

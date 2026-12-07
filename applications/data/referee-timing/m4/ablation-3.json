@@ -1,0 +1,35 @@
+{
+  "label": "Apple_M4",
+  "os": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "cpu": "arm",
+  "python": "3.14.2",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "qiskit": "2.3.0",
+    "rustworkx": "0.17.1",
+    "threadpoolctl": null
+  },
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.3.2)",
+  "linux_affinity": null,
+  "slurm_job_id": null,
+  "thread_limits": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "GOTO_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "RAYON_NUM_THREADS"
+  ],
+  "per_cell_threads": [
+    1,
+    4
+  ],
+  "timer": "steady_clock/perf_counter",
+  "input_dtype": "little-endian complex128",
+  "suite": "ablation",
+  "order_seed": 66388,
+  "rounds": 7
+}

@@ -1,0 +1,25 @@
+series,implementation,source_revision,raw_csv,notes
+Scalar fourth moment,paired XOR-FWHT and native tuning,07c64ce,cpu03-m4-ablation.csv,One and four workers with all selectable scalar kernels
+Scalar fourth moment,paired XOR-FWHT and native tuning,07c64ce,cpu03-amd-ablation.csv,One and four workers with all selectable scalar kernels
+Scalar external,paired XOR-FWHT and independent NumPy/Qiskit,07c64ce,cpu03-m4-external.csv,See matching JSON for build and package versions
+Scalar external,paired XOR-FWHT and independent NumPy/Qiskit,07c64ce,cpu03-amd-external.csv,See matching JSON for build and package versions
+Native MPS,canonical center with SVD gauge moves,07c64ce,mps-gauge-svd-m4-03.csv,Full circuit through formation of dense left block
+Native MPS,QR/LQ gauge moves,b214641,mps-gauge-qr-m4-03.csv,Same eight circuit files as shown by input_sha256
+Native MPS,divide-and-conquer threshold,17973be,mps-schmidt-bdc-m4-03.csv,Full native MPS driver and Aer comparator
+Native MPS,contiguous one-site gates,3f5de27,cpu03-m4-mps.csv,Includes tagged v0.2.0 comparison on selected smaller sizes
+Native MPS,contiguous one-site gates,81cbf32,cpu03-amd-mps.csv,Pre-release CPU validation including run through the native Aer MPS
+Native MPS,article release,057a7ca,cpu03-amd-mps-release.csv,Includes the gate and Schmidt teaching interfaces
+Native MPS,article release,057a7ca,cpu03-m4-mps-release.csv,Also repeats v0.2.0 on four smaller cells in the same run
+Mixed MPO prefixes,ordered_loops,81cbf32,cpu03-m4-prefix.csv,Identical driver linked to the earlier library
+Mixed MPO prefixes,rotating_gemm,43ccd20,cpu03-m4-prefix.csv,Intermediate contraction order
+Mixed MPO prefixes,fused_gemm,27cb967,cpu03-m4-prefix.csv,Final per-site accumulation
+Mixed MPO prefixes,ordered_loops,81cbf32,cpu03-amd-prefix.csv,Identical driver linked to the earlier installed library
+Mixed MPO prefixes,fused_gemm,27cb967,cpu03-amd-prefix.csv,Before and after on a pinned CPU in the same allocation
+
+Qutrit state processing,streamed radix-three transforms and blocked density validation,7a1fd10,cpu03-m4-qutrit.csv,Scalar and blocked Cholesky results are distinguished in the paper
+Qutrit state processing,streamed radix-three transforms and blocked density validation,7a1fd10,cpu03-amd-qutrit.csv,Paired amplitudes and density of the same deterministic input
+Specialist external SRE,HadaMAG 68309e74b567c0ee71b80655153c09121c6dfd4e vs MagicQ,619bd15,cpu03-hadamag-summary.csv,Default upstream backend on each architecture recorded in JSON
+Fresh external sweeps,"Dense workloads, specialist SRE, shallow and deep Qiskit Aer",9bdc37b,cpu03-referee-ranges.csv,Seven repeats per cell per sweep except three for extended 14- and 16-qubit NumPy XOR
+Internal timing sweeps,Scalar kernel variants and matched release representations,d99541a,cpu03-referee-internal-ranges.csv,Two extra sweeps for qutrit density versus amplitudes and ordered versus fused prefix contractions; dense variants are in cpu03-referee-ranges.csv
+Measured bond costs,Pauli sampling and full mixed-prefix contraction,9bdc37b,cpu03-referee-bond-cost.csv,Three fresh processes per cell at fixed 24 sites; peak RSS is process-wide
+Literal truncated dense replay,NumPy global Schmidt projection in file order,d99541a,referee-truncation-m4-03.csv,An independent accuracy diagnostic; counterpart ends in amd-03.csv

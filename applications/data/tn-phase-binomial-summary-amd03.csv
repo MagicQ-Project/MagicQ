@@ -1,0 +1,2 @@
+n,crossing_pairs,centre_bond,discarded,shots,seed,lower_tail_through,upper_tail_from,min_expected_count,pearson_chi2,df,asymptotic_p,max_integer_residual
+60,7,128,5.930694448181139e-30,10000,21033,19,41,31.088013296633353,30.65915189630152,22,0.1033038736137515,8.710543397683068e-11

@@ -1,0 +1,25 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "python": "3.14.2",
+  "cpu": "Apple M4",
+  "hadamag": "HadaMAG 0.1.0 / Julia 1.12.4 / BACKEND_JULIA",
+  "qubits": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "worker_counts": [
+    1,
+    4
+  ],
+  "repeats": 7,
+  "order_seed": 65339,
+  "slurm_job_id": null,
+  "upstream_commit": "68309e74b567c0ee71b80655153c09121c6dfd4e",
+  "julia_manifest_sha256": "a97a75cc5717ebd12ac75da91868e7550dbbdc8149c54d7a848859df3e4c9bf0",
+  "native_sha256": "303bb34c55764c3ef1f1946e53195ccfb64e3fa2c5769cce1ead2c23134c423d",
+  "timer": "steady_clock or time_ns, per complete warmed M2 call"
+}

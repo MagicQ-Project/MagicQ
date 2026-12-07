@@ -1,0 +1,25 @@
+{
+  "platform": "Linux-3.10.0-1160.el7.nosig.x86_64-x86_64-with-glibc2.17",
+  "python": "3.10.12",
+  "cpu": "AMD EPYC 7H12 64-Core Processor",
+  "hadamag": "HadaMAG 0.1.0 / Julia 1.12.4 / BACKEND_JLL",
+  "qubits": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "worker_counts": [
+    1,
+    4
+  ],
+  "repeats": 7,
+  "order_seed": 65339,
+  "slurm_job_id": "2063760",
+  "upstream_commit": "68309e74b567c0ee71b80655153c09121c6dfd4e",
+  "julia_manifest_sha256": "a97a75cc5717ebd12ac75da91868e7550dbbdc8149c54d7a848859df3e4c9bf0",
+  "native_sha256": "588b40b4e7964072365c3fc05f18d3fed9ea448adb48fa56481fd661be1045ea",
+  "timer": "steady_clock or time_ns, per complete warmed M2 call"
+}

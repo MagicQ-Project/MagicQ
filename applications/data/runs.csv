@@ -1,0 +1,10 @@
+study,slurm_job_id,allocated_cores,elapsed_seconds,cpu,compiler,slurm_state,exit_code,allocated_core_hours
+small validation and build,2057176,4,44,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,0.04888889
+Li two-copy 48-site main and bond checks,2057180,32,878,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,7.80444444
+Xiao periodic full periods,2057181,48,872,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,11.62666667
+Liu 20-site Gaussian draws,2057182,8,13,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,0.02888889
+Xiao periodic odd sublayers,2057187,32,371,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,3.29777778
+Xiao matched open boundary,2057280,48,675,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,9.0
+release build tests and installed consumer,2057282,4,45,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,0.05
+final XOR enumeration release regression,2057285,4,13,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,0.01444444
+finite-ring tutorial and complete release verification,2057303,4,14,AMD EPYC 7H12,GCC 13.2,COMPLETED,0:0,0.01555556

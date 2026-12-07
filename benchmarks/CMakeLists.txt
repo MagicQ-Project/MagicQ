@@ -1,0 +1,13 @@
+function(magicq_benchmark target source)
+  add_executable(${target} ${source})
+  target_link_libraries(${target} PRIVATE MagicQ::magicq)
+endfunction()
+
+magicq_benchmark(magicq_bench cpu.cpp)
+magicq_benchmark(magicq_kernels kernels.cpp)
+magicq_benchmark(magicq_mixed_prefix_bench mixed_prefix.cpp)
+magicq_benchmark(magicq_mps_bench mps.cpp)
+magicq_benchmark(magicq_network_bench networks.cpp)
+magicq_benchmark(magicq_qutrit_bench qutrit.cpp)
+magicq_benchmark(magicq_scalar_bench scalar.cpp)
+target_include_directories(magicq_scalar_bench PRIVATE "${PROJECT_SOURCE_DIR}/src")

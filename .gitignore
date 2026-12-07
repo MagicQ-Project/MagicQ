@@ -1,0 +1,13 @@
+/build*/
+/install/
+/stage/
+/_site/
+/results/
+/paper/
+/latexmkrc
+/*-paper.pdf
+/*-paper-source.zip
+/*-source.tar.gz
+__pycache__/
+*.py[cod]
+.DS_Store

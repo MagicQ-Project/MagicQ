@@ -1,0 +1,40 @@
+{
+  "label": "AMD_EPYC_7H12",
+  "os": "Linux-3.10.0-1160.el7.nosig.x86_64-x86_64-with-glibc2.17",
+  "cpu": "AMD EPYC 7H12 64-Core Processor",
+  "python": "3.10.12",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "qiskit": "2.3.0",
+    "rustworkx": "0.17.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "compiler": "g++ (GCC) 13.2.0",
+  "linux_affinity": [
+    57,
+    58,
+    59,
+    60
+  ],
+  "slurm_job_id": "2058466",
+  "thread_limits": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "GOTO_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "RAYON_NUM_THREADS"
+  ],
+  "per_cell_threads": [
+    1,
+    4
+  ],
+  "timer": "steady_clock/perf_counter",
+  "input_dtype": "little-endian complex128",
+  "suite": "external",
+  "order_seed": 66388,
+  "rounds": 7
+}

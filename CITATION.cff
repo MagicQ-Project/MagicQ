@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "MagicQ"
+message: "Please cite MagicQ and identify the software version used in your calculations."
+type: software
+version: "v0"
+date-released: 2026-12-07
+repository-code: "https://github.com/MagicQ-Project/MagicQ"
+url: "https://github.com/MagicQ-Project/MagicQ/releases/tag/v0"
+authors:
+  - name: "MagicQ contributors"
+license: MIT
