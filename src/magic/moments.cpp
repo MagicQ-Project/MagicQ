@@ -80,11 +80,20 @@ template <class Input> Moments reference(const Input &s) {
 }
 } // namespace
 
-Moments moments(const State &s, unsigned t) {
+namespace detail {
+Moments moments(const StateView &s, unsigned t) {
     return fast(s, t);
 }
-Moments moments(const Density &s, unsigned t) {
+Moments moments(const DensityView &s, unsigned t) {
     return fast(s, t);
+}
+} // namespace detail
+
+Moments moments(const State &s, unsigned t) {
+    return detail::moments(view(s), t);
+}
+Moments moments(const Density &s, unsigned t) {
+    return detail::moments(view(s), t);
 }
 Moments reference_moments(const State &s) {
     return reference(s);

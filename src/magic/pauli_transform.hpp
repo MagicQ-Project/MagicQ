@@ -2,6 +2,7 @@
 
 #include <magicq/magic.hpp>
 #include "core/detail.hpp"
+#include "core/views.hpp"
 
 namespace magicq::detail {
 // Walsh transforms of XOR diagonals: Huang, Li, Lee & Zhong,
@@ -12,6 +13,12 @@ inline Complex diagonal(const State &s, std::size_t b, std::size_t x) {
 }
 inline Complex diagonal(const Density &s, std::size_t b, std::size_t x) {
     return s.elements()[b * s.dimension() + (b ^ x)];
+}
+inline Complex diagonal(const StateView &s, std::size_t b, std::size_t x) {
+    return s.data[b] * std::conj(s.data[b ^ x]);
+}
+inline Complex diagonal(const DensityView &s, std::size_t b, std::size_t x) {
+    return s.data[b * s.dim + (b ^ x)];
 }
 template <class T> void fwht(std::vector<T> &a) {
     for (std::size_t step = 1; step < a.size(); step *= 2)

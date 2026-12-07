@@ -1,0 +1,177 @@
+# Python distributions: the sdist, an isolated install from it, and self-contained wheels
+# built, repaired and tested with cibuildwheel.
+#
+#   full: true   every CPython allowed by requires-python (release.yml, manual runs)
+#   full: false  one CPython (3.13) per platform: pull requests that touch the packaging
+#
+# Platforms, all required (a failure on any of them fails the run and blocks a release):
+#   linux-x86_64   manylinux2014: glibc 2.17 (CentOS/RHEL 7 clusters) or newer
+#   macos-arm64    macOS 11 or newer on Apple silicon
+#   windows-amd64  64-bit Windows
+# Free-threaded CPython builds are not produced.
+name: Wheels
+
+on:
+  workflow_call:
+    inputs:
+      full:
+        description: Build every supported CPython instead of one per platform
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Build every supported CPython instead of one per platform
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - pyproject.toml
+      - CMakeLists.txt
+      - include/magicq/version.hpp
+      - python/**
+      - .github/workflows/wheels.yml
+      - .github/scripts/release_check.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheels-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Build the sdist
+        run: |
+          python -m pip install --upgrade build
+          python -m build --sdist --outdir dist .
+      - name: Check the sdist (name, version, no manuscript or cluster files)
+        run: python -I .github/scripts/release_check.py dists dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  sdist-install:
+    name: Install from the sdist (${{ matrix.os }})
+    needs: sdist
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      # The tests, the version header they compare against, and the root files: no package
+      # or C++ sources, so magicq can only come from the sdist.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests/python
+            include/magicq
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdist
+          path: ${{ runner.temp }}/dist
+      - name: Build and install from the sdist in a clean virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          sdist=$(ls "$RUNNER_TEMP"/dist/*.tar.gz)
+          "$RUNNER_TEMP/venv/bin/python" -m pip install "${sdist}[test]"
+      - name: Run tests/python against the installed package
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest'
+
+  wheels:
+    name: Wheels ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            os: ubuntu-24.04
+          - platform: macos-arm64
+            os: macos-15
+          - platform: windows-amd64
+            os: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, repair and test the wheels
+        uses: pypa/cibuildwheel@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5
+        with:
+          output-dir: wheelhouse
+        env:
+          # manylinux2014 2026.10.26 images carry CPython 3.9-3.15 and GCC 10.
+          CIBW_BUILD: >-
+            ${{ inputs.full
+            && 'cp3*-manylinux_x86_64 cp3*-macosx_arm64 cp3*-win_amd64'
+            || 'cp313-manylinux_x86_64 cp313-macosx_arm64 cp313-win_amd64' }}
+          CIBW_SKIP: cp3*t-*
+          CIBW_ARCHS_LINUX: x86_64
+          CIBW_ARCHS_MACOS: arm64
+          CIBW_ARCHS_WINDOWS: AMD64
+          CIBW_MANYLINUX_X86_64_IMAGE: manylinux2014
+          CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11.0
+          CIBW_BUILD_VERBOSITY: 1
+          # Each repaired wheel is installed with its test extra into a fresh environment and
+          # tests/python runs in a temporary directory holding only these files.
+          CIBW_TEST_EXTRAS: test
+          CIBW_TEST_SOURCES: tests/python pyproject.toml include/magicq/version.hpp
+          CIBW_TEST_COMMAND: python -m pytest
+          # Linux wheels are tested inside the glibc 2.17 container, with numpy from a
+          # manylinux2014 wheel (newest: numpy 2.2.6, CPython 3.9-3.13). numpy publishes no
+          # glibc 2.17 wheel for CPython 3.14+, so those two are tested on the runner below.
+          CIBW_TEST_ENVIRONMENT_LINUX: PIP_ONLY_BINARY=numpy
+          CIBW_TEST_SKIP: cp314-manylinux_x86_64 cp315-manylinux_x86_64
+      - name: Set up CPython 3.14 and 3.15 for the remaining Linux wheels
+        if: matrix.platform == 'linux-x86_64' && inputs.full
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: |
+            3.14
+            3.15
+      - name: Test the CPython 3.14 and 3.15 Linux wheels on the runner (glibc 2.39)
+        if: matrix.platform == 'linux-x86_64' && inputs.full
+        run: |
+          for version in 3.14 3.15; do
+            tag="cp${version/./}"
+            wheel=$(ls wheelhouse/*-"${tag}"-"${tag}"-manylinux*_x86_64.whl)
+            "python${version}" -m venv "$RUNNER_TEMP/venv-${tag}"
+            "$RUNNER_TEMP/venv-${tag}/bin/python" -m pip install "${wheel}[test]"
+            "$RUNNER_TEMP/venv-${tag}/bin/python" -m pytest
+          done
+      - name: Check the wheels (one version, release platform tags, glibc 2.17)
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: python -I .github/scripts/release_check.py dists wheelhouse --platform "$PLATFORM"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-${{ matrix.platform }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error

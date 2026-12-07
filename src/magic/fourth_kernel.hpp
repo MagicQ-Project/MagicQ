@@ -28,6 +28,7 @@
 // Accumulation uses a fixed number of explicit partial sums and a compensated total in task
 // order, so the result does not depend on the worker count. No fast-math option is needed.
 #include "core/detail.hpp"
+#include "core/views.hpp"
 #include "parallel/workers.hpp"
 #include "fourth_tuning.hpp"
 #include <array>
@@ -301,11 +302,11 @@ constexpr std::array<CrossFill, sizeof...(S)> real_fills(std::index_sequence<S..
 
 class PureKernel {
   public:
-    PureKernel(const State &state, const FourthTuning &tuning)
-        : amp_(state.amplitudes().data()), dim_(state.amplitudes().size()), tuning_(tuning) {
-        const auto &a = state.amplitudes();
+    PureKernel(const StateView &state, const FourthTuning &tuning)
+        : amp_(state.data), dim_(state.size), tuning_(tuning) {
+        const Complex *a = state.data;
         chunked_ = dim_ >= 2 * K;
-        real_ = std::all_of(a.begin(), a.end(), [](Complex z) { return z.imag() == 0.0; });
+        real_ = std::all_of(a, a + dim_, [](Complex z) { return z.imag() == 0.0; });
         if (!chunked_)
             return;
         if (real_) {
@@ -427,13 +428,12 @@ constexpr unsigned T = 1u << tile_log2;
 
 class DensityKernel {
   public:
-    DensityKernel(const Density &rho, const FourthTuning &tuning)
-        : data_(reinterpret_cast<const double *>(rho.elements().data())),
-          dim_(std::size_t{1} << rho.qubits()), tuning_(tuning) {
+    DensityKernel(const DensityView &rho, const FourthTuning &tuning)
+        : data_(reinterpret_cast<const double *>(rho.data)), dim_(rho.dim), tuning_(tuning) {
         chunked_ = dim_ >= 2 * T;
         real_ = true;
-        for (const auto &z : rho.elements())
-            if (z.imag() != 0.0) {
+        for (std::size_t k = 0, size = dim_ * dim_; k < size; ++k)
+            if (rho.data[k].imag() != 0.0) {
                 real_ = false;
                 break;
             }

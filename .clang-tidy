@@ -1,0 +1,22 @@
+# Opt-in static analysis for editors and local runs, e.g.
+#   cmake --preset debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+#   run-clang-tidy -p build/debug 'src/|python/src/'
+# Only checks that find defects are enabled; style and modernization checks are left out so a
+# run never asks for whole-tree churn. CI does not run clang-tidy.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-narrowing-conversions,
+  clang-analyzer-*,
+  -clang-analyzer-optin.performance.Padding,
+  performance-*,
+  -performance-enum-size,
+  misc-definitions-in-headers,
+  misc-redundant-expression,
+  misc-unconventional-assign-operator
+WarningsAsErrors: ''
+# Report findings in MagicQ's own headers, never in vendored Eigen.
+HeaderFilterRegex: '(include/magicq|src|python/src)/'
+FormatStyle: none

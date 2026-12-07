@@ -1,0 +1,36 @@
+# Editor defaults that match the existing sources; nothing here reformats files.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cpp,hpp,h,cc,jl}]
+indent_style = space
+indent_size = 4
+
+[{CMakeLists.txt,*.cmake,*.cmake.in}]
+indent_style = space
+indent_size = 2
+
+[*.{py,pyi}]
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,toml,json,cff}]
+indent_style = space
+indent_size = 2
+
+[*.{md,rst}]
+trim_trailing_whitespace = false
+
+# Archived measurements and vendored code are kept byte-for-byte.
+[{*.csv,third_party/**}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

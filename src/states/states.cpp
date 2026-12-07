@@ -1,5 +1,6 @@
 #include <magicq/states.hpp>
 #include "core/detail.hpp"
+#include "core/views.hpp"
 #include <array>
 #include <numeric>
 #include <random>
@@ -122,12 +123,34 @@ void Density::apply_kraus(const std::vector<unsigned> &sites, const std::vector<
     }
     a_.swap(result);
 }
-State::State(Amplitudes a) : n_(logdim(a.size())), a_(std::move(a)) {
-    finite(a_);
+namespace detail {
+void validate_state(const Complex *a, std::size_t size) {
+    finite(a, size);
     double norm = 0;
-    for (auto x : a_)
-        norm += std::norm(x);
+    for (std::size_t k = 0; k < size; ++k)
+        norm += std::norm(a[k]);
     require(std::abs(norm - 1) < 1e-9, "state must be normalized");
+}
+void validate_density(unsigned n, const Complex *a, std::size_t size) {
+    auto e = eigen(n, a, size, false);
+    double total = std::accumulate(e.values.begin(), e.values.end(), 0.0);
+    require(std::abs(total - 1) < 1e-9, "density matrix must have unit trace");
+    require(e.values.front() >= -1e-10, "density matrix must be positive semidefinite");
+}
+StateView borrow_state(const Complex *a, std::size_t size) {
+    const unsigned n = logdim(size);
+    validate_state(a, size);
+    return {a, size, n};
+}
+DensityView borrow_density(const Complex *a, std::size_t rows, std::size_t cols) {
+    require(rows == cols, "Hamiltonian or density matrix has the wrong shape");
+    const unsigned n = logdim(rows);
+    validate_density(n, a, mul(rows, cols));
+    return {a, rows, n};
+}
+} // namespace detail
+State::State(Amplitudes a) : n_(logdim(a.size())), a_(std::move(a)) {
+    validate_state(a_.data(), a_.size());
 }
 State State::basis(unsigned n, std::size_t idx) {
     auto d = dim(n);
@@ -155,10 +178,7 @@ std::size_t Density::dimension() const {
     return dim(n_);
 }
 Density Density::from_matrix(unsigned n, Amplitudes a) {
-    auto e = eigen(n, a, false);
-    double total = std::accumulate(e.values.begin(), e.values.end(), 0.0);
-    require(std::abs(total - 1) < 1e-9, "density matrix must have unit trace");
-    require(e.values.front() >= -1e-10, "density matrix must be positive semidefinite");
+    validate_density(n, a.data(), a.size());
     return {n, std::move(a)};
 }
 double Density::von_neumann_entropy() const {

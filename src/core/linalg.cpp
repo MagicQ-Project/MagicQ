@@ -72,9 +72,12 @@ Svd svd(Matrix a, bool vectors) {
     return factors(Eigen::JacobiSVD<EMatrix>(input));
 }
 Eigensystem eigen(unsigned n, const Amplitudes &input, bool vectors) {
+    return eigen(n, input.data(), input.size(), vectors);
+}
+Eigensystem eigen(unsigned n, const Complex *input, std::size_t size, bool vectors) {
     auto d = dim(n);
-    require(input.size() == mul(d, d), "Hamiltonian or density matrix has the wrong shape");
-    finite(input);
+    require(size == mul(d, d), "Hamiltonian or density matrix has the wrong shape");
+    finite(input, size);
     EMatrix matrix(d, d);
     for (std::size_t i = 0; i < d; ++i)
         for (std::size_t j = 0; j < d; ++j) {
