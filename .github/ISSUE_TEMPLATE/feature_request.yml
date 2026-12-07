@@ -1,0 +1,39 @@
+name: Feature request
+description: A measure, model, interface or platform that MagicQ does not yet support.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need?
+      description: The calculation or workflow you want to run, and what is missing or awkward today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed interface
+      description: Optional. A sketch of the C++ or Python call you have in mind.
+      render: text
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Papers or other software that define or compute the quantity, with equation numbers where they help.
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options:
+        - C++ and Python
+        - C++ only
+        - Python only
+        - Build, packaging or documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on a pull request for this.

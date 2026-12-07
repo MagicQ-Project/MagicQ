@@ -1,0 +1,132 @@
+# Documentation: Doxygen XML and Sphinx HTML, both with warnings as errors, from a checkout with
+# the magicq wheel installed. Every run builds the site and keeps it as the github-pages
+# artifact. Only a push to main of MagicQ-Project/MagicQ publishes it:
+#   deploy  GitHub Pages through actions/deploy-pages (Settings > Pages > Source: GitHub
+#           Actions); the github-pages environment restricts deployments to main.
+#   mirror  after a successful deployment, the identical HTML as a new commit on the gh-pages
+#           branch (fast-forward only, never forced). Pages does not serve this branch.
+# Nothing but the built site leaves the runner: no sources (html_copy_source = False), no
+# doctrees, no manuscript or data files (release_check.py site).
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends doxygen
+          doxygen --version
+      - name: Build and install the magicq wheel and the documentation requirements
+        run: |
+          python -m pip install --upgrade build
+          python -m build --wheel --outdir "$RUNNER_TEMP/dist" .
+          python -m pip install "$RUNNER_TEMP"/dist/*.whl -r docs/requirements.txt
+      - name: Doxygen XML (warnings are errors)
+        run: |
+          { cat docs/Doxyfile; echo "WARN_AS_ERROR = FAIL_ON_WARNINGS"; } | doxygen -
+      - name: Sphinx HTML (warnings are errors)
+        run: |
+          python -m sphinx -W --keep-going -b html -d "$RUNNER_TEMP/doctrees" docs "$RUNNER_TEMP/site"
+      - name: Check that the site holds static web content only
+        run: python -I .github/scripts/release_check.py site "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.repository == 'MagicQ-Project/MagicQ' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write # deploy the github-pages artifact
+      id-token: write # deploy-pages proves the deployment came from this run
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  mirror:
+    name: Mirror the deployed site to gh-pages
+    needs: deploy
+    if: github.repository == 'MagicQ-Project/MagicQ' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the gh-pages branch
+    concurrency:
+      group: pages-mirror
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact
+      # The branch tree becomes exactly the artifact (plus .nojekyll), committed on top of the
+      # current gh-pages tip. The plain push is a fast-forward: if anyone else moved the branch
+      # meanwhile, it is rejected and nothing is overwritten. A missing branch is created.
+      - name: Commit the site on top of gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.sha }}
+          REMOTE: https://github.com/${{ github.repository }}.git
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir "$site"
+          tar -xf "$RUNNER_TEMP/artifact/artifact.tar" -C "$site"
+          touch "$site/.nojekyll"
+          cd "$site"
+          export GIT_DIR="$RUNNER_TEMP/gh-pages.git" GIT_WORK_TREE="$site"
+          git init --quiet --initial-branch=gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          status=0
+          git ls-remote --exit-code --heads "$REMOTE" gh-pages > /dev/null || status=$?
+          case "$status" in
+            0) git fetch --quiet --depth=1 "$REMOTE" gh-pages
+               git update-ref refs/heads/gh-pages FETCH_HEAD ;;
+            2) echo "gh-pages does not exist yet; its first commit holds this site" ;;
+            *) exit "$status" ;;
+          esac
+          git add --all
+          if git rev-parse --quiet --verify HEAD > /dev/null && git diff --cached --quiet HEAD; then
+            echo "gh-pages already holds this site"
+            exit 0
+          fi
+          git commit --quiet --message "Documentation built from ${SOURCE_SHA}"
+          git push "$REMOTE" gh-pages

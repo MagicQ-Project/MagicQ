@@ -1,7 +1,8 @@
 # Python distributions: the sdist, an isolated install from it, and self-contained wheels
 # built, repaired and tested with cibuildwheel.
 #
-#   full: true   every CPython allowed by requires-python (release.yml, manual runs)
+#   full: true   CPython 3.9 to 3.15 per platform (release.yml, manual runs): every stable
+#                CPython that the pinned cibuildwheel (4.3.5) offers within requires-python
 #   full: false  one CPython (3.13) per platform: pull requests that touch the packaging
 #
 # Platforms, all required (a failure on any of them fails the run and blocks a release):
@@ -15,13 +16,13 @@ on:
   workflow_call:
     inputs:
       full:
-        description: Build every supported CPython instead of one per platform
+        description: Build CPython 3.9 to 3.15 instead of 3.13 only
         type: boolean
         default: true
   workflow_dispatch:
     inputs:
       full:
-        description: Build every supported CPython instead of one per platform
+        description: Build CPython 3.9 to 3.15 instead of 3.13 only
         type: boolean
         default: true
   pull_request:

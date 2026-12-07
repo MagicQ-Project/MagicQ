@@ -1,0 +1,258 @@
+# Releases from SemVer tags vMAJOR.MINOR.PATCH (v0.1.0, v0.2.3, ...). Other tags, the
+# historical v0 included, never match the trigger and are rejected by the version check.
+#
+#   version         tag == v + the version CMake reads from include/magicq/version.hpp
+#   dists           wheels.yml (full): sdist, isolated sdist install, cibuildwheel wheels for
+#                   CPython 3.9 to 3.15 on Linux x86_64, macOS arm64 and Windows x64
+#   source-archive  git archive of the tagged commit, the auditable source of the release
+#   check           every distribution carries that version, every platform has wheels,
+#                   twine metadata check, SHA256SUMS, release notes
+#   attest          build provenance for every release file (Sigstore, via GitHub)
+#   github-release  GitHub Release with all files, created only after the checks above
+#   testpypi, pypi  optional OIDC Trusted Publishing, no stored tokens (see below)
+#
+# Publishing to package indexes is off until a maintainer opts in:
+#   TestPyPI  repository variable MAGICQ_PUBLISH_TESTPYPI=true (tags), or the testpypi input of
+#             a manual run; environment "testpypi" and a TestPyPI trusted publisher for
+#             this repository, workflow release.yml and environment testpypi.
+#   PyPI      repository variable MAGICQ_PUBLISH_PYPI=true; environment "pypi" (give it
+#             required reviewers) and a PyPI trusted publisher for workflow release.yml and
+#             environment pypi. Runs only after the GitHub Release exists.
+# A manual run (workflow_dispatch) builds and checks everything as a dry run; it never
+# creates a GitHub Release or uploads to PyPI.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      testpypi:
+        description: Upload the checked distributions to TestPyPI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+
+jobs:
+  version:
+    name: Version and tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure the library only, to read the CMake package version
+        run: |
+          cmake -S . -B "$RUNNER_TEMP/build" -DMAGICQ_EXAMPLES=OFF -DMAGICQ_APPLICATIONS=OFF \
+            -DMAGICQ_BENCHMARKS=OFF -DMAGICQ_TESTS=OFF
+      - name: Compare with the tag
+        id: version
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          config="$RUNNER_TEMP/build/MagicQConfigVersion.cmake"
+          if [ -n "$TAG" ]; then
+            version=$(python3 -I .github/scripts/release_check.py version --cmake-config "$config" --tag "$TAG")
+          else
+            version=$(python3 -I .github/scripts/release_check.py version --cmake-config "$config")
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing MagicQ $version" >> "$GITHUB_STEP_SUMMARY"
+
+  dists:
+    name: Distributions
+    needs: version
+    uses: ./.github/workflows/wheels.yml
+    with:
+      full: true
+
+  source-archive:
+    name: Source archive
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Archive the tagged commit
+        run: |
+          mkdir source
+          git archive --format=tar.gz --prefix="magicq-${VERSION}/" \
+            -o "source/magicq-${VERSION}-source.tar.gz" HEAD
+          if tar -tzf "source/magicq-${VERSION}-source.tar.gz" | grep -E '(^|/)(paper|manuscript)/|\.(tex|bib)$'; then
+            echo "::error::the source archive contains manuscript files"; exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-archive
+          path: source/*.tar.gz
+          if-no-files-found: error
+
+  check:
+    name: Check release files
+    needs: [version, dists, source-archive]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdist
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: source-archive
+          path: source
+      - name: One version everywhere, a wheel for every platform
+        run: |
+          test "$(find dist -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 1
+          python -I .github/scripts/release_check.py dists dist --version "$VERSION" \
+            --platform linux-x86_64 --platform macos-arm64 --platform windows-amd64 \
+            --summary dists.md
+          cat dists.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Package index metadata check
+        run: |
+          python -m pip install "twine==7.0.0"
+          twine check --strict dist/*
+      - name: Checksums and release notes
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p release/assets
+          cp dist/* source/* release/assets/
+          (cd release/assets && sha256sum -- * > SHA256SUMS)
+          {
+            cat dists.md
+            echo
+            echo "- \`magicq-${VERSION}-source.tar.gz\`: \`git archive\` of the tagged commit."
+            echo "- Linux wheels are manylinux2014 and install on glibc 2.17 or newer. On glibc"
+            echo "  2.17 systems numpy publishes binary wheels for CPython 3.9-3.13 only (up to numpy"
+            echo "  2.2.6), so install there with \`pip install --prefer-binary\`."
+            echo
+            echo "Verify a download with \`sha256sum -c SHA256SUMS\` and"
+            echo "\`gh attestation verify <file> --repo ${REPOSITORY}\`."
+          } > release/notes.md
+          cat release/notes.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-dists
+          path: dist
+          if-no-files-found: error
+
+  attest:
+    name: Build provenance
+    needs: check
+    if: github.repository == 'MagicQ-Project/MagicQ' && github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write # Sigstore signing identity of this workflow run
+      attestations: write # store the provenance attestations
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release/assets/*
+
+  github-release:
+    name: GitHub Release
+    needs: [version, check, attest]
+    if: github.repository == 'MagicQ-Project/MagicQ' && github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the GitHub Release and upload its files
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Create the release for the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh release create "$TAG" release/assets/* --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "MagicQ $VERSION" --notes-file release/notes.md --generate-notes
+
+  testpypi:
+    name: Publish to TestPyPI
+    needs: [version, check]
+    if: >-
+      github.repository == 'MagicQ-Project/MagicQ' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.testpypi) ||
+       (github.event_name == 'push' && github.ref_type == 'tag' && vars.MAGICQ_PUBLISH_TESTPYPI == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/magicq/${{ needs.version.outputs.version }}/
+    permissions:
+      id-token: write # OIDC Trusted Publishing, no stored token
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-dists
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    name: Publish to PyPI
+    needs: [version, github-release, testpypi]
+    if: >-
+      !cancelled() &&
+      github.repository == 'MagicQ-Project/MagicQ' && github.event_name == 'push' &&
+      github.ref_type == 'tag' && vars.MAGICQ_PUBLISH_PYPI == 'true' &&
+      needs.github-release.result == 'success' && needs.testpypi.result != 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/magicq/${{ needs.version.outputs.version }}/
+    permissions:
+      id-token: write # OIDC Trusted Publishing, no stored token
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-dists
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

@@ -1,0 +1,7 @@
+# Documentation toolchain. Doxygen (1.9.8 or later) is a separate system package.
+# The magicq package from the same checkout must also be installed: the Python reference
+# is written from its type stub, and the build runs the quickstart's Python examples.
+sphinx==9.2.0
+breathe==5.1.0
+furo==2025.12.19
+sphinx-design==0.8.0
