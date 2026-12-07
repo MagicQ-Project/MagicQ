@@ -1,0 +1,557 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="CPU workers (magicq/parallel.hpp)" href="parallel.html"><link rel="prev" title="Tensor networks (magicq/tensor_networks.hpp)" href="tensor_networks.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Many-body models (magicq/models.hpp) - MagicQ 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">MagicQ 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">MagicQ 0.1.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">English</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../en/index.html">English documentation</a><input aria-label="Toggle navigation of English documentation" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../en/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../en/tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/first.html">First calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/states.html">State vectors and bit order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/circuits.html">Gates and circuits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/density.html">Density matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/noise.html">Noise channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/magic.html">Stabilizer Rényi entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/xor_trace.html">Inside the Pauli transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mixedmagic.html">Robustness and the W2 witness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/filtered_witness.html">Witness orders and the filtered witness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mixed_bell.html">Bell magic of mixed states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/qutrit_mana.html">Qutrit mana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mps.html">Matrix product states and sampled SRE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/entanglement.html">Entanglement and magic of two qubits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mpo.html">Noisy encoding with a density MPO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/block_witness.html">Subsystem witnesses on a chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/sampled_witness.html">Sampled witness of a long mixed chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/charge_blocks.html">Charge asymmetry of blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/cpu.html">CPU workers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/physics.html">Reproducing the physics studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/docs.html">Building this documentation</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">中文</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../zh/index.html">中文文档</a><input aria-label="Toggle navigation of 中文文档" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/install.html">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/quickstart.html">快速入门</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../zh/tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/first.html">第一个计算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/states.html">态矢量与比特顺序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/circuits.html">门与线路</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/density.html">密度矩阵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/noise.html">噪声信道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/magic.html">稳定子 Rényi 熵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/xor_trace.html">深入 Pauli 变换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mixedmagic.html">鲁棒性与 W2 见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/filtered_witness.html">见证量的阶与过滤见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mixed_bell.html">混合态的 Bell magic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/qutrit_mana.html">三能级系统（qutrit）的 mana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mps.html">矩阵乘积态与采样的稳定子 Rényi 熵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/entanglement.html">两量子比特的纠缠与非稳定子性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mpo.html">用密度 MPO 做含噪编码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/block_witness.html">链上的子系统见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/sampled_witness.html">长混合链的采样见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/charge_blocks.html">块的电荷不对称性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/cpu.html">CPU 工作线程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/physics.html">复现物理研究</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/performance.html">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/docs.html">构建本文档</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference / API 参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">API reference / API 参考</a><input aria-label="Toggle navigation of API reference / API 参考" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="types.html">Types and version (magicq/types.hpp, magicq/version.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="states.html">States, densities and noise (magicq/states.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="circuits.html">Gates and circuits (magicq/circuits.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="magic.html">Magic measures (magicq/magic.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tensor_networks.html">Tensor networks (magicq/tensor_networks.hpp)</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Many-body models (magicq/models.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel.html">CPU workers (magicq/parallel.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">Python API</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/MagicQ-Project/MagicQ/blob/main/docs/api/cpp/models.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/MagicQ-Project/MagicQ/edit/main/docs/api/cpp/models.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="many-body-models-magicq-models-hpp">
+<h1>Many-body models (magicq/models.hpp)<a class="headerlink" href="#many-body-models-magicq-models-hpp" title="Link to this heading">¶</a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv46magicq">
+<span id="_CPPv36magicq"></span><span id="_CPPv26magicq"></span><span id="magicq"></span><span class="target" id="namespacemagicq"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">magicq</span></span></span><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq17ising_ring_momentEjdNSt6size_tENSt8uint64_tE">
+<span id="_CPPv3N6magicq17ising_ring_momentEjdNSt6size_tENSt8uint64_tE"></span><span id="_CPPv2N6magicq17ising_ring_momentEjdNSt6size_tENSt8uint64_tE"></span><span id="magicq::ising_ring_moment__unsigned.double.std::s.std::uint64_t"></span><span class="target" id="namespacemagicq_1ab72732381734c47c86544451d260a076"></span><a class="reference internal" href="#_CPPv4N6magicq14GaussianMomentE" title="magicq::GaussianMoment"><span class="n"><span class="pre">GaussianMoment</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ising_ring_moment</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sites</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">field_over_exchange</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shots</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">seed</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq17ising_ring_momentEjdNSt6size_tENSt8uint64_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq16haar_charge_gateEjjRNSt10mt19937_64E">
+<span id="_CPPv3N6magicq16haar_charge_gateEjjRNSt10mt19937_64E"></span><span id="_CPPv2N6magicq16haar_charge_gateEjjRNSt10mt19937_64E"></span><span id="magicq::haar_charge_gate__unsigned.unsigned.std::mt19937_64R"></span><span class="target" id="namespacemagicq_1aa9afeb45cdbebe4e9b426e48b6dd1288"></span><a class="reference internal" href="circuits.html#_CPPv4N6magicq4GateE" title="magicq::Gate"><span class="n"><span class="pre">Gate</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">haar_charge_gate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">first</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">second</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">mt19937_64</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">random</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq16haar_charge_gateEjjRNSt10mt19937_64E" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq24annealed_brickwork_onsetEv">
+<span id="_CPPv3N6magicq24annealed_brickwork_onsetEv"></span><span id="_CPPv2N6magicq24annealed_brickwork_onsetEv"></span><span id="magicq::annealed_brickwork_onset"></span><span class="target" id="namespacemagicq_1ac83835563c24821b7bd35c66b1e5d877"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">annealed_brickwork_onset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq24annealed_brickwork_onsetEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq23diffusive_charge_kernelEjj">
+<span id="_CPPv3N6magicq23diffusive_charge_kernelEjj"></span><span id="_CPPv2N6magicq23diffusive_charge_kernelEjj"></span><span id="magicq::diffusive_charge_kernel__unsigned.unsigned"></span><span class="target" id="namespacemagicq_1aa49dceaf8662aa4103584d80feeaed24"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6magicq18ChargeKernelMomentE" title="magicq::ChargeKernelMoment"><span class="n"><span class="pre">ChargeKernelMoment</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">diffusive_charge_kernel</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">even_sites</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">periods</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq23diffusive_charge_kernelEjj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq18ChargeKernelMomentE">
+<span id="_CPPv3N6magicq18ChargeKernelMomentE"></span><span id="_CPPv2N6magicq18ChargeKernelMomentE"></span><span id="magicq::ChargeKernelMoment"></span><span class="target" id="structmagicq_1_1ChargeKernelMoment"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ChargeKernelMoment</span></span></span><a class="headerlink" href="#_CPPv4N6magicq18ChargeKernelMomentE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;magicq/models.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq18ChargeKernelMoment7periodsE">
+<span id="_CPPv3N6magicq18ChargeKernelMoment7periodsE"></span><span id="_CPPv2N6magicq18ChargeKernelMoment7periodsE"></span><span id="magicq::ChargeKernelMoment::periods__unsigned"></span><span class="target" id="structmagicq_1_1ChargeKernelMoment_1a273bd89102fb87f6a67286bfa3eafca1"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">periods</span></span></span><a class="headerlink" href="#_CPPv4N6magicq18ChargeKernelMoment7periodsE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq18ChargeKernelMoment8varianceE">
+<span id="_CPPv3N6magicq18ChargeKernelMoment8varianceE"></span><span id="_CPPv2N6magicq18ChargeKernelMoment8varianceE"></span><span id="magicq::ChargeKernelMoment::variance__double"></span><span class="target" id="structmagicq_1_1ChargeKernelMoment_1a496d346f5ab2026b30a1cbd12370dd83"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">variance</span></span></span><a class="headerlink" href="#_CPPv4N6magicq18ChargeKernelMoment8varianceE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq18ChargeKernelMoment6fourthE">
+<span id="_CPPv3N6magicq18ChargeKernelMoment6fourthE"></span><span id="_CPPv2N6magicq18ChargeKernelMoment6fourthE"></span><span id="magicq::ChargeKernelMoment::fourth__double"></span><span class="target" id="structmagicq_1_1ChargeKernelMoment_1a0225787da9b73af83d2bf29f1524e33d"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fourth</span></span></span><a class="headerlink" href="#_CPPv4N6magicq18ChargeKernelMoment6fourthE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq18ChargeKernelMoment4massE">
+<span id="_CPPv3N6magicq18ChargeKernelMoment4massE"></span><span id="_CPPv2N6magicq18ChargeKernelMoment4massE"></span><span id="magicq::ChargeKernelMoment::mass__double"></span><span class="target" id="structmagicq_1_1ChargeKernelMoment_1ac5a83cf78a0d70a03ccf3a718d76fc0c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mass</span></span></span><a class="headerlink" href="#_CPPv4N6magicq18ChargeKernelMoment4massE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplicaE">
+<span id="_CPPv3N6magicq11EdgeReplicaE"></span><span id="_CPPv2N6magicq11EdgeReplicaE"></span><span id="magicq::EdgeReplica"></span><span class="target" id="classmagicq_1_1EdgeReplica"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EdgeReplica</span></span></span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplicaE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;magicq/models.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplica11EdgeReplicaEjj">
+<span id="_CPPv3N6magicq11EdgeReplica11EdgeReplicaEjj"></span><span id="_CPPv2N6magicq11EdgeReplica11EdgeReplicaEjj"></span><span id="magicq::EdgeReplica::EdgeReplica__unsigned.unsigned"></span><span class="target" id="classmagicq_1_1EdgeReplica_1ae23a1a69a2f748f34d8ec8c63b33372f"></span><span class="sig-name descname"><span class="n"><span class="pre">EdgeReplica</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sites</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_bond</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaEjj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplica11EdgeReplicaEjjd">
+<span id="_CPPv3N6magicq11EdgeReplica11EdgeReplicaEjjd"></span><span id="_CPPv2N6magicq11EdgeReplica11EdgeReplicaEjjd"></span><span id="magicq::EdgeReplica::EdgeReplica__unsigned.unsigned.double"></span><span class="target" id="classmagicq_1_1EdgeReplica_1ab31e0c58eee1b41c7cc4e9cfab66e167"></span><span class="sig-name descname"><span class="n"><span class="pre">EdgeReplica</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sites</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_bond</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">relative_weight_floor</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaEjjd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplicaD0Ev">
+<span id="_CPPv3N6magicq11EdgeReplicaD0Ev"></span><span id="_CPPv2N6magicq11EdgeReplicaD0Ev"></span><span id="magicq::EdgeReplica::~EdgeReplica"></span><span class="target" id="classmagicq_1_1EdgeReplica_1a41df5e25d6f34a266231fac3cea5c520"></span><span class="sig-name descname"><span class="n"><span class="pre">~EdgeReplica</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplicaD0Ev" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplica11EdgeReplicaERR11EdgeReplica">
+<span id="_CPPv3N6magicq11EdgeReplica11EdgeReplicaERR11EdgeReplica"></span><span id="_CPPv2N6magicq11EdgeReplica11EdgeReplicaERR11EdgeReplica"></span><span id="magicq::EdgeReplica::EdgeReplica__EdgeReplicaRR"></span><span class="target" id="classmagicq_1_1EdgeReplica_1a003e38be2ac609979cc21a605b8578ef"></span><span class="sig-name descname"><span class="n"><span class="pre">EdgeReplica</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaERR11EdgeReplica" title="magicq::EdgeReplica::EdgeReplica"><span class="n"><span class="pre">EdgeReplica</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaERR11EdgeReplica" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplicaaSERR11EdgeReplica">
+<span id="_CPPv3N6magicq11EdgeReplicaaSERR11EdgeReplica"></span><span id="_CPPv2N6magicq11EdgeReplicaaSERR11EdgeReplica"></span><span id="magicq::EdgeReplica::assign-operator__EdgeReplicaRR"></span><span class="target" id="classmagicq_1_1EdgeReplica_1a65bf5ae4f189d3511d3f253f85a23a96"></span><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplicaE" title="magicq::EdgeReplica"><span class="n"><span class="pre">EdgeReplica</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplicaE" title="magicq::EdgeReplica"><span class="n"><span class="pre">EdgeReplica</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplicaaSERR11EdgeReplica" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq11EdgeReplica5twirlEjj">
+<span id="_CPPv3N6magicq11EdgeReplica5twirlEjj"></span><span id="_CPPv2N6magicq11EdgeReplica5twirlEjj"></span><span id="magicq::EdgeReplica::twirl__unsigned.unsigned"></span><span class="target" id="classmagicq_1_1EdgeReplica_1ac717b04bf01907c6cc9e26685271b496"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">twirl</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">j</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq11EdgeReplica5twirlEjj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq11EdgeReplica8puritiesERKNSt6stringEd">
+<span id="_CPPv3NK6magicq11EdgeReplica8puritiesERKNSt6stringEd"></span><span id="_CPPv2NK6magicq11EdgeReplica8puritiesERKNSt6stringEd"></span><span id="magicq::EdgeReplica::purities__ssCR.doubleC"></span><span class="target" id="classmagicq_1_1EdgeReplica_1ab3a160bdf5e33ba1afaad11307a37930"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pair</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">purities</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">bits</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">theta</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq11EdgeReplica8puritiesERKNSt6stringEd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq11EdgeReplica26largest_discarded_fractionEv">
+<span id="_CPPv3NK6magicq11EdgeReplica26largest_discarded_fractionEv"></span><span id="_CPPv2NK6magicq11EdgeReplica26largest_discarded_fractionEv"></span><span id="magicq::EdgeReplica::largest_discarded_fractionC"></span><span class="target" id="classmagicq_1_1EdgeReplica_1ab422067030d8b51b4e74992816c627ce"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">largest_discarded_fraction</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq11EdgeReplica26largest_discarded_fractionEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq11EdgeReplica12largest_bondEv">
+<span id="_CPPv3NK6magicq11EdgeReplica12largest_bondEv"></span><span id="_CPPv2NK6magicq11EdgeReplica12largest_bondEv"></span><span id="magicq::EdgeReplica::largest_bondC"></span><span class="target" id="classmagicq_1_1EdgeReplica_1a38497cf730c104c35fdd8efaa337c014"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">largest_bond</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq11EdgeReplica12largest_bondEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq14GaussianMomentE">
+<span id="_CPPv3N6magicq14GaussianMomentE"></span><span id="_CPPv2N6magicq14GaussianMomentE"></span><span id="magicq::GaussianMoment"></span><span class="target" id="structmagicq_1_1GaussianMoment"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GaussianMoment</span></span></span><a class="headerlink" href="#_CPPv4N6magicq14GaussianMomentE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;magicq/models.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq14GaussianMoment4meanE">
+<span id="_CPPv3N6magicq14GaussianMoment4meanE"></span><span id="_CPPv2N6magicq14GaussianMoment4meanE"></span><span id="magicq::GaussianMoment::mean__double"></span><span class="target" id="structmagicq_1_1GaussianMoment_1a2828e4107f9e8aa17663564e6f0c50dc"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mean</span></span></span><a class="headerlink" href="#_CPPv4N6magicq14GaussianMoment4meanE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq14GaussianMoment14standard_errorE">
+<span id="_CPPv3N6magicq14GaussianMoment14standard_errorE"></span><span id="_CPPv2N6magicq14GaussianMoment14standard_errorE"></span><span id="magicq::GaussianMoment::standard_error__double"></span><span class="target" id="structmagicq_1_1GaussianMoment_1a379a3328b1b8ab0242bc41abaa2b44ba"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">standard_error</span></span></span><a class="headerlink" href="#_CPPv4N6magicq14GaussianMoment14standard_errorE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="parallel.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">CPU workers (magicq/parallel.hpp)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="tensor_networks.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Tensor networks (magicq/tensor_networks.hpp)</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; MagicQ contributors, MIT License
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Many-body models (magicq/models.hpp)</a><ul>
+<li><a class="reference internal" href="#_CPPv46magicq"><code class="docutils literal notranslate"><span class="pre">magicq</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N6magicq17ising_ring_momentEjdNSt6size_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">ising_ring_moment()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq16haar_charge_gateEjjRNSt10mt19937_64E"><code class="docutils literal notranslate"><span class="pre">haar_charge_gate()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq24annealed_brickwork_onsetEv"><code class="docutils literal notranslate"><span class="pre">annealed_brickwork_onset()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq23diffusive_charge_kernelEjj"><code class="docutils literal notranslate"><span class="pre">diffusive_charge_kernel()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq18ChargeKernelMomentE"><code class="docutils literal notranslate"><span class="pre">magicq::ChargeKernelMoment</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N6magicq18ChargeKernelMoment7periodsE"><code class="docutils literal notranslate"><span class="pre">periods</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq18ChargeKernelMoment8varianceE"><code class="docutils literal notranslate"><span class="pre">variance</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq18ChargeKernelMoment6fourthE"><code class="docutils literal notranslate"><span class="pre">fourth</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq18ChargeKernelMoment4massE"><code class="docutils literal notranslate"><span class="pre">mass</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplicaE"><code class="docutils literal notranslate"><span class="pre">magicq::EdgeReplica</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaEjj"><code class="docutils literal notranslate"><span class="pre">EdgeReplica()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaEjjd"><code class="docutils literal notranslate"><span class="pre">EdgeReplica()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplicaD0Ev"><code class="docutils literal notranslate"><span class="pre">~EdgeReplica()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplica11EdgeReplicaERR11EdgeReplica"><code class="docutils literal notranslate"><span class="pre">EdgeReplica()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplicaaSERR11EdgeReplica"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq11EdgeReplica5twirlEjj"><code class="docutils literal notranslate"><span class="pre">twirl()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq11EdgeReplica8puritiesERKNSt6stringEd"><code class="docutils literal notranslate"><span class="pre">purities()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq11EdgeReplica26largest_discarded_fractionEv"><code class="docutils literal notranslate"><span class="pre">largest_discarded_fraction()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq11EdgeReplica12largest_bondEv"><code class="docutils literal notranslate"><span class="pre">largest_bond()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N6magicq14GaussianMomentE"><code class="docutils literal notranslate"><span class="pre">magicq::GaussianMoment</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N6magicq14GaussianMoment4meanE"><code class="docutils literal notranslate"><span class="pre">mean</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq14GaussianMoment14standard_errorE"><code class="docutils literal notranslate"><span class="pre">standard_error</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2caa9db7"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

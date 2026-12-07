@@ -1,0 +1,526 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="构建本文档" href="docs.html"><link rel="prev" title="复现物理研究" href="physics.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>复现性能测量 - MagicQ 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">MagicQ 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">MagicQ 0.1.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">English</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../en/index.html">English documentation</a><input aria-label="Toggle navigation of English documentation" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../en/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../en/tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/first.html">First calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/states.html">State vectors and bit order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/circuits.html">Gates and circuits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/density.html">Density matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/noise.html">Noise channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/magic.html">Stabilizer Rényi entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/xor_trace.html">Inside the Pauli transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/mixedmagic.html">Robustness and the W2 witness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/filtered_witness.html">Witness orders and the filtered witness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/mixed_bell.html">Bell magic of mixed states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/qutrit_mana.html">Qutrit mana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/mps.html">Matrix product states and sampled SRE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/entanglement.html">Entanglement and magic of two qubits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/mpo.html">Noisy encoding with a density MPO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/block_witness.html">Subsystem witnesses on a chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/sampled_witness.html">Sampled witness of a long mixed chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/charge_blocks.html">Charge asymmetry of blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/tutorials/cpu.html">CPU workers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../en/physics.html">Reproducing the physics studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/docs.html">Building this documentation</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">中文</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">中文文档</a><input aria-label="Toggle navigation of 中文文档" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="install.html">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/first.html">第一个计算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/states.html">态矢量与比特顺序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/circuits.html">门与线路</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/density.html">密度矩阵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/noise.html">噪声信道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/magic.html">稳定子 Rényi 熵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/xor_trace.html">深入 Pauli 变换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/mixedmagic.html">鲁棒性与 W2 见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/filtered_witness.html">见证量的阶与过滤见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/mixed_bell.html">混合态的 Bell magic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/qutrit_mana.html">三能级系统（qutrit）的 mana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/mps.html">矩阵乘积态与采样的稳定子 Rényi 熵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/entanglement.html">两量子比特的纠缠与非稳定子性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/mpo.html">用密度 MPO 做含噪编码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/block_witness.html">链上的子系统见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/sampled_witness.html">长混合链的采样见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/charge_blocks.html">块的电荷不对称性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/cpu.html">CPU 工作线程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html">复现物理研究</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs.html">构建本文档</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference / API 参考</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference / API 参考</a><input aria-label="Toggle navigation of API reference / API 参考" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/cpp/index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/types.html">Types and version (magicq/types.hpp, magicq/version.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/states.html">States, densities and noise (magicq/states.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/circuits.html">Gates and circuits (magicq/circuits.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/magic.html">Magic measures (magicq/magic.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/tensor_networks.html">Tensor networks (magicq/tensor_networks.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/models.html">Many-body models (magicq/models.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/cpp/parallel.html">CPU workers (magicq/parallel.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/python.html">Python API</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/MagicQ-Project/MagicQ/blob/main/docs/zh/performance.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/MagicQ-Project/MagicQ/edit/main/docs/zh/performance.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="id1">
+<h1>复现性能测量<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">benchmarks/</span></code> 中的程序为精确计算内核和张量网络缩并计时；与之同目录的 Python 驱动脚本运行各计时套件，其原始样本归档在 <code class="docutils literal notranslate"><span class="pre">applications/data</span></code> 中（<code class="docutils literal notranslate"><span class="pre">cpu03-*</span></code> 文件和 <code class="docutils literal notranslate"><span class="pre">referee-timing/</span></code>）。每个驱动脚本还会核对计算结果，因此只有结果正确时计时才会被保留。</p>
+<section id="id2">
+<h2>计时的测量与报告方式<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>驱动脚本在全新的进程中运行每个计时单元：先做一次不计时的预热，然后默认进行七次计时重复，顺序为固定的打乱顺序。汇总使用中位数和四分位数，从不使用最好的那次重复。</p></li>
+<li><p>速度比是在同一台机器、同一输入上对两个代码的比较（标量套件和 MPS 套件在每个样本中都记录该输入的 SHA-256）。不同机器的墙钟时间从不用来构成比值。</p></li>
+<li><p>各套件共运行了三次，每次都是单独启动的一轮扫描。<em>比值范围</em>指这些扫描中中位数之比的最小值和最大值：这是经验范围，不是置信界。</p></li>
+<li><p>归档数据来自一台 Apple M4 和若干 AMD EPYC 7H12 节点。平台、编译器和软件包版本记录在 <code class="docutils literal notranslate"><span class="pre">cpu03-*.json</span></code> 文件和 <code class="docutils literal notranslate"><span class="pre">benchmark-versions03.csv</span></code> 中。</p></li>
+</ul>
+<p>下文的快速测量数值是在 Apple M4 上测得的（Release 构建，Apple clang 17），在其他机器上会有所不同；只有计算出的数值应当一致。</p>
+</section>
+<section id="id3">
+<h2>准备工作<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">4</span>
+</pre></div>
+</div>
+<p>C++ 基准程序以及 <code class="docutils literal notranslate"><span class="pre">summarize_internal.py</span></code>、<code class="docutils literal notranslate"><span class="pre">summarize_referee.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">summarize_hadamag.py</span></code> 不需要其他依赖。<code class="docutils literal notranslate"><span class="pre">summarize_scalar.py</span></code>、<code class="docutils literal notranslate"><span class="pre">summarize_mps.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">summarize_prefix.py</span></code> 需要 NumPy 和 pandas。外部基线需要 NumPy 和 Qiskit（<code class="docutils literal notranslate"><span class="pre">run_scalar.py</span></code>）、Qiskit Aer（<code class="docutils literal notranslate"><span class="pre">run_mps.py</span></code>、<code class="docutils literal notranslate"><span class="pre">check_truncation.py</span></code>）或带 HadaMAG.jl 的 Julia（<code class="docutils literal notranslate"><span class="pre">compare_hadamag.py</span></code>、<code class="docutils literal notranslate"><span class="pre">hadamag-manifest.toml</span></code>）。</p>
+</section>
+<section id="id4">
+<h2>快速基准测试<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>每条命令最多耗时几秒。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./build/magicq_bench<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">5</span>
+./build/magicq_bench<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p>计算随机 12 量子比特态的精确 <span class="math notranslate nohighlight">\(M_2\)</span>，分别用一个和四个工作线程各重复五次（参数：量子比特数、线程数、重复次数）。单线程每次调用约 0.036 s，四线程约 0.014 s。对所有重复和线程数，<code class="docutils literal notranslate"><span class="pre">M2_bits</span></code> 均为 10.0014223363。随机态由固定种子的 <code class="docutils literal notranslate"><span class="pre">std::normal_distribution</span></code> 生成，因此换用另一个 C++ 标准库会构造出不同的态，并打印不同的值。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./build/magicq_kernels<span class="w"> </span>pure<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">1</span>
+./build/magicq_kernels<span class="w"> </span>mixed<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>在同一输入上运行 Pauli 四阶矩的四种实现（参数：pure 或 mixed、量子比特数、重复次数、线程数）。对 12 个纯态量子比特：<code class="docutils literal notranslate"><span class="pre">unsigned_full</span></code> 0.069 s，<code class="docutils literal notranslate"><span class="pre">paired_serial</span></code> 和 <code class="docutils literal notranslate"><span class="pre">paired_parallel</span></code> 0.035 s，<code class="docutils literal notranslate"><span class="pre">signed_full</span></code> 0.087 s；四者给出相同的 <code class="docutils literal notranslate"><span class="pre">M2_bits</span></code>。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./build/magicq_qutrit_bench<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">3</span>
+./build/magicq_mixed_prefix_bench<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">3</span>
+./build/magicq_network_bench
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">magicq_qutrit_bench</span></code>（最大三能级系统（qutrit）数、重复次数）分别由振幅和经由密度矩阵计算同一个纯态的 mana；<code class="docutils literal notranslate"><span class="pre">mana_bits</span></code> 一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">magicq_mixed_prefix_bench</span></code>（格点数、纯态键维上限、重复次数）约 0.031 s 完成一个 12 格点混态 MPO 全部前缀矩的缩并。计时之前，它先将一个四格点块与其稠密约化密度矩阵核对；<code class="docutils literal notranslate"><span class="pre">block4_error</span></code> 约为 <span class="math notranslate nohighlight">\(3\times10^{-15}\)</span>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">magicq_network_bench</span></code> 在 16 到 96 个格点上为复本缩并和 Pauli 采样计时。<code class="docutils literal notranslate"><span class="pre">W2_bits</span></code> 是 <a class="reference internal" href="quickstart.html"><span class="doc">快速入门</span></a> 中退极化 T 态的精确值 -0.127706，该态经 Clifford 门分布到整条链上；纯的编码态的 <code class="docutils literal notranslate"><span class="pre">sampled_M2_bits</span></code> 以打印出的标准误差（128 个样本时约 0.042）在精确值 0.415037 附近散布。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>外部比较的冒烟测试<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>计时驱动脚本提供小规模设置，可在几秒内覆盖每个后端：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>benchmarks/run_scalar.py<span class="w"> </span>./build/magicq_scalar_bench<span class="w"> </span>results/scalar-smoke<span class="w"> </span>smoke
+python3<span class="w"> </span>benchmarks/run_mps.py<span class="w"> </span>./build/magicq_mps_bench<span class="w"> </span>results/mps-smoke<span class="w"> </span>--smoke
+python3<span class="w"> </span>benchmarks/run_prefix.py<span class="w"> </span>./build/magicq_mixed_prefix_bench<span class="w"> </span>results/prefix.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--machine<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_scalar.py</span> <span class="pre">...</span> <span class="pre">smoke</span></code> 在四个量子比特上（纯态和混态）为两个 MagicQ 入口、两个 NumPy 基线和两个 Qiskit 基线计时，并打印 <code class="docutils literal notranslate"><span class="pre">84</span> <span class="pre">measured</span> <span class="pre">rows</span> <span class="pre">verified</span></code>：所有后端给出的四阶矩在相对 <span class="math notranslate nohighlight">\(10^{-10}\)</span> 内一致。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_mps.py</span> <span class="pre">--smoke</span></code> 分别用 MagicQ 和 Qiskit Aer 的矩阵乘积态方法演化同一条线路，并比较完整的块密度矩阵（<code class="docutils literal notranslate"><span class="pre">max_matrix_error</span></code> 列）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_prefix.py</span></code> 运行完整的前缀套件（5 种形状，7 次重复；耗时几秒），并在每条计时旁保存 <code class="docutils literal notranslate"><span class="pre">full_purity</span></code>、<code class="docutils literal notranslate"><span class="pre">full_w2_bits</span></code> 和 <code class="docutils literal notranslate"><span class="pre">block4_error</span></code>。</p></li>
+</ul>
+<p>每个输出目录中还有一个 <code class="docutils literal notranslate"><span class="pre">environment.json</span></code>，记录平台和软件包版本。</p>
+</section>
+<section id="id6">
+<h2>完整套件<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>请在没有其他负载的空闲机器上运行这些套件。归档的扫描运行在 Apple M4 和 AMD EPYC 7H12 的 Slurm 分配上；在 Linux 上，驱动脚本用 <code class="docutils literal notranslate"><span class="pre">taskset</span></code> 将每个进程绑定到其核心。对于 <code class="docutils literal notranslate"><span class="pre">hadamag</span></code> 扫描，<code class="docutils literal notranslate"><span class="pre">referee_suites.py</span></code> 还需要 <code class="docutils literal notranslate"><span class="pre">--project</span></code> 参数，指向一个已执行 instantiate 的 HadaMAG 检出目录。</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>测量项目</p></th>
+<th class="head"><p>命令</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>标量四阶矩，对比 NumPy 和 Qiskit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/run_scalar.py</span> <span class="pre">./build/magicq_scalar_bench</span> <span class="pre">DEST</span> <span class="pre">external</span></code>
+（另有 <code class="docutils literal notranslate"><span class="pre">ablation</span></code> 和 <code class="docutils literal notranslate"><span class="pre">long-xor</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p>纯态 <span class="math notranslate nohighlight">\(M_2\)</span>，对比 HadaMAG.jl</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/compare_hadamag.py</span> <span class="pre">build/magicq_scalar_bench</span> <span class="pre">PATH/TO/HadaMAG.jl</span> <span class="pre">DEST</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>矩阵乘积态，对比 Qiskit Aer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/run_mps.py</span> <span class="pre">./build/magicq_mps_bench</span> <span class="pre">DEST</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>混态前缀缩并</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/run_prefix.py</span> <span class="pre">./build/magicq_mixed_prefix_bench</span> <span class="pre">DEST.csv</span> <span class="pre">--machine</span> <span class="pre">NAME</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>第二轮和第三轮扫描</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/referee_suites.py</span> <span class="pre">{external,long-xor,hadamag}</span> <span class="pre">build</span> <span class="pre">DEST</span></code> 和
+<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/referee_internal.py</span> <span class="pre">build</span> <span class="pre">DEST</span> <span class="pre">--machine</span> <span class="pre">NAME</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>采样与复本缩并的开销随键维数的变化</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/referee_networks.py</span> <span class="pre">build</span> <span class="pre">DEST</span> <span class="pre">--machine</span> <span class="pre">NAME</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>截断对照（不计时）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">benchmarks/check_truncation.py</span> <span class="pre">./build/magicq_mps_bench</span> <span class="pre">DEST</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每个脚本都可用 <code class="docutils literal notranslate"><span class="pre">--help</span></code> 打印其选项。要将新的扫描与归档比较，请把其原始表格复制为汇总脚本所读取的 <code class="docutils literal notranslate"><span class="pre">cpu03-*</span></code> 文件名（见各 <code class="docutils literal notranslate"><span class="pre">summarize_*.py</span></code> 的 docstring）。</p>
+</section>
+<section id="id7">
+<h2>重新生成归档的汇总<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>六个汇总脚本从原始样本重新计算已发表的计时汇总：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span>internal<span class="w"> </span>referee<span class="w"> </span>hadamag<span class="w"> </span>scalar<span class="w"> </span>mps<span class="w"> </span>prefix<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>python3<span class="w"> </span>benchmarks/summarize_<span class="nv">$s</span>.py
+<span class="k">done</span>
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>applications/data
+</pre></div>
+</div>
+<p>它们会重写 <code class="docutils literal notranslate"><span class="pre">cpu03-referee-internal-ranges.csv</span></code>、<code class="docutils literal notranslate"><span class="pre">cpu03-referee-ranges.csv</span></code> 和 <code class="docutils literal notranslate"><span class="pre">cpu03-hadamag-summary.csv</span></code>，并打印其余汇总，例如：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Apple_M4: 16 shapes, 14 with lower MagicQ median; Aer/MagicQ time ratio range 0.961 to 10.4; max entry error 7.76e-12
+</pre></div>
+</div>
+<p>重写后的文件与随仓库分发的文件完全相同，因此 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> 不打印任何内容。</p>
+</section>
+<section id="id8">
+<h2>局限<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>计时结果取决于处理器、内存系统、编译器和后台负载；在另一台机器上的快速运行不会复现归档的数值。</p></li>
+<li><p>归档的外部基线使用的是与原始数据一同记录的软件包版本。NumPy、Qiskit、Aer 或 HadaMAG 的其他版本可能更快，也可能更慢。</p></li>
+<li><p>比值范围描述的是两台机器上的三轮扫描。它们不是置信区间，也不能预测其他硬件上的表现。</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="docs.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">构建本文档</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="physics.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">复现物理研究</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; MagicQ contributors, MIT License
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">复现性能测量</a><ul>
+<li><a class="reference internal" href="#id2">计时的测量与报告方式</a></li>
+<li><a class="reference internal" href="#id3">准备工作</a></li>
+<li><a class="reference internal" href="#id4">快速基准测试</a></li>
+<li><a class="reference internal" href="#id5">外部比较的冒烟测试</a></li>
+<li><a class="reference internal" href="#id6">完整套件</a></li>
+<li><a class="reference internal" href="#id7">重新生成归档的汇总</a></li>
+<li><a class="reference internal" href="#id8">局限</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2caa9db7"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

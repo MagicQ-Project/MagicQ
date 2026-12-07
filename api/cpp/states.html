@@ -1,0 +1,668 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Gates and circuits (magicq/circuits.hpp)" href="circuits.html"><link rel="prev" title="Types and version (magicq/types.hpp, magicq/version.hpp)" href="types.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>States, densities and noise (magicq/states.hpp) - MagicQ 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">MagicQ 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">MagicQ 0.1.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">English</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../en/index.html">English documentation</a><input aria-label="Toggle navigation of English documentation" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../en/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../en/tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/first.html">First calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/states.html">State vectors and bit order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/circuits.html">Gates and circuits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/density.html">Density matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/noise.html">Noise channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/magic.html">Stabilizer Rényi entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/xor_trace.html">Inside the Pauli transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mixedmagic.html">Robustness and the W2 witness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/filtered_witness.html">Witness orders and the filtered witness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mixed_bell.html">Bell magic of mixed states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/qutrit_mana.html">Qutrit mana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mps.html">Matrix product states and sampled SRE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/entanglement.html">Entanglement and magic of two qubits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/mpo.html">Noisy encoding with a density MPO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/block_witness.html">Subsystem witnesses on a chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/sampled_witness.html">Sampled witness of a long mixed chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/charge_blocks.html">Charge asymmetry of blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/cpu.html">CPU workers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/physics.html">Reproducing the physics studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/docs.html">Building this documentation</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">中文</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../zh/index.html">中文文档</a><input aria-label="Toggle navigation of 中文文档" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/install.html">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/quickstart.html">快速入门</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../zh/tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/first.html">第一个计算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/states.html">态矢量与比特顺序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/circuits.html">门与线路</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/density.html">密度矩阵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/noise.html">噪声信道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/magic.html">稳定子 Rényi 熵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/xor_trace.html">深入 Pauli 变换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mixedmagic.html">鲁棒性与 W2 见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/filtered_witness.html">见证量的阶与过滤见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mixed_bell.html">混合态的 Bell magic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/qutrit_mana.html">三能级系统（qutrit）的 mana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mps.html">矩阵乘积态与采样的稳定子 Rényi 熵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/entanglement.html">两量子比特的纠缠与非稳定子性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/mpo.html">用密度 MPO 做含噪编码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/block_witness.html">链上的子系统见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/sampled_witness.html">长混合链的采样见证量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/charge_blocks.html">块的电荷不对称性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/cpu.html">CPU 工作线程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/physics.html">复现物理研究</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/performance.html">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/docs.html">构建本文档</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference / API 参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">API reference / API 参考</a><input aria-label="Toggle navigation of API reference / API 参考" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="types.html">Types and version (magicq/types.hpp, magicq/version.hpp)</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">States, densities and noise (magicq/states.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="circuits.html">Gates and circuits (magicq/circuits.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="magic.html">Magic measures (magicq/magic.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tensor_networks.html">Tensor networks (magicq/tensor_networks.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="models.html">Many-body models (magicq/models.hpp)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel.html">CPU workers (magicq/parallel.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">Python API</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/MagicQ-Project/MagicQ/blob/main/docs/api/cpp/states.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/MagicQ-Project/MagicQ/edit/main/docs/api/cpp/states.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="states-densities-and-noise-magicq-states-hpp">
+<h1>States, densities and noise (magicq/states.hpp)<a class="headerlink" href="#states-densities-and-noise-magicq-states-hpp" title="Link to this heading">¶</a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv46magicq">
+<span id="_CPPv36magicq"></span><span id="_CPPv26magicq"></span><span id="magicq"></span><span class="target" id="namespacemagicq"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">magicq</span></span></span><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq12evolve_exactERK5StateRK10Amplitudesd">
+<span id="_CPPv3N6magicq12evolve_exactERK5StateRK10Amplitudesd"></span><span id="_CPPv2N6magicq12evolve_exactERK5StateRK10Amplitudesd"></span><span id="magicq::evolve_exact__StateCR.AmplitudesCR.double"></span><span class="target" id="namespacemagicq_1a56af8d1abd97f71c0f78579f7e457c0a"></span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">evolve_exact</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">psi</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hamiltonian</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">time</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq12evolve_exactERK5StateRK10Amplitudesd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5gibbsEjRK10Amplitudesd">
+<span id="_CPPv3N6magicq5gibbsEjRK10Amplitudesd"></span><span id="_CPPv2N6magicq5gibbsEjRK10Amplitudesd"></span><span id="magicq::gibbs__unsigned.AmplitudesCR.double"></span><span class="target" id="namespacemagicq_1ac810e0c1bcd02e639aca7631d68c5601"></span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gibbs</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hamiltonian</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">beta</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq5gibbsEjRK10Amplitudesd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq15xxz_hamiltonianEjdd">
+<span id="_CPPv3N6magicq15xxz_hamiltonianEjdd"></span><span id="_CPPv2N6magicq15xxz_hamiltonianEjdd"></span><span id="magicq::xxz_hamiltonian__unsigned.double.double"></span><span class="target" id="namespacemagicq_1a958eb2e394d2fbc9c753ba4a9e76bb83"></span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xxz_hamiltonian</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">delta</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">exchange</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq15xxz_hamiltonianEjdd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7DensityE">
+<span id="_CPPv3N6magicq7DensityE"></span><span id="_CPPv2N6magicq7DensityE"></span><span id="magicq::Density"></span><span class="target" id="classmagicq_1_1Density"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Density</span></span></span><a class="headerlink" href="#_CPPv4N6magicq7DensityE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;magicq/states.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density6qubitsEv">
+<span id="_CPPv3NK6magicq7Density6qubitsEv"></span><span id="_CPPv2NK6magicq7Density6qubitsEv"></span><span id="magicq::Density::qubitsC"></span><span class="target" id="classmagicq_1_1Density_1a4b53492c23a76229187f90241810e5d0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qubits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density6qubitsEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density9dimensionEv">
+<span id="_CPPv3NK6magicq7Density9dimensionEv"></span><span id="_CPPv2NK6magicq7Density9dimensionEv"></span><span id="magicq::Density::dimensionC"></span><span class="target" id="classmagicq_1_1Density_1a342c1e450ca9bfa23ecfc1d1b41ff80e"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dimension</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density9dimensionEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density8elementsEv">
+<span id="_CPPv3NK6magicq7Density8elementsEv"></span><span id="_CPPv2NK6magicq7Density8elementsEv"></span><span id="magicq::Density::elementsC"></span><span class="target" id="classmagicq_1_1Density_1ae2a5dc2fc28ccd19ddb9b03a06c6e11c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">elements</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density8elementsEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density11probabilityENSt6size_tE">
+<span id="_CPPv3NK6magicq7Density11probabilityENSt6size_tE"></span><span id="_CPPv2NK6magicq7Density11probabilityENSt6size_tE"></span><span id="magicq::Density::probability__std::sC"></span><span class="target" id="classmagicq_1_1Density_1a0576f6ce5d44ee74a00fc3293c86d3b8"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">probability</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density11probabilityENSt6size_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density12sample_basisENSt6size_tENSt8uint64_tE">
+<span id="_CPPv3NK6magicq7Density12sample_basisENSt6size_tENSt8uint64_tE"></span><span id="_CPPv2NK6magicq7Density12sample_basisENSt6size_tENSt8uint64_tE"></span><span id="magicq::Density::sample_basis__std::s.std::uint64_tC"></span><span class="target" id="classmagicq_1_1Density_1ad5fae93618324b7c3b03771220165d00"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sample_basis</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shots</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">seed</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density12sample_basisENSt6size_tENSt8uint64_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density6purityEv">
+<span id="_CPPv3NK6magicq7Density6purityEv"></span><span id="_CPPv2NK6magicq7Density6purityEv"></span><span id="magicq::Density::purityC"></span><span class="target" id="classmagicq_1_1Density_1a3adefb6802ee2b099aa224bb4f53c027"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">purity</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density6purityEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density19von_neumann_entropyEv">
+<span id="_CPPv3NK6magicq7Density19von_neumann_entropyEv"></span><span id="_CPPv2NK6magicq7Density19von_neumann_entropyEv"></span><span id="magicq::Density::von_neumann_entropyC"></span><span class="target" id="classmagicq_1_1Density_1a104c15603c321bf40b46df82ebe60beb"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">von_neumann_entropy</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density19von_neumann_entropyEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq7Density7reducedERKNSt6vectorIjEE">
+<span id="_CPPv3NK6magicq7Density7reducedERKNSt6vectorIjEE"></span><span id="_CPPv2NK6magicq7Density7reducedERKNSt6vectorIjEE"></span><span id="magicq::Density::reduced__std::vector:unsigned:CRC"></span><span class="target" id="classmagicq_1_1Density_1a77dffd84e79e07fbf17919a2d831bd86"></span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reduced</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">unsigned</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">keep</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq7Density7reducedERKNSt6vectorIjEE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density5applyERK4Gate">
+<span id="_CPPv3N6magicq7Density5applyERK4Gate"></span><span id="_CPPv2N6magicq7Density5applyERK4Gate"></span><span id="magicq::Density::apply__GateCR"></span><span class="target" id="classmagicq_1_1Density_1afc496302cec5b61c9491ea4211f074d9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="circuits.html#_CPPv4N6magicq4GateE" title="magicq::Gate"><span class="n"><span class="pre">Gate</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">g</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density5applyERK4Gate" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density10depolarizeEjd">
+<span id="_CPPv3N6magicq7Density10depolarizeEjd"></span><span id="_CPPv2N6magicq7Density10depolarizeEjd"></span><span id="magicq::Density::depolarize__unsigned.double"></span><span class="target" id="classmagicq_1_1Density_1ad35d12c9d72b1658f3bc88f4b00b4364"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">depolarize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">q</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density10depolarizeEjd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density7dephaseEjd">
+<span id="_CPPv3N6magicq7Density7dephaseEjd"></span><span id="_CPPv2N6magicq7Density7dephaseEjd"></span><span id="magicq::Density::dephase__unsigned.double"></span><span class="target" id="classmagicq_1_1Density_1ae4918abe38b19e29055e7078d0b496ce"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dephase</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">q</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density7dephaseEjd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density14amplitude_dampEjd">
+<span id="_CPPv3N6magicq7Density14amplitude_dampEjd"></span><span id="_CPPv2N6magicq7Density14amplitude_dampEjd"></span><span id="magicq::Density::amplitude_damp__unsigned.double"></span><span class="target" id="classmagicq_1_1Density_1a7c128cab0b66718293112ae614aa853f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">amplitude_damp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">q</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density14amplitude_dampEjd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density11apply_krausERKNSt6vectorIjEERKNSt6vectorI10AmplitudesEE">
+<span id="_CPPv3N6magicq7Density11apply_krausERKNSt6vectorIjEERKNSt6vectorI10AmplitudesEE"></span><span id="_CPPv2N6magicq7Density11apply_krausERKNSt6vectorIjEERKNSt6vectorI10AmplitudesEE"></span><span id="magicq::Density::apply_kraus__std::vector:unsigned:CR.std::vector:Amplitudes:CR"></span><span class="target" id="classmagicq_1_1Density_1aa3715ecf5e4f97a964778150b5cd15c4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply_kraus</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">unsigned</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">sites</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">operators</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density11apply_krausERKNSt6vectorIjEERKNSt6vectorI10AmplitudesEE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density11from_matrixEj10Amplitudes">
+<span id="_CPPv3N6magicq7Density11from_matrixEj10Amplitudes"></span><span id="_CPPv2N6magicq7Density11from_matrixEj10Amplitudes"></span><span id="magicq::Density::from_matrix__unsigned.Amplitudes"></span><span class="target" id="classmagicq_1_1Density_1a5087cf31d6b5a3d098f4e5ae51637970"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">from_matrix</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span>, <a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">row_major</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density11from_matrixEj10Amplitudes" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density4pureERK5State">
+<span id="_CPPv3N6magicq7Density4pureERK5State"></span><span id="_CPPv2N6magicq7Density4pureERK5State"></span><span id="magicq::Density::pure__StateCR"></span><span class="target" id="classmagicq_1_1Density_1ab5e113f33be5662f7a8d44236e2ce490"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pure</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">psi</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density4pureERK5State" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density15maximally_mixedEj">
+<span id="_CPPv3N6magicq7Density15maximally_mixedEj"></span><span id="_CPPv2N6magicq7Density15maximally_mixedEj"></span><span id="magicq::Density::maximally_mixed__unsigned"></span><span class="target" id="classmagicq_1_1Density_1aa4d82c27d9555c500bd1e6bd3dff9677"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximally_mixed</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density15maximally_mixedEj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Density7mixtureERKNSt6vectorIdEERKNSt6vectorI5StateEE">
+<span id="_CPPv3N6magicq7Density7mixtureERKNSt6vectorIdEERKNSt6vectorI5StateEE"></span><span id="_CPPv2N6magicq7Density7mixtureERKNSt6vectorIdEERKNSt6vectorI5StateEE"></span><span id="magicq::Density::mixture__std::vector:double:CR.std::vector:State:CR"></span><span class="target" id="classmagicq_1_1Density_1a49078192fa684fd982ee5be7891b15be"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mixture</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">probabilities</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">states</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7Density7mixtureERKNSt6vectorIdEERKNSt6vectorI5StateEE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq12PauliDensityE">
+<span id="_CPPv3N6magicq12PauliDensityE"></span><span id="_CPPv2N6magicq12PauliDensityE"></span><span id="magicq::PauliDensity"></span><span class="target" id="classmagicq_1_1PauliDensity"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PauliDensity</span></span></span><a class="headerlink" href="#_CPPv4N6magicq12PauliDensityE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;magicq/states.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq12PauliDensity6qubitsEv">
+<span id="_CPPv3NK6magicq12PauliDensity6qubitsEv"></span><span id="_CPPv2NK6magicq12PauliDensity6qubitsEv"></span><span id="magicq::PauliDensity::qubitsC"></span><span class="target" id="classmagicq_1_1PauliDensity_1aa4d89aeb1fc6ec2f77d0cf13a3c2f555"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qubits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq12PauliDensity6qubitsEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq12PauliDensity12coefficientsEv">
+<span id="_CPPv3NK6magicq12PauliDensity12coefficientsEv"></span><span id="_CPPv2NK6magicq12PauliDensity12coefficientsEv"></span><span id="magicq::PauliDensity::coefficientsC"></span><span class="target" id="classmagicq_1_1PauliDensity_1a7c2d44dcd99aed2328df9b5ec5620cea"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">coefficients</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq12PauliDensity12coefficientsEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq12PauliDensity11coefficientENSt6size_tENSt6size_tE">
+<span id="_CPPv3NK6magicq12PauliDensity11coefficientENSt6size_tENSt6size_tE"></span><span id="_CPPv2NK6magicq12PauliDensity11coefficientENSt6size_tENSt6size_tE"></span><span id="magicq::PauliDensity::coefficient__std::s.std::sC"></span><span class="target" id="classmagicq_1_1PauliDensity_1a5fbdc33fda85e04bba5f4fbb27fd896a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">coefficient</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq12PauliDensity11coefficientENSt6size_tENSt6size_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq12PauliDensity10depolarizeEjd">
+<span id="_CPPv3N6magicq12PauliDensity10depolarizeEjd"></span><span id="_CPPv2N6magicq12PauliDensity10depolarizeEjd"></span><span id="magicq::PauliDensity::depolarize__unsigned.double"></span><span class="target" id="classmagicq_1_1PauliDensity_1a62ab915a0f538942ba12ca33488c3359"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">depolarize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">site</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">probability</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq12PauliDensity10depolarizeEjd" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq12PauliDensity5applyERK4Gated">
+<span id="_CPPv3N6magicq12PauliDensity5applyERK4Gated"></span><span id="_CPPv2N6magicq12PauliDensity5applyERK4Gated"></span><span id="magicq::PauliDensity::apply__GateCR.double"></span><span class="target" id="classmagicq_1_1PauliDensity_1ab082ad3dabae73e5c145682428c74d21"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="circuits.html#_CPPv4N6magicq4GateE" title="magicq::Gate"><span class="n"><span class="pre">Gate</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">gate</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">local_depolarization</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq12PauliDensity5applyERK4Gated" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq12PauliDensity4zeroEj">
+<span id="_CPPv3N6magicq12PauliDensity4zeroEj"></span><span id="_CPPv2N6magicq12PauliDensity4zeroEj"></span><span id="magicq::PauliDensity::zero__unsigned"></span><span class="target" id="classmagicq_1_1PauliDensity_1a76ce813bda1d48bbc1390eeb5fbfbfc9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq12PauliDensityE" title="magicq::PauliDensity"><span class="n"><span class="pre">PauliDensity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zero</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qubits</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq12PauliDensity4zeroEj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq12PauliDensity12from_densityERK7Density">
+<span id="_CPPv3N6magicq12PauliDensity12from_densityERK7Density"></span><span id="_CPPv2N6magicq12PauliDensity12from_densityERK7Density"></span><span id="magicq::PauliDensity::from_density__DensityCR"></span><span class="target" id="classmagicq_1_1PauliDensity_1a27a26aad4b4e5ed7097cdd36b98f8f3c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq12PauliDensityE" title="magicq::PauliDensity"><span class="n"><span class="pre">PauliDensity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">from_density</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq12PauliDensity12from_densityERK7Density" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5StateE">
+<span id="_CPPv3N6magicq5StateE"></span><span id="_CPPv2N6magicq5StateE"></span><span id="magicq::State"></span><span class="target" id="classmagicq_1_1State"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">State</span></span></span><a class="headerlink" href="#_CPPv4N6magicq5StateE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;magicq/states.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5State5StateE10Amplitudes">
+<span id="_CPPv3N6magicq5State5StateE10Amplitudes"></span><span id="_CPPv2N6magicq5State5StateE10Amplitudes"></span><span id="magicq::State::State__Amplitudes"></span><span class="target" id="classmagicq_1_1State_1a9333bf846a9846a76bc603a79dd72345"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">State</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">normalized_amplitudes</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq5State5StateE10Amplitudes" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq5State6qubitsEv">
+<span id="_CPPv3NK6magicq5State6qubitsEv"></span><span id="_CPPv2NK6magicq5State6qubitsEv"></span><span id="magicq::State::qubitsC"></span><span class="target" id="classmagicq_1_1State_1a92d96988b25d6a66e4d5af98ed020286"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qubits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq5State6qubitsEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq5State10amplitudesEv">
+<span id="_CPPv3NK6magicq5State10amplitudesEv"></span><span id="_CPPv2NK6magicq5State10amplitudesEv"></span><span id="magicq::State::amplitudesC"></span><span class="target" id="classmagicq_1_1State_1a40ca0098fd321864569675020f4d398d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="types.html#_CPPv4N6magicq10AmplitudesE" title="magicq::Amplitudes"><span class="n"><span class="pre">Amplitudes</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">amplitudes</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq5State10amplitudesEv" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq5State11probabilityENSt6size_tE">
+<span id="_CPPv3NK6magicq5State11probabilityENSt6size_tE"></span><span id="_CPPv2NK6magicq5State11probabilityENSt6size_tE"></span><span id="magicq::State::probability__std::sC"></span><span class="target" id="classmagicq_1_1State_1a7b8839786ae1b88827a84a8eaf172f61"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">probability</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq5State11probabilityENSt6size_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6magicq5State12sample_basisENSt6size_tENSt8uint64_tE">
+<span id="_CPPv3NK6magicq5State12sample_basisENSt6size_tENSt8uint64_tE"></span><span id="_CPPv2NK6magicq5State12sample_basisENSt6size_tENSt8uint64_tE"></span><span id="magicq::State::sample_basis__std::s.std::uint64_tC"></span><span class="target" id="classmagicq_1_1State_1ae6ceb3f4bcb05f65b38df48aef40fe35"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sample_basis</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shots</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">seed</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6magicq5State12sample_basisENSt6size_tENSt8uint64_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5State5applyERK4Gate">
+<span id="_CPPv3N6magicq5State5applyERK4Gate"></span><span id="_CPPv2N6magicq5State5applyERK4Gate"></span><span id="magicq::State::apply__GateCR"></span><span class="target" id="classmagicq_1_1State_1aa90600485db539efb57a3e9b10e60cff"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="circuits.html#_CPPv4N6magicq4GateE" title="magicq::Gate"><span class="n"><span class="pre">Gate</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">g</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq5State5applyERK4Gate" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5State4zeroEj">
+<span id="_CPPv3N6magicq5State4zeroEj"></span><span id="_CPPv2N6magicq5State4zeroEj"></span><span id="magicq::State::zero__unsigned"></span><span class="target" id="classmagicq_1_1State_1a0a7d8e174bbf0790bae8ee9f16eb9688"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zero</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq5State4zeroEj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5State5basisEjNSt6size_tE">
+<span id="_CPPv3N6magicq5State5basisEjNSt6size_tE"></span><span id="_CPPv2N6magicq5State5basisEjNSt6size_tE"></span><span id="magicq::State::basis__unsigned.std::s"></span><span class="target" id="classmagicq_1_1State_1ac294cf325526aaf64f13ed26312c7458"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">basis</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq5State5basisEjNSt6size_tE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq5State4plusEj">
+<span id="_CPPv3N6magicq5State4plusEj"></span><span id="_CPPv2N6magicq5State4plusEj"></span><span id="magicq::State::plus__unsigned"></span><span class="target" id="classmagicq_1_1State_1a7b509b1c12a9aaf463910a93f3088606"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq5StateE" title="magicq::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">plus</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq5State4plusEj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="circuits.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Gates and circuits (magicq/circuits.hpp)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="types.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Types and version (magicq/types.hpp, magicq/version.hpp)</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; MagicQ contributors, MIT License
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">States, densities and noise (magicq/states.hpp)</a><ul>
+<li><a class="reference internal" href="#_CPPv46magicq"><code class="docutils literal notranslate"><span class="pre">magicq</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N6magicq12evolve_exactERK5StateRK10Amplitudesd"><code class="docutils literal notranslate"><span class="pre">evolve_exact()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq5gibbsEjRK10Amplitudesd"><code class="docutils literal notranslate"><span class="pre">gibbs()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq15xxz_hamiltonianEjdd"><code class="docutils literal notranslate"><span class="pre">xxz_hamiltonian()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7DensityE"><code class="docutils literal notranslate"><span class="pre">magicq::Density</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density6qubitsEv"><code class="docutils literal notranslate"><span class="pre">qubits()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density9dimensionEv"><code class="docutils literal notranslate"><span class="pre">dimension()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density8elementsEv"><code class="docutils literal notranslate"><span class="pre">elements()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density11probabilityENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">probability()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density12sample_basisENSt6size_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">sample_basis()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density6purityEv"><code class="docutils literal notranslate"><span class="pre">purity()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density19von_neumann_entropyEv"><code class="docutils literal notranslate"><span class="pre">von_neumann_entropy()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq7Density7reducedERKNSt6vectorIjEE"><code class="docutils literal notranslate"><span class="pre">reduced()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density5applyERK4Gate"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density10depolarizeEjd"><code class="docutils literal notranslate"><span class="pre">depolarize()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density7dephaseEjd"><code class="docutils literal notranslate"><span class="pre">dephase()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density14amplitude_dampEjd"><code class="docutils literal notranslate"><span class="pre">amplitude_damp()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density11apply_krausERKNSt6vectorIjEERKNSt6vectorI10AmplitudesEE"><code class="docutils literal notranslate"><span class="pre">apply_kraus()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density11from_matrixEj10Amplitudes"><code class="docutils literal notranslate"><span class="pre">from_matrix()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density4pureERK5State"><code class="docutils literal notranslate"><span class="pre">pure()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density15maximally_mixedEj"><code class="docutils literal notranslate"><span class="pre">maximally_mixed()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Density7mixtureERKNSt6vectorIdEERKNSt6vectorI5StateEE"><code class="docutils literal notranslate"><span class="pre">mixture()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N6magicq12PauliDensityE"><code class="docutils literal notranslate"><span class="pre">magicq::PauliDensity</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4NK6magicq12PauliDensity6qubitsEv"><code class="docutils literal notranslate"><span class="pre">qubits()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq12PauliDensity12coefficientsEv"><code class="docutils literal notranslate"><span class="pre">coefficients()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq12PauliDensity11coefficientENSt6size_tENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">coefficient()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq12PauliDensity10depolarizeEjd"><code class="docutils literal notranslate"><span class="pre">depolarize()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq12PauliDensity5applyERK4Gated"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq12PauliDensity4zeroEj"><code class="docutils literal notranslate"><span class="pre">zero()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq12PauliDensity12from_densityERK7Density"><code class="docutils literal notranslate"><span class="pre">from_density()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N6magicq5StateE"><code class="docutils literal notranslate"><span class="pre">magicq::State</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N6magicq5State5StateE10Amplitudes"><code class="docutils literal notranslate"><span class="pre">State()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq5State6qubitsEv"><code class="docutils literal notranslate"><span class="pre">qubits()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq5State10amplitudesEv"><code class="docutils literal notranslate"><span class="pre">amplitudes()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq5State11probabilityENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">probability()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK6magicq5State12sample_basisENSt6size_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">sample_basis()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq5State5applyERK4Gate"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq5State4zeroEj"><code class="docutils literal notranslate"><span class="pre">zero()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq5State5basisEjNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">basis()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq5State4plusEj"><code class="docutils literal notranslate"><span class="pre">plus()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2caa9db7"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
