@@ -1,25 +1,24 @@
-# Citation metadata for the published release v0; commit is the commit the v0 tag points to.
+# Citation metadata for release 0.1.0 (tag v0.1.0), the first release on PyPI.
 # Release steps for later versions are in CONTRIBUTING.md.
 cff-version: 1.2.0
 title: "MagicQ"
 message: >-
-  If you use MagicQ, please cite the release you used. v0 is the only published release; no
-  DOI has been assigned.
+  If you use MagicQ, please cite the release you used. No DOI has been assigned.
 type: software
 authors:
   - family-names: "Li"
     given-names: "Han-Ze"
 abstract: >-
-  MagicQ is a C++17 library for studying quantum magic (nonstabilizerness) in pure and mixed
-  many-body states on CPUs. It includes streamed Pauli transforms, stabilizer Rényi entropies,
-  mixed-state witnesses and robustness of magic for up to three qubits. Matrix product states
-  and operators support spin-chain evolution and subsystem measurements.
-version: "v0"
-commit: "f436a85673784fbde33396377ba9d4cfc25b9f23"
-date-released: 2026-12-07
+  MagicQ is a C++17 library, with a Python package of the same API, for studying quantum magic
+  (nonstabilizerness) in pure and mixed many-body states on CPUs. It includes streamed Pauli
+  transforms, stabilizer Rényi entropies, mixed-state witnesses and robustness of magic for up
+  to three qubits. Matrix product states and operators support spin-chain evolution and
+  subsystem measurements.
+version: "0.1.0"
+date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/MagicQ-Project/MagicQ"
-url: "https://github.com/MagicQ-Project/MagicQ/releases/tag/v0"
+url: "https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0"
 keywords:
   - quantum magic
   - nonstabilizerness
@@ -27,3 +26,4 @@ keywords:
   - robustness of magic
   - tensor networks
   - C++
+  - Python

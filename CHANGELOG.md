@@ -7,8 +7,13 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
-This work is planned to become 0.1.0. It is not tagged, and nothing has been uploaded to PyPI
-or any other package index.
+## [0.1.0] - 2026-12-08
+
+First release on [PyPI](https://pypi.org/project/magicq/) (`python -m pip install magicq`)
+and the first with the Python module, tagged `v0.1.0`. The prebuilt wheels target standard
+CPython 3.9 to 3.15 on Linux x86_64 (manylinux2014, glibc 2.17 or later), macOS 11 or later on
+Apple silicon and Windows x64. A source build from the sdist can be tried on other platforms;
+free-threaded CPython is untested.
 
 ### Added
 
@@ -31,9 +36,11 @@ or any other package index.
   <https://magicq-project.github.io/MagicQ/>.
 - GitHub Actions workflows:
   - `python.yml`: Ruff, plus wheels built and tested on CPython 3.9, 3.13 and 3.14.
-  - `wheels.yml`: the sdist and wheels for manylinux2014 x86_64, macOS arm64 and Windows x64.
+  - `wheels.yml`: the sdist and wheels for CPython 3.9 to 3.15 on manylinux2014 x86_64,
+    macOS arm64 and Windows x64.
   - `release.yml`: releases from SemVer tags with checksums and build-provenance
-    attestations. Trusted Publishing to TestPyPI and PyPI stays off until a maintainer opts in.
+    attestations, and publishes to TestPyPI and PyPI through Trusted Publishing once a
+    maintainer opts in.
 - Editor and lint configuration: `.clang-format`, `.clang-tidy`, `.editorconfig` and
   `ruff.toml`.
 - `CONTRIBUTING.md`, issue and pull request templates, and this changelog.
@@ -56,8 +63,8 @@ or any other package index.
   with the minimum CMake version, under a plain CMake parent and a scikit-build parent. The
   installed-package consumer now also checks that the installed header and the CMake package
   versions agree.
-- The README is rewritten for new users. `CITATION.cff` now names the software author and the
-  commit of the `v0` tag.
+- The README is rewritten for new users and installs the Python package from PyPI.
+  `CITATION.cff` now names the software author and describes 0.1.0.
 
 ## [v0] - 2026-12-07
 
@@ -87,5 +94,6 @@ First public release, published as the
   consumer.
 - MIT license and `CITATION.cff`.
 
-[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0...HEAD
+[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0...v0.1.0
 [v0]: https://github.com/MagicQ-Project/MagicQ/releases/tag/v0

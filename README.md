@@ -5,7 +5,7 @@
 [![Documentation](https://github.com/MagicQ-Project/MagicQ/actions/workflows/docs.yml/badge.svg?branch=main)](https://magicq-project.github.io/MagicQ/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/MagicQ-Project/MagicQ/blob/main/LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
-[![PyPI: not published; install from source](https://img.shields.io/badge/PyPI-unpublished-lightgrey.svg)](https://github.com/MagicQ-Project/MagicQ#installation)
+[![PyPI version](https://img.shields.io/pypi/v/magicq.svg)](https://pypi.org/project/magicq/)
 [![DOI: none assigned; see CITATION.cff](https://img.shields.io/badge/DOI-unassigned-lightgrey.svg)](https://github.com/MagicQ-Project/MagicQ/blob/main/CITATION.cff)
 
 MagicQ computes the nonstabilizerness ("quantum magic") of pure and mixed quantum states on
@@ -18,15 +18,39 @@ its worked many-body examples.
 [中文](https://magicq-project.github.io/MagicQ/zh/index.html). Both cover installation, a
 quickstart, tutorials and the C++ and Python API reference.
 
-> **Release status.** The only published release is the tag
-> [`v0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0), which contains the C++
-> library. The `main` branch is preparing 0.1.0, which adds the Python module. Until 0.1.0 is
-> released, install from a source checkout as shown below. `magicq` is not on PyPI, and a
-> package of that name on any index is not this project.
+> **Release status.** MagicQ 0.1.0, tagged
+> [`v0.1.0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0) on 2026-12-08, is
+> the first release on [PyPI](https://pypi.org/project/magicq/) and the first with the Python
+> module. The earlier tag [`v0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0)
+> contains only the C++ library.
 
 ## Installation
 
 MagicQ runs on CPUs under Linux, macOS and Windows. It has no GPU or MPI backend.
+
+### Python package (PyPI)
+
+```bash
+python -m pip install magicq
+python -c "import magicq; print(magicq.__version__)"
+```
+
+The prebuilt wheels for 0.1.0 target standard CPython 3.9 to 3.15 on Linux x86_64 (glibc 2.17
+or later), macOS 11 or later on Apple silicon, and Windows x64. They need no compiler, and pip
+installs NumPy with them. On other platforms you can try a source build (see below); these
+are outside the tested matrix. Free-threaded CPython is untested.
+
+NumPy 2.3 and later have Linux x86_64 wheels only for glibc 2.27 or later. On older systems
+such as CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, and CPython 3.9 and
+3.10 still get a NumPy wheel. On CPython 3.11 to 3.13, install with
+
+```bash
+python -m pip install --prefer-binary magicq
+```
+
+so that pip takes the NumPy 2.2.6 wheel, the last with glibc 2.17 support, instead of
+compiling a newer NumPy. For CPython 3.14 and 3.15 NumPy has no wheel on these systems, so pip
+compiles it from source; use CPython 3.13 or earlier there to avoid that.
 
 ### C++ library (CMake, works offline)
 
@@ -49,9 +73,10 @@ and the benchmarks. To build only the library and its tests, add
 or later, `cmake --workflow --preset core` configures, builds and tests that configuration in
 `build/core`.
 
-### Python module (from a source checkout)
+### Python module from a source checkout (optional)
 
-You need Python 3.9 or later and the same C++17 compiler. In the checkout from above:
+Where a wheel fits, building from source is optional. You need Python 3.9 or later and the
+same C++17 compiler. In the checkout from above:
 
 ```bash
 python -m pip install .
@@ -148,7 +173,7 @@ for the whole C++ API, or one topic header. Each public header compiles on its o
 | Tensor networks ([`tensor_networks.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/tensor_networks.hpp)) | MPS and density-MPO evolution with truncation, Ising and XXZ operator MPOs, DMRG, Pauli sampling of M2 with a Hoeffding interval, exact replica contraction, sampled witnesses | Truncated results depend on the bond cap, so check convergence. When a gate discards more than 1e-24 of the weight, the positivity of a density MPO is checked densely. This check works up to eight sites; a longer chain throws and is left unchanged |
 | Models ([`models.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/models.hpp)) | The sampled stabilizer entropy of the periodic Ising ring, the two-copy edge replica, the four-replica onset contraction, the diffusive charge kernel and the random gates used by the applications | Specialized to the worked examples below |
 | CPU threads ([`parallel.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/parallel.hpp)) | Worker count per call. `threads = 0` never exceeds the hardware threads, the affinity mask or the Slurm allocation. `tune_threads` times the actual call. The dense fourth-moment sums give the same result for every worker count | Shared-memory threads in one process. The automatic choice is a guard, not an optimum |
-| Python (`import magicq`) | The C++ names, type stubs, NumPy input and output, the GIL released during native work | Built from source until 0.1.0 is released; CPython 3.9 or later |
+| Python (`import magicq`) | The C++ names, type stubs, NumPy input and output, the GIL released during native work | CPython 3.9 or later. PyPI wheels target standard CPython 3.9 to 3.15 on Linux x86_64, macOS arm64 and Windows x64; elsewhere a source build can be tried. Free-threaded CPython is untested |
 
 Continuous integration builds and tests the C++ library on Linux (GCC 14, Clang 18) and macOS
 arm64 (Apple Clang), and under AddressSanitizer and UndefinedBehaviorSanitizer. It builds and
@@ -184,17 +209,19 @@ use only the installed public API.
 
 If MagicQ contributes to your work, please cite the software version you used.
 [`CITATION.cff`](https://github.com/MagicQ-Project/MagicQ/blob/main/CITATION.cff) holds the
-metadata, and GitHub's "Cite this repository" button reads it. The file describes the only
-published release, [`v0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0). No DOI
-has been assigned. If you use an unreleased checkout, also give the commit hash.
+metadata, and GitHub's "Cite this repository" button reads it. The file describes release
+0.1.0, tagged [`v0.1.0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0). No
+DOI has been assigned. If you used the earlier C++-only tag `v0`, cite version `v0` instead.
+If you use an unreleased checkout, also give the commit hash.
 
 ```bibtex
-@software{MagicQ_v0,
+@software{MagicQ_0_1_0,
   author  = {Li, Han-Ze},
   title   = {{MagicQ}},
-  version = {v0},
+  version = {0.1.0},
+  date    = {2026-12-08},
   year    = {2026},
-  url     = {https://github.com/MagicQ-Project/MagicQ/releases/tag/v0}
+  url     = {https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0}
 }
 ```
 
