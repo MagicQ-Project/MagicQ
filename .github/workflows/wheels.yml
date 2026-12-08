@@ -167,6 +167,12 @@ jobs:
             "$RUNNER_TEMP/venv-${tag}/bin/python" -m pip install "${wheel}[test]"
             "$RUNNER_TEMP/venv-${tag}/bin/python" -m pytest
           done
+      # cibuildwheel keeps its own Python off PATH and the macOS runner has no `python`, so
+      # the manifest check gets a known host CPython on every platform, as in the sdist job.
+      - name: Set up CPython 3.13 for the wheel check
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
       - name: Check the wheels (one version, release platform tags, glibc 2.17)
         env:
           PLATFORM: ${{ matrix.platform }}
