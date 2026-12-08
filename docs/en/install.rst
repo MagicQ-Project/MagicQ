@@ -7,9 +7,50 @@ Apple silicon and 64-bit Windows. The C++ build needs a C++17 compiler and CMake
 later; Eigen 5.0.1 is vendored in ``third_party/eigen``, so the C++ build has no other
 dependency and works offline.
 
-The released version is the ``v0`` tag. The Python module and the version number 0.1.0
-are on the main branch and not yet released; until a release is published, install the
-Python module from a checkout as shown below.
+MagicQ 0.1.0 (tag ``v0.1.0``, released 2026-12-08) is the first release on
+`PyPI <https://pypi.org/project/magicq/>`_ and the first with the Python module. The
+earlier tag ``v0`` contains only the C++ library.
+
+Python package
+--------------
+
+.. code-block:: sh
+
+   python -m pip install magicq
+   python -c "import magicq; print(magicq.__version__)"
+
+The prebuilt wheels for 0.1.0 target standard CPython 3.9 to 3.15 on:
+
+* Linux x86-64 with glibc 2.17 or later (manylinux2014);
+* macOS 11 or later on Apple silicon;
+* 64-bit Windows.
+
+A wheel needs no compiler, and pip installs NumPy with it. On other platforms you can try
+a source build (see `Python module from source`_); these are outside the tested matrix.
+Free-threaded CPython is untested.
+
+NumPy on older Linux
+~~~~~~~~~~~~~~~~~~~~
+
+NumPy 2.3 and later have Linux x86-64 wheels only for glibc 2.27 or later. On older
+systems, such as CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, but
+depending on the Python version pip may compile NumPy from source:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - CPython
+     - NumPy on glibc 2.17 to 2.26
+   * - 3.9, 3.10
+     - ``python -m pip install magicq`` installs a NumPy wheel (2.0.2 or 2.2.6).
+   * - 3.11 to 3.13
+     - ``python -m pip install --prefer-binary magicq`` installs the NumPy 2.2.6 wheel,
+       the last with glibc 2.17 support, instead of compiling a newer NumPy.
+   * - 3.14, 3.15
+     - NumPy has no wheel for these systems, so pip compiles it from source, which needs
+       C and C++ compilers recent enough for NumPy. Use CPython 3.13 or earlier to avoid
+       this.
 
 C++ library, tests and programs
 -------------------------------
@@ -68,12 +109,12 @@ Install the library and link the exported target ``MagicQ::magicq``:
 the package accepts any 0.1.x. Added with ``add_subdirectory`` or ``FetchContent``, MagicQ
 builds only the library unless the options above are set.
 
-Python module
--------------
+Python module from source
+-------------------------
 
-The module needs Python 3.9 or later and NumPy. pip builds it from source with
-scikit-build-core and nanobind, which it downloads as build requirements, and the same
-C++17 compiler.
+Where a wheel fits, building from source is optional. The module needs Python 3.9 or later
+and NumPy. pip builds it from source with scikit-build-core and nanobind, which it
+downloads as build requirements, and the same C++17 compiler.
 
 .. code-block:: sh
 
@@ -82,14 +123,15 @@ C++17 compiler.
    python -m pip install .
    python -c "import magicq; print(magicq.__version__)"
 
+To build the source distribution from PyPI instead of installing a wheel, run
+``python -m pip install --no-binary magicq magicq``.
+
 To run the Python tests from the checkout:
 
 .. code-block:: sh
 
    python -m pip install ".[test]"
    python -m pytest
-
-``magicq`` is not on PyPI. A package of that name on another index is not this project.
 
 Worker threads
 --------------
