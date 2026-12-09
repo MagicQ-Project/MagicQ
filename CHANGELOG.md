@@ -7,6 +7,23 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+### Changed
+
+- `fourth_moment` no longer copies a complex pure state into two expanded arrays (64 bytes per
+  amplitude, 16 MiB at 18 qubits). The kernel reads the amplitudes in place and forms each
+  product a conj(b) with two-lane shuffles, using the same products and sums as before.
+- When the transform stages that cross cache blocks need more than one sweep, `fourth_moment`
+  now runs them strip by strip through a small buffer, avoiding repeated whole-array sweeps for
+  those stages. With the default tuning this applies to pure states from 16 qubits and to density
+  matrices from 13 qubits. There only the order in which fourth powers are added changes; below
+  these sizes the arithmetic is unchanged. The value still does not depend on the worker count.
+
+### Added
+
+- The CTest `fourth_moment_independent` checks `fourth_moment` against explicit Pauli-string
+  sums, closed forms for stabilizer, T-product and maximally mixed states, and `moments`, for
+  a range of radix and cache-block settings and several worker counts.
+
 ## [0.1.0] - 2026-12-08
 
 First release on [PyPI](https://pypi.org/project/magicq/) (`python -m pip install magicq`)
