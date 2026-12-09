@@ -6,12 +6,23 @@ import time
 
 import numpy as np
 import pytest
-from pauli_oracle import random_amplitudes
+from pauli_oracle import random_amplitudes, random_density
 from workers import TIMEOUT, Worker, run_all
 
 import magicq
 
 IDENTITY = magicq.Gate([0], np.eye(2))
+EXACT = magicq.Truncation(max_bond=0, cutoff=0.0)
+
+
+def entangling_layers(n: int, layers: int) -> magicq.Circuit:
+    circuit = magicq.Circuit(n)
+    for layer in range(layers):
+        for q in range(n):
+            circuit.h(q).t(q)
+        for q in range(layer % 2, n - 1, 2):
+            circuit.cnot(q, q + 1)
+    return circuit
 
 
 def run_while(target, probe, timeout: float = TIMEOUT):
@@ -77,6 +88,51 @@ def test_circuit_cannot_change_while_it_is_applied(rng):
     assert errors
     # Only refused calls overlapped the application; calls after it may have succeeded.
     assert len(circuit) >= length
+
+
+@pytest.mark.parametrize("kind", ["MPS", "MPO"])
+def test_network_size_read_during_a_mutation_is_refused(kind):
+    # MPS/MPO.apply replaces the site vector whose length qubits() and repr() report.
+    n = 12 if kind == "MPS" else 6
+    network = magicq.MPS.product("0" * n)
+    if kind == "MPO":
+        network = magicq.MPO.pure(network)
+    circuit = entangling_layers(n, 24)
+    errors = run_while(lambda: network.apply(circuit, EXACT), lambda: (network.qubits(), repr(network)))
+    assert errors and "being modified" in str(errors[0])
+    assert network.qubits() == n
+    assert repr(network) == f"<magicq.{kind} qubits={n}>"
+
+
+def longest_main_thread_pause(call) -> float:
+    """Run call() in a worker thread; return the longest pause of the main thread during it.
+
+    The pause is the largest gap between consecutive main-thread loop iterations inside the
+    call, as a fraction of the call's duration. Native work that keeps the GIL stalls the main
+    thread for about as long as the work itself.
+    """
+    window: list[float] = []
+    ticks: list[float] = []
+
+    def target():
+        window.append(time.perf_counter())
+        call()
+        window.append(time.perf_counter())
+
+    run_while(target, lambda: ticks.append(time.perf_counter()))
+    start, end = window
+    marks = [start, *(t for t in ticks if start < t < end), end]
+    return max(b - a for a, b in zip(marks, marks[1:])) / (end - start)
+
+
+def test_network_constructors_release_the_gil(rng):
+    # Canonicalization (MPS) and the dense positivity check (MPO) take tens of milliseconds
+    # here; with the GIL kept, the main thread would pause for nearly all of that time.
+    mps_tensors = magicq.MPS.from_state(magicq.State(random_amplitudes(16, rng)), EXACT).tensors()
+    rho = magicq.Density.from_matrix(random_density(6, rng, rank=8))
+    mpo_tensors = magicq.MPO.from_density(rho, EXACT).tensors()
+    assert longest_main_thread_pause(lambda: magicq.MPS(mps_tensors)) < 0.5
+    assert longest_main_thread_pause(lambda: magicq.MPO(mpo_tensors)) < 0.5
 
 
 def test_concurrent_reads_of_one_object(rng):

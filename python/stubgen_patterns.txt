@@ -1,0 +1,7 @@
+# Pattern file for nanobind's stub generator (python/CMakeLists.txt, nanobind_add_stub).
+#
+# The generator leaves module attributes named __version__ out of the stub. magicq._core
+# sets one (MAGICQ_VERSION_STRING), and magicq/__init__.py re-exports it, so declare it for
+# type checkers at the top of _core.pyi.
+^magicq\._core\.__prefix__$:
+    __version__: str

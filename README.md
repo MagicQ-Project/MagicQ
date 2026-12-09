@@ -9,10 +9,10 @@
 [![DOI: none assigned; see CITATION.cff](https://img.shields.io/badge/DOI-unassigned-lightgrey.svg)](https://github.com/MagicQ-Project/MagicQ/blob/main/CITATION.cff)
 
 MagicQ computes the nonstabilizerness ("quantum magic") of pure and mixed quantum states on
-CPUs. It is a C++17 library with a Python module that uses the same names. It handles dense
-state vectors and density matrices, noisy circuits, and matrix product states and operators
-for spin chains. The repository also contains the programs, archived data and scripts behind
-its worked many-body examples.
+CPUs. It is a C++17 library with a Python package that offers most of it under the same
+names. It handles dense state vectors and density matrices, noisy circuits, and matrix product
+states and operators for spin chains. The repository also contains the programs, archived data
+and scripts behind its worked many-body examples.
 
 **Documentation:** [English](https://magicq-project.github.io/MagicQ/en/index.html) ·
 [中文](https://magicq-project.github.io/MagicQ/zh/index.html). Both cover installation, a
@@ -173,12 +173,13 @@ for the whole C++ API, or one topic header. Each public header compiles on its o
 | Tensor networks ([`tensor_networks.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/tensor_networks.hpp)) | MPS and density-MPO evolution with truncation, Ising and XXZ operator MPOs, DMRG, Pauli sampling of M2 with a Hoeffding interval, exact replica contraction, sampled witnesses | Truncated results depend on the bond cap, so check convergence. When a gate discards more than 1e-24 of the weight, the positivity of a density MPO is checked densely. This check works up to eight sites; a longer chain throws and is left unchanged |
 | Models ([`models.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/models.hpp)) | The sampled stabilizer entropy of the periodic Ising ring, the two-copy edge replica, the four-replica onset contraction, the diffusive charge kernel and the random gates used by the applications | Specialized to the worked examples below |
 | CPU threads ([`parallel.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/parallel.hpp)) | Worker count per call. `threads = 0` never exceeds the hardware threads, the affinity mask or the Slurm allocation. `tune_threads` times the actual call. The dense fourth-moment sums give the same result for every worker count | Shared-memory threads in one process. The automatic choice is a guard, not an optimum |
-| Python (`import magicq`) | The C++ names, type stubs, NumPy input and output, the GIL released during native work | CPython 3.9 or later. PyPI wheels target standard CPython 3.9 to 3.15 on Linux x86_64, macOS arm64 and Windows x64; elsewhere a source build can be tried. Free-threaded CPython is untested |
+| Python (`import magicq`) | The C++ API under the same names, type stubs, NumPy input and output, the GIL released during native work | CPython 3.9 or later. PyPI wheels target standard CPython 3.9 to 3.15 on Linux x86_64, macOS arm64 and Windows x64; elsewhere a source build can be tried. Free-threaded CPython is untested. The model routines of `models.hpp` (`EdgeReplica`, `ising_ring_moment`, `haar_charge_gate`, `annealed_brickwork_onset`, `diffusive_charge_kernel`), `pauli_blocks` and `MPO::verify_positive` are C++ only |
 
 Continuous integration builds and tests the C++ library on Linux (GCC 14, Clang 18) and macOS
 arm64 (Apple Clang), and under AddressSanitizer and UndefinedBehaviorSanitizer. It builds and
-tests the Python package on Linux and macOS, and Python wheels for Linux x86_64, macOS arm64
-and Windows x64.
+tests the Python package on Linux and macOS, and type-checks it with `mypy --strict`. Python
+wheels are built and tested for Linux x86_64 and aarch64 (manylinux2014 and musllinux_1_2),
+macOS arm64 and x86_64, and Windows x64.
 
 ## Worked examples and reproducibility data
 
@@ -238,7 +239,11 @@ are recorded in [CHANGELOG.md](https://github.com/MagicQ-Project/MagicQ/blob/mai
 MagicQ is released under the
 [MIT License](https://github.com/MagicQ-Project/MagicQ/blob/main/LICENSE). The vendored,
 unmodified Eigen 5.0.1 headers keep their own licenses: Eigen is primarily MPL-2.0, and some
-files carry BSD or other MPL-2.0-compatible terms. See the
-[Eigen notices](https://github.com/MagicQ-Project/MagicQ/blob/main/third_party/README.md) and
-`third_party/eigen/COPYING.*`. Python wheels contain compiled Eigen code, so their license
-expression is `MIT AND MPL-2.0 AND Apache-2.0`.
+files carry Apache-2.0, BSD or other permissive notices. The Python extension also links
+nanobind (BSD-3-Clause) statically, with the MIT-licensed robin-map inside it. The license
+expression of the Python distributions is therefore
+`MIT AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND LicenseRef-Eigen-File-Notices`, and every
+distribution carries the license texts and notices it refers to. The Windows wheels also
+contain the Microsoft Visual C++ runtime `msvcp140.dll`. See the
+[third-party notes](https://github.com/MagicQ-Project/MagicQ/blob/main/third_party/README.md),
+`third_party/eigen/COPYING.*` and `third_party/licenses`.

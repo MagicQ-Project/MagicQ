@@ -5,10 +5,15 @@
 #                CPython that the pinned cibuildwheel (4.3.5) offers within requires-python
 #   full: false  one CPython (3.13) per platform: pull requests that touch the packaging
 #
-# Platforms, all required (a failure on any of them fails the run and blocks a release):
-#   linux-x86_64   manylinux2014: glibc 2.17 (CentOS/RHEL 7 clusters) or newer
-#   macos-arm64    macOS 11 or newer on Apple silicon
-#   windows-amd64  64-bit Windows
+# Platforms, all required (a failure on any of them fails the run and blocks a release), each
+# built and tested natively on a runner of its architecture:
+#   linux-x86_64       manylinux2014: glibc 2.17 (CentOS/RHEL 7 clusters) or newer
+#   linux-aarch64      manylinux2014 on 64-bit Arm: glibc 2.17 or newer
+#   musllinux-x86_64   musllinux_1_2: musl 1.2 (Alpine 3.13) or newer
+#   musllinux-aarch64  musllinux_1_2 on 64-bit Arm
+#   macos-arm64        macOS 11 or newer on Apple silicon
+#   macos-x86_64       macOS 11 or newer on Intel
+#   windows-amd64      64-bit Windows
 # Free-threaded CPython builds are not produced.
 name: Wheels
 
@@ -31,6 +36,7 @@ on:
       - CMakeLists.txt
       - include/magicq/version.hpp
       - python/**
+      - third_party/licenses/**
       - .github/workflows/wheels.yml
       - .github/scripts/release_check.py
 
@@ -115,10 +121,25 @@ jobs:
         include:
           - platform: linux-x86_64
             os: ubuntu-24.04
+            build: manylinux_x86_64
+          - platform: linux-aarch64
+            os: ubuntu-24.04-arm
+            build: manylinux_aarch64
+          - platform: musllinux-x86_64
+            os: ubuntu-24.04
+            build: musllinux_x86_64
+          - platform: musllinux-aarch64
+            os: ubuntu-24.04-arm
+            build: musllinux_aarch64
           - platform: macos-arm64
             os: macos-15
+            build: macosx_arm64
+          - platform: macos-x86_64
+            os: macos-15-intel
+            build: macosx_x86_64
           - platform: windows-amd64
             os: windows-2025
+            build: win_amd64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -128,16 +149,15 @@ jobs:
         with:
           output-dir: wheelhouse
         env:
-          # manylinux2014 2026.10.26 images carry CPython 3.9-3.15 and GCC 10.
-          CIBW_BUILD: >-
-            ${{ inputs.full
-            && 'cp3*-manylinux_x86_64 cp3*-macosx_arm64 cp3*-win_amd64'
-            || 'cp313-manylinux_x86_64 cp313-macosx_arm64 cp313-win_amd64' }}
+          # The manylinux2014 and musllinux_1_2 2026.10.26 images carry CPython 3.9-3.15;
+          # manylinux2014 has GCC 10.
+          CIBW_BUILD: ${{ format(inputs.full && 'cp3*-{0}' || 'cp313-{0}', matrix.build) }}
           CIBW_SKIP: cp3*t-*
-          CIBW_ARCHS_LINUX: x86_64
-          CIBW_ARCHS_MACOS: arm64
-          CIBW_ARCHS_WINDOWS: AMD64
+          CIBW_ARCHS: native
           CIBW_MANYLINUX_X86_64_IMAGE: manylinux2014
+          CIBW_MANYLINUX_AARCH64_IMAGE: manylinux2014
+          CIBW_MUSLLINUX_X86_64_IMAGE: musllinux_1_2
+          CIBW_MUSLLINUX_AARCH64_IMAGE: musllinux_1_2
           CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11.0
           CIBW_BUILD_VERBOSITY: 1
           # Each repaired wheel is installed with its test extra into a fresh environment and
@@ -145,24 +165,25 @@ jobs:
           CIBW_TEST_EXTRAS: test
           CIBW_TEST_SOURCES: tests/python pyproject.toml include/magicq/version.hpp
           CIBW_TEST_COMMAND: python -m pytest
-          # Linux wheels are tested inside the glibc 2.17 container, with numpy from a
-          # manylinux2014 wheel (newest: numpy 2.2.6, CPython 3.9-3.13). numpy publishes no
-          # glibc 2.17 wheel for CPython 3.14+, so those two are tested on the runner below.
+          # Linux wheels are tested inside their build container (glibc 2.17 or musl 1.2), with
+          # numpy from a binary wheel. numpy's manylinux2014 wheels end at numpy 2.2.6 and
+          # CPython 3.13 (x86_64 and aarch64), so the CPython 3.14 and 3.15 manylinux wheels
+          # are tested on the runner below. numpy has musllinux wheels for every CPython here.
           CIBW_TEST_ENVIRONMENT_LINUX: PIP_ONLY_BINARY=numpy
-          CIBW_TEST_SKIP: cp314-manylinux_x86_64 cp315-manylinux_x86_64
-      - name: Set up CPython 3.14 and 3.15 for the remaining Linux wheels
-        if: matrix.platform == 'linux-x86_64' && inputs.full
+          CIBW_TEST_SKIP: cp314-manylinux_* cp315-manylinux_*
+      - name: Set up CPython 3.14 and 3.15 for the remaining manylinux wheels
+        if: startsWith(matrix.platform, 'linux-') && inputs.full
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: |
             3.14
             3.15
-      - name: Test the CPython 3.14 and 3.15 Linux wheels on the runner (glibc 2.39)
-        if: matrix.platform == 'linux-x86_64' && inputs.full
+      - name: Test the CPython 3.14 and 3.15 manylinux wheels on the runner (glibc 2.39)
+        if: startsWith(matrix.platform, 'linux-') && inputs.full
         run: |
           for version in 3.14 3.15; do
             tag="cp${version/./}"
-            wheel=$(ls wheelhouse/*-"${tag}"-"${tag}"-manylinux*_x86_64.whl)
+            wheel=$(ls wheelhouse/*-"${tag}"-"${tag}"-manylinux*_"$(uname -m)".whl)
             "python${version}" -m venv "$RUNNER_TEMP/venv-${tag}"
             "$RUNNER_TEMP/venv-${tag}/bin/python" -m pip install "${wheel}[test]"
             "$RUNNER_TEMP/venv-${tag}/bin/python" -m pytest
@@ -173,10 +194,15 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - name: Check the wheels (one version, release platform tags, glibc 2.17)
+      - name: Check the wheels (one version, every CPython, release platform tags)
         env:
           PLATFORM: ${{ matrix.platform }}
-        run: python -I .github/scripts/release_check.py dists wheelhouse --platform "$PLATFORM"
+          PYTHONS: ${{ inputs.full && 'cp39 cp310 cp311 cp312 cp313 cp314 cp315' || 'cp313' }}
+        run: |
+          # One --python argument per CPython tag in PYTHONS.
+          # shellcheck disable=SC2086
+          python -I .github/scripts/release_check.py dists wheelhouse --platform "$PLATFORM" \
+            --python $PYTHONS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wheels-${{ matrix.platform }}

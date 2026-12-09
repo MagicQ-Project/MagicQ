@@ -144,19 +144,26 @@ void bind_states(nb::module_ &m) {
         .def(
             "__init__",
             [](PyState *s, const VectorIn &amplitudes) {
-                new (s) PyState(State(copy_vector(amplitudes)));
+                auto values = copy_vector(amplitudes);
+                new (s) PyState(without_gil([&] { return State(std::move(values)); }));
             },
             "amplitudes"_a, "Copy normalized amplitudes (length 2^n) into a new state.")
         .def(
             "__init__",
             [](PyState *s, std::vector<Complex> amplitudes) {
-                new (s) PyState(State(std::move(amplitudes)));
+                new (s) PyState(without_gil([&] { return State(std::move(amplitudes)); }));
             },
             "amplitudes"_a)
-        .def_static("zero", [](unsigned n) { return PyState(State::zero(n)); }, "n"_a)
-        .def_static("basis", [](unsigned n, std::size_t index) { return PyState(State::basis(n, index)); },
-                    "n"_a, "index"_a)
-        .def_static("plus", [](unsigned n) { return PyState(State::plus(n)); }, "n"_a)
+        .def_static("zero", [](unsigned n) { return PyState(without_gil([&] { return State::zero(n); })); },
+                    "n"_a)
+        .def_static(
+            "basis",
+            [](unsigned n, std::size_t index) {
+                return PyState(without_gil([&] { return State::basis(n, index); }));
+            },
+            "n"_a, "index"_a)
+        .def_static("plus", [](unsigned n) { return PyState(without_gil([&] { return State::plus(n); })); },
+                    "n"_a)
         .def("qubits", [](const PyState &s) { return s.value.qubits(); })
         .def(
             "amplitudes",

@@ -4,16 +4,21 @@
         Print the version CMake wrote into the package version file. With --tag, fail unless
         the tag is exactly v<MAJOR>.<MINOR>.<PATCH> of that version.
 
-    release_check.py dists DIR [--version X.Y.Z] [--platform KEY ...] [--summary FILE]
-        All distributions in DIR carry one project name and one version, in file names and
-        metadata, and contain no manuscript or cluster files. With --platform the wheels are
-        release builds: each must belong to one of the given platforms, every given platform
-        needs a wheel, and Linux wheels must install on glibc 2.17.
+    release_check.py dists DIR [--version X.Y.Z] [--platform KEY ...] [--python TAG ...]
+                     [--summary FILE]
+        All distributions in DIR are of the project magicq and carry one version, in file
+        names and metadata, and contain no manuscript or cluster files. With --platform the
+        wheels are release builds: each must belong to one of the given platforms, and every
+        given platform needs a wheel. Linux wheels must install on glibc 2.17 or musl 1.2,
+        and macOS wheels on macOS 11. With --python TAG ... (cp39 cp310 ...) the set is
+        exact: every given platform needs one wheel for each given CPython, built for that
+        CPython's own ABI (no free-threaded or stable-ABI wheels), and no other wheel.
 
     release_check.py site DIR
         The built documentation site contains static web content only.
 
-What a wheel contains at run time (version, py.typed, stubs) is tested by tests/python.
+What a wheel contains at run time (version, py.typed, stubs, license files) is tested by
+tests/python.
 """
 
 from __future__ import annotations
@@ -27,13 +32,21 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 SEMVER_TAG = re.compile(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+PROJECT = "magicq"
 WHEEL_NAME = re.compile(
-    r"^(?P<name>[^-]+)-(?P<version>[^-]+)(-\d[^-]*)?-(?P<python>[^-]+)-[^-]+-(?P<platform>[^-]+)\.whl$"
+    r"^(?P<name>[^-]+)-(?P<version>[^-]+)(-\d[^-]*)?"
+    r"-(?P<python>[^-]+)-(?P<abi>[^-]+)-(?P<platform>[^-]+)\.whl$"
 )
 PLATFORMS = {
     # glibc <= 2.17: manylinux1/2010/2014 or manylinux_2_5 ... manylinux_2_17.
     "linux-x86_64": re.compile(r"^manylinux(1|2010|2014|_2_([5-9]|1[0-7]))_x86_64$"),
-    "macos-arm64": re.compile(r"^macosx_\d+_\d+_(arm64|universal2)$"),
+    "linux-aarch64": re.compile(r"^manylinux(2014|_2_17)_aarch64$"),
+    # musl <= 1.2: musllinux_1_1 or musllinux_1_2.
+    "musllinux-x86_64": re.compile(r"^musllinux_1_[12]_x86_64$"),
+    "musllinux-aarch64": re.compile(r"^musllinux_1_[12]_aarch64$"),
+    # macOS <= 11.0.
+    "macos-arm64": re.compile(r"^macosx_(10_\d+|11_0)_(arm64|universal2)$"),
+    "macos-x86_64": re.compile(r"^macosx_(10_\d+|11_0)_(x86_64|universal2)$"),
     "windows-amd64": re.compile(r"^win_amd64$"),
 }
 FORBIDDEN = re.compile(
@@ -90,8 +103,12 @@ def read_sdist(path: Path) -> tuple[list[str], tuple[str, str], str]:
 
 
 def cmd_dists(args: argparse.Namespace) -> None:
+    if args.python and not args.platform:
+        fail("--python needs --platform")
     root = Path(args.dir)
-    names, versions, rows = set(), set(), {key: set() for key in args.platform}
+    names, versions = set(), set()
+    # platform key -> CPython tag -> wheel file names
+    rows: dict[str, dict[str, list[str]]] = {key: {} for key in args.platform}
     files = sorted(root.glob("*.whl")) + sorted(root.glob("*.tar.gz"))
     if not files:
         fail(f"no distributions in {root}")
@@ -101,30 +118,44 @@ def cmd_dists(args: argparse.Namespace) -> None:
             members, (name, version), match = read_wheel(path)
             names |= {normalize(name), normalize(match["name"])}
             versions |= {version, match["version"]}
+            python, abi = match["python"], match["abi"]
+            if args.python and (python not in args.python or abi != python):
+                fail(f"{path.name}: built for {python}-{abi}, expected one of {args.python}")
             if args.platform:
                 tags = match["platform"].split(".")
                 keys = [k for k in args.platform if any(PLATFORMS[k].match(t) for t in tags)]
                 if not keys:
                     fail(f"{path.name}: platform tags {tags} are none of {args.platform}")
-                rows[keys[0]].add(match["python"])
+                for key in keys:
+                    rows[key].setdefault(python, []).append(path.name)
         else:
             members, (name, version), top = read_sdist(path)
             if top != path.name[: -len(".tar.gz")]:
                 fail(f"{path.name}: top-level directory {top} does not match the file name")
-            names.add(normalize(name))
-            versions |= {version, top.rpartition("-")[2]}
+            stem, _, top_version = top.rpartition("-")
+            names |= {normalize(name), normalize(stem)}
+            versions |= {version, top_version}
             sdists.append(path.name)
         leaked = [m for m in members if FORBIDDEN.search(m)]
         if leaked:
             fail(f"{path.name}: forbidden members {leaked[:5]}")
-    if len(names) != 1 or len(versions) != 1:
-        fail(f"distributions disagree: names {sorted(names)}, versions {sorted(versions)}")
+    if names != {PROJECT}:
+        fail(f"distributions must be of the project {PROJECT}, found {sorted(names)}")
+    if len(versions) != 1:
+        fail(f"distributions disagree on the version: {sorted(versions)}")
     if args.version and versions != {args.version}:
         fail(f"distributions carry version {versions.pop()}, expected {args.version}")
     missing = [key for key, pythons in rows.items() if not pythons]
     if missing:
         fail(f"no wheel for required platforms {missing}")
-    lines = [f"Distributions of {name} {versions.pop()}: {', '.join(sdists) or 'no sdist'}"]
+    if args.python:
+        gaps = [f"{k} {p}" for k in rows for p in args.python if p not in rows[k]]
+        if gaps:
+            fail(f"no wheel for {', '.join(gaps)}")
+        doubles = [w for pythons in rows.values() for w in pythons.values() if len(w) > 1]
+        if doubles:
+            fail(f"more than one wheel for one platform and CPython: {doubles}")
+    lines = [f"Distributions of {PROJECT} {versions.pop()}: {', '.join(sdists) or 'no sdist'}"]
     if rows:
         lines += ["", "| Wheel platform | CPython |", "| --- | --- |"]
         for key, pythons in rows.items():
@@ -160,6 +191,7 @@ def main() -> None:
     p.add_argument("dir")
     p.add_argument("--version")
     p.add_argument("--platform", action="append", default=[], choices=sorted(PLATFORMS))
+    p.add_argument("--python", action="extend", nargs="+", default=[], metavar="TAG")
     p.add_argument("--summary")
     p.set_defaults(run=cmd_dists)
     p = sub.add_parser("site")

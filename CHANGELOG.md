@@ -7,6 +7,21 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+### Added
+
+- Wheels for Linux aarch64 (manylinux2014), musllinux_1_2 x86_64 and aarch64, and macOS
+  x86_64, each built and tested natively on a runner of its architecture. With the platforms
+  of 0.1.0, a release now has wheels for CPython 3.9 to 3.15 on seven platforms.
+- `third_party/licenses`: the licenses of nanobind (BSD-3-Clause) and robin-map (MIT), which
+  the extension links statically, the notices of individual Eigen headers, and a notice for
+  the Microsoft Visual C++ runtime in the Windows wheels. A native `cmake --install` also
+  installs the Eigen header notices.
+- `python.yml` type-checks the installed package with `mypy --strict`.
+- Documentation and Changelog links in the package metadata.
+- The CTest `fourth_moment_independent` checks `fourth_moment` against explicit Pauli-string
+  sums, closed forms for stabilizer, T-product and maximally mixed states, and `moments`, for
+  a range of radix and cache-block settings and several worker counts.
+
 ### Changed
 
 - `fourth_moment` no longer copies a complex pure state into two expanded arrays (64 bytes per
@@ -17,12 +32,24 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
   those stages. With the default tuning this applies to pure states from 16 qubits and to density
   matrices from 13 qubits. There only the order in which fourth powers are added changes; below
   these sizes the arithmetic is unchanged. The value still does not depend on the worker count.
+- The constructors of `State`, `MPS` and `MPO` release the GIL.
+- `release_check.py` requires the project name `magicq` and, given `--python`, exactly one
+  wheel for each platform and CPython. `wheels.yml` and `release.yml` pass the full list.
+- The documentation lists the C++ routines that have no Python binding.
 
-### Added
+### Fixed
 
-- The CTest `fourth_moment_independent` checks `fourth_moment` against explicit Pauli-string
-  sums, closed forms for stabilizer, T-product and maximally mixed states, and `moments`, for
-  a range of radix and cache-block settings and several worker counts.
+- `MPS.qubits()`, `MPO.qubits()` and their `repr` read the site count without the read guard,
+  so they could race with `apply()` in another thread. Like the other readers, they now raise
+  `magicq.ConcurrentAccessError` while another thread changes the object.
+- The 0.1.0 distributions lacked the nanobind and robin-map licenses and the notices of some
+  Eigen headers, and their license expression omitted BSD-3-Clause. The expression is now
+  `MIT AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND LicenseRef-Eigen-File-Notices`, and
+  every distribution carries the files it names.
+- The type stub passes `mypy --strict`. It declares `__version__`, `MPS.tensors()` and
+  `MPO.tensors()` return `list[NDArray[complex128]]`, and `moments` and `fourth_moment` have
+  one overload for a borrowed array (1-D for a state vector, 2-D for a density matrix) instead
+  of two overlapping ones.
 
 ## [0.1.0] - 2026-12-08
 

@@ -8,13 +8,24 @@ dynamic = ["version"]
 description = "Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs"
 readme = "README.md"
 requires-python = ">=3.9"
-license = "MIT AND MPL-2.0 AND Apache-2.0"
-# MagicQ itself, and the notices of the Eigen headers compiled into the extension (Eigen is
-# MPL-2.0; Eigen/Core also includes the Apache-2.0 BFloat16 header).
+license = "MIT AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND LicenseRef-Eigen-File-Notices"
+# One expression covers the sdist and every wheel:
+#   MIT           MagicQ; robin-map (tsl::robin_map), which nanobind compiles into the wheels
+#   MPL-2.0       Eigen
+#   Apache-2.0    Eigen's BFloat16 header, which Eigen/Core includes
+#   BSD-3-Clause  nanobind, linked statically into the extension (NB_STATIC); in Eigen, the
+#                 Intel MKL and LAPACKE headers and AlignedBox::transform
+#   LicenseRef-Eigen-File-Notices
+#                 notices in individual Eigen headers that no SPDX identifier names (Half.h,
+#                 InverseSize4.h, COLAMD, SuperLU)
+# third_party/licenses holds the license texts and notices that are not elsewhere in the
+# repository: nanobind, robin-map, the Eigen header notices (with the AlignedBox.h copyright),
+# and the Microsoft Visual C++ runtime that delvewheel copies into the Windows wheels.
 license-files = [
   "LICENSE",
   "third_party/eigen/COPYING.*",
   "third_party/eigen/LICENSE",
+  "third_party/licenses/*",
 ]
 authors = [{ name = "MagicQ contributors" }]
 keywords = ["quantum", "magic", "nonstabilizerness", "stabilizer", "tensor networks"]
@@ -35,8 +46,10 @@ dependencies = ["numpy>=1.21"]
 test = ["pytest>=7"]
 
 [project.urls]
+Documentation = "https://magicq-project.github.io/MagicQ/"
 Repository = "https://github.com/MagicQ-Project/MagicQ"
 Issues = "https://github.com/MagicQ-Project/MagicQ/issues"
+Changelog = "https://github.com/MagicQ-Project/MagicQ/blob/main/CHANGELOG.md"
 
 [tool.scikit-build]
 minimum-version = "build-system.requires"

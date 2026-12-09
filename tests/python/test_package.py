@@ -29,15 +29,39 @@ def test_typing_files_are_installed():
     assert stub.is_file()
     text = stub.read_text()
     assert "class State" in text and "def moments(" in text
+    # The stub generator drops module attributes named __version__; the pattern file adds it.
+    assert "__version__: str" in text
 
 
 def test_package_contains_only_runtime_files():
     package = pathlib.Path(magicq.__file__).parent
     suffixes = {p.suffix for p in package.rglob("*") if p.is_file()}
     assert not suffixes & {".csv", ".cpp", ".hpp", ".h", ".cmake", ".txt"}
+
+
+def test_license_files_cover_the_compiled_code():
+    # MagicQ, Eigen and its header notices, and nanobind with robin-map, which the build
+    # links statically into magicq._core.
     files = importlib.metadata.files("magicq") or []
-    licenses = {f.name for f in files if "licenses" in str(f)}
-    assert {"LICENSE", "COPYING.MPL2", "COPYING.APACHE"} <= licenses
+    licenses = {f.name for f in files if "licenses" in f.parts}
+    assert {
+        "LICENSE",
+        "COPYING.MPL2",
+        "COPYING.APACHE",
+        "COPYING.BSD",
+        "eigen-file-notices.txt",
+        "nanobind-LICENSE",
+        "robin-map-LICENSE",
+        "msvc-runtime-NOTICE.txt",
+    } <= licenses
+    expression = importlib.metadata.metadata("magicq")["License-Expression"]
+    assert set(expression.split(" AND ")) == {
+        "MIT",
+        "MPL-2.0",
+        "Apache-2.0",
+        "BSD-3-Clause",
+        "LicenseRef-Eigen-File-Notices",
+    }
 
 
 def test_public_names():

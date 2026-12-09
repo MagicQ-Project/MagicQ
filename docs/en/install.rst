@@ -2,10 +2,10 @@ Installation
 ============
 
 MagicQ runs on CPUs. Continuous integration builds and tests the C++ library on Linux
-(GCC and Clang) and macOS (Apple Clang), and the Python module on Linux x86-64, macOS on
-Apple silicon and 64-bit Windows. The C++ build needs a C++17 compiler and CMake 3.15 or
-later; Eigen 5.0.1 is vendored in ``third_party/eigen``, so the C++ build has no other
-dependency and works offline.
+(GCC and Clang) and macOS (Apple Clang), and the Python module on Linux x86-64 and aarch64
+(glibc and musl), macOS on Apple silicon and Intel, and 64-bit Windows. The C++ build needs
+a C++17 compiler and CMake 3.15 or later; Eigen 5.0.1 is vendored in ``third_party/eigen``,
+so the C++ build has no other dependency and works offline.
 
 MagicQ 0.1.0 (tag ``v0.1.0``, released 2026-12-08) is the first release on
 `PyPI <https://pypi.org/project/magicq/>`_ and the first with the Python module. The

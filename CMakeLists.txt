@@ -127,5 +127,6 @@ if(MAGICQ_INSTALL)
     third_party/eigen/COPYING.APACHE
     third_party/eigen/COPYING.BSD
     third_party/eigen/COPYING.MINPACK
+    third_party/licenses/eigen-file-notices.txt
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/MagicQ/eigen)
 endif()

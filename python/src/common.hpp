@@ -110,6 +110,12 @@ template <class S, class F> auto write(S &object, F &&f) {
     nb::gil_scoped_release unlocked;
     return f(object.value);
 }
+// Run f() without the GIL and return its result. For native work on inputs that were already
+// copied out of Python objects, such as constructors that validate or canonicalize the copy.
+template <class F> auto without_gil(F &&f) {
+    nb::gil_scoped_release unlocked;
+    return f();
+}
 
 inline constexpr char state_name[] = "State";
 inline constexpr char density_name[] = "Density";

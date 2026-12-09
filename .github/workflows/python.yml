@@ -1,7 +1,8 @@
 # Python package checks on every change: Ruff, then a wheel built from the checkout with
 # scikit-build-core, installed into a clean virtual environment and tested with tests/python
-# on the oldest and newest supported CPython. Distributable wheels (manylinux2014, macOS
-# arm64, Windows) are built and tested by wheels.yml.
+# on the oldest and newest supported CPython, and the installed package (its Python files and
+# the generated stub _core.pyi) type-checked with mypy --strict. Distributable wheels for every
+# release platform are built and tested by wheels.yml.
 name: Python package
 
 on:
@@ -48,6 +49,7 @@ jobs:
             python: "3.9" # oldest supported (requires-python)
           - os: ubuntu-24.04
             python: "3.14"
+            mypy: true # mypy 2 needs Python 3.10 or later; one stub is enough
           - os: macos-15
             python: "3.13"
     steps:
@@ -71,3 +73,11 @@ jobs:
       # tests can only import the installed wheel.
       - name: Run tests/python against the installed wheel
         run: '"$RUNNER_TEMP/venv/bin/python" -m pytest'
+      # From an empty directory, so that -p magicq can only resolve to the installed package.
+      - name: Type-check the installed package with mypy --strict
+        if: matrix.mypy
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -m pip install "mypy==2.4.1"
+          mkdir "$RUNNER_TEMP/typecheck"
+          cd "$RUNNER_TEMP/typecheck"
+          "$RUNNER_TEMP/venv/bin/python" -m mypy --strict --no-incremental -p magicq

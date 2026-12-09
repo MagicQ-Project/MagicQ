@@ -49,6 +49,7 @@ if(NOT CMAKE_CROSSCOMPILING)
     MODULE magicq._core
     OUTPUT "${magicq_package_dir}/_core.pyi"
     PYTHON_PATH "${CMAKE_CURRENT_BINARY_DIR}"
-    DEPENDS _core)
+    PATTERN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/stubgen_patterns.txt"
+    DEPENDS _core "${CMAKE_CURRENT_SOURCE_DIR}/stubgen_patterns.txt")
   install(FILES "${magicq_package_dir}/_core.pyi" DESTINATION magicq)
 endif()
