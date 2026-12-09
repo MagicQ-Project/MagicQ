@@ -59,9 +59,8 @@ long double brute(const State &s) {
 long double brute(const Density &rho) {
     const auto &e = rho.elements();
     const std::size_t d = rho.dimension();
-    return brute(rho.qubits(), [&](std::size_t r, std::size_t c) {
-        return std::complex<long double>(e[r * d + c]);
-    });
+    return brute(rho.qubits(),
+                 [&](std::size_t r, std::size_t c) { return std::complex<long double>(e[r * d + c]); });
 }
 State random_state(unsigned n, bool real, std::mt19937_64 &rng) {
     Amplitudes v(std::size_t{1} << n);
@@ -88,12 +87,26 @@ State stabilizer(unsigned n, bool complex_phases, std::mt19937_64 &rng) {
         if (b == a)
             b = (a + 1) % n;
         switch (gate(rng)) {
-        case 0: c.h(a); break;
-        case 1: if (n > 1) c.cz(a, b); break;
-        case 2: if (n > 1) c.cnot(a, b); break;
-        case 3: c.x(a); break;
-        case 4: c.z(a); break;
-        default: c.s(a); break;
+        case 0:
+            c.h(a);
+            break;
+        case 1:
+            if (n > 1)
+                c.cz(a, b);
+            break;
+        case 2:
+            if (n > 1)
+                c.cnot(a, b);
+            break;
+        case 3:
+            c.x(a);
+            break;
+        case 4:
+            c.z(a);
+            break;
+        default:
+            c.s(a);
+            break;
         }
     }
     c.apply(s);
@@ -142,8 +155,8 @@ void check(const S &s, long double expected, double tol, const std::string &labe
                                              : column_shapes_pure(s.qubits(), t, real);
             (shapes ? column_uses : plain_uses) += 1;
             const double v1 = detail::fourth_moment_tuned(s, 1, t);
-            close(v1, expected, tol, label + " radix " + std::to_string(radix) + " block " +
-                                         std::to_string(block));
+            close(v1, expected, tol,
+                  label + " radix " + std::to_string(radix) + " block " + std::to_string(block));
             if (detail::fourth_moment_tuned(s, 3, t) != v1)
                 throw std::runtime_error(label + ": tuned value depends on the worker count");
         }
@@ -203,8 +216,8 @@ int main() try {
     }
     if (!column_uses || !plain_uses)
         throw std::runtime_error("tunings did not exercise both the column and the sweep path");
-    std::cout << "fourth moment: brute force, closed forms and worker counts agree ("
-              << column_uses << " column-pass and " << plain_uses << " sweep-only settings)\n";
+    std::cout << "fourth moment: brute force, closed forms and worker counts agree (" << column_uses
+              << " column-pass and " << plain_uses << " sweep-only settings)\n";
 } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';
     return 1;
