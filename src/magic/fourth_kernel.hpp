@@ -22,6 +22,14 @@
 //    regrouping of radix-2 Walsh-Hadamard stages), the last sweep accumulates fourth powers
 //    instead of storing, and work arrays larger than a cache block are transformed block by
 //    block before the long strides.
+//  * When the stages across blocks need more than one sweep, they run column by column: a
+//    strip of every block row is gathered into an L1-sized buffer, the first merged stages
+//    applied on the way, and the strip is finished there. The work array is then written
+//    once and read once, instead of once per remaining sweep. The butterflies and their
+//    grouping are those of the whole-array sweeps; only the order in which the fourth powers
+//    are added changes.
+//  * Pure states are read in place as interleaved (re, im) doubles and a conj(b) is formed
+//    with two-lane shuffles, so no expanded copy of the amplitudes is made.
 //  * Real input is detected by exact comparison of every imaginary part with zero and then
 //    uses real transforms of half the size. No tolerance enters that decision.
 //  * No Pauli-weight histogram, population count or second moment is formed.
@@ -31,6 +39,7 @@
 #include "core/views.hpp"
 #include "parallel/workers.hpp"
 #include "fourth_tuning.hpp"
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstring>
@@ -185,24 +194,87 @@ inline double finish(double *a, std::size_t len, std::size_t h, unsigned cap) {
         r -= t;
     }
 }
-// Transform `chunks` payloads of w doubles over the chunk index and return the sum of fourth
-// powers. fill(first, count, out) writes count payloads starting at chunk `first`.
-template <class Fill>
-double family(double *work, std::size_t chunks, std::size_t w, const FourthTuning &tuning,
-              Fill &&fill) {
+// Payloads per cache block.
+inline std::size_t block_payloads(std::size_t chunks, std::size_t w, const FourthTuning &tuning) {
     std::size_t block = chunks;
     if (tuning.block_doubles)
         while (block > 1 && block * w > tuning.block_doubles)
             block /= 2;
+    return block;
+}
+// The work array of one family as `rows` block rows of `len` doubles. width != 0 selects the
+// column pass for the stages on the row index: strips of `width` doubles (a multiple of four
+// that divides len), so that one strip of every row fills about half a cache block.
+struct Columns {
+    std::size_t rows, len, width;
+};
+inline Columns columns(std::size_t chunks, std::size_t w, const FourthTuning &tuning) {
+    const std::size_t block = block_payloads(chunks, w, tuning);
+    Columns c{chunks / block, block * w, 0};
+    const unsigned r = stage_count(c.rows, 1);
+    if (r == 0 || take_stages(r, tuning.max_radix_log2) == r)
+        return c; // at most one sweep remains; a strip copy would not save a pass
+    std::size_t width = std::max<std::size_t>(4, tuning.block_doubles / 2 / c.rows) / 4 * 4;
+    width = std::min(width, c.len);
+    while (c.len % width) // every payload width is a multiple of four, so this stops at 4
+        width -= 4;
+    c.width = width;
+    return c;
+}
+// Buffer doubles that family() needs for this shape.
+inline std::size_t column_doubles(std::size_t chunks, std::size_t w, const FourthTuning &tuning) {
+    const Columns c = columns(chunks, w, tuning);
+    return c.rows * c.width;
+}
+// The first log2(R) stages on the row index for one strip: R rows at stride len are combined
+// and written to the strip buffer, where row r occupies [r * width, (r + 1) * width).
+template <unsigned R>
+inline void gather(const double *strip, std::size_t len, std::size_t rows, double *buffer,
+                   std::size_t width) {
+    for (std::size_t g = 0; g < rows; g += R) {
+        const double *src = strip + g * len;
+        double *dst = buffer + g * width;
+        for (std::size_t i = 0; i < width; i += 2) {
+            Vec2 x[R];
+            for (unsigned r = 0; r < R; ++r)
+                x[r] = load2(src + r * len + i);
+            hadamard<R>(x);
+            for (unsigned r = 0; r < R; ++r)
+                store2(dst + r * width + i, x[r]);
+        }
+    }
+}
+// Transform `chunks` payloads of w doubles over the chunk index and return the sum of fourth
+// powers. fill(first, count, out) writes count payloads starting at chunk `first`. `buffer`
+// holds column_doubles(chunks, w, tuning) doubles.
+template <class Fill>
+double family(double *work, double *buffer, std::size_t chunks, std::size_t w,
+              const FourthTuning &tuning, Fill &&fill) {
+    const unsigned cap = tuning.max_radix_log2;
+    const std::size_t block = block_payloads(chunks, w, tuning);
     if (block == chunks) {
         fill(std::size_t{0}, chunks, work);
-        return finish(work, chunks * w, w, tuning.max_radix_log2);
+        return finish(work, chunks * w, w, cap);
     }
     for (std::size_t c = 0; c < chunks; c += block) {
         fill(c, block, work + c * w);
-        stages(work + c * w, block * w, w, tuning.max_radix_log2);
+        stages(work + c * w, block * w, w, cap);
     }
-    return finish(work, chunks * w, block * w, tuning.max_radix_log2);
+    const Columns c = columns(chunks, w, tuning);
+    if (!c.width)
+        return finish(work, chunks * w, c.len, cap);
+    const unsigned t = take_stages(stage_count(c.rows, 1), cap);
+    double sum = 0;
+    for (std::size_t col = 0; col < c.len; col += c.width) {
+        if (t == 3)
+            gather<8>(work + col, c.len, c.rows, buffer, c.width);
+        else if (t == 2)
+            gather<4>(work + col, c.len, c.rows, buffer, c.width);
+        else
+            gather<2>(work + col, c.len, c.rows, buffer, c.width);
+        sum += finish(buffer, c.rows * c.width, c.width << t, cap);
+    }
+    return sum;
 }
 // Representative chunks have the lowest set bit of xh cleared. In representative order they
 // form runs of `pivot` consecutive chunks whose partners c XOR xh are consecutive as well.
@@ -252,23 +324,29 @@ template <class Entry> double plain_block(std::size_t d, std::size_t x, double *
 constexpr unsigned chunk_log2 = 3;
 constexpr unsigned K = 1u << chunk_log2; // amplitudes per chunk
 
-// Complex amplitudes a = (re, im) are stored twice so that a * conj(b) is two lane products:
-// u = (re, im, im, re), v = (re, re, im, -im), a * conj(b) = u.lo * v.lo + u.hi * v.hi.
-// Real amplitudes keep one double each in u.
-struct PureForms {
-    std::vector<double> u, v;
-};
+// Complex amplitudes are read in place as interleaved (re, im) doubles. With a = (ar, ai) and
+// b = (br, bi), a * conj(b) = (ar br, ai br) + (ai bi, ar (-bi)): one lane product with b's
+// real part broadcast, one with the swapped a and (bi, -bi), and one two-lane sum. These are
+// the products and the sum of the former expanded forms u = (re, im, im, re) and
+// v = (re, re, im, -im), in the same order, so every value is unchanged. Real amplitudes are
+// copied to one double each.
+inline Vec2 pair2(double lo, double hi) {
+    const double v[2] = {lo, hi};
+    return load2(v);
+}
+inline Vec2 conj_product(const double *a, const double *b) {
+    return load2(a) * pair2(b[0], b[0]) + pair2(a[1], a[0]) * pair2(b[1], -b[1]);
+}
 template <unsigned S>
-void cross_complex(const PureForms &f, std::size_t xh, std::size_t first, std::size_t count,
+void cross_complex(const double *amp, std::size_t xh, std::size_t first, std::size_t count,
                    double *out) {
     runs(xh, first, count, [&](std::size_t c, std::size_t n, std::size_t at) {
-        const double *u = f.u.data() + 4 * K * c, *v = f.v.data() + 4 * K * (c ^ xh);
+        const double *a = amp + 2 * K * c, *b = amp + 2 * K * (c ^ xh);
         double *o = out + 2 * K * at;
-        for (std::size_t j = 0; j < n; ++j, u += 4 * K, v += 4 * K, o += 2 * K) {
+        for (std::size_t j = 0; j < n; ++j, a += 2 * K, b += 2 * K, o += 2 * K) {
             Vec2 g[K];
             for (unsigned i = 0; i < K; ++i)
-                g[i] = load2(u + 4 * i) * load2(v + 4 * (i ^ S)) +
-                       load2(u + 4 * i + 2) * load2(v + 4 * (i ^ S) + 2);
+                g[i] = conj_product(a + 2 * i, b + 2 * (i ^ S));
             hadamard<K>(g);
             for (unsigned i = 0; i < K; ++i)
                 store2(o + 2 * i, g[i]);
@@ -276,9 +354,9 @@ void cross_complex(const PureForms &f, std::size_t xh, std::size_t first, std::s
     });
 }
 template <unsigned S>
-void cross_real(const PureForms &f, std::size_t xh, std::size_t first, std::size_t count, double *out) {
+void cross_real(const double *re, std::size_t xh, std::size_t first, std::size_t count, double *out) {
     runs(xh, first, count, [&](std::size_t c, std::size_t n, std::size_t at) {
-        const double *u = f.u.data() + K * c, *v = f.u.data() + K * (c ^ xh);
+        const double *u = re + K * c, *v = re + K * (c ^ xh);
         double *o = out + K * at;
         for (std::size_t j = 0; j < n; ++j, u += K, v += K, o += K) {
             double g[K];
@@ -290,7 +368,7 @@ void cross_real(const PureForms &f, std::size_t xh, std::size_t first, std::size
         }
     });
 }
-using CrossFill = void (*)(const PureForms &, std::size_t, std::size_t, std::size_t, double *);
+using CrossFill = void (*)(const double *, std::size_t, std::size_t, std::size_t, double *);
 template <std::size_t... S>
 constexpr std::array<CrossFill, sizeof...(S)> complex_fills(std::index_sequence<S...>) {
     return {{&cross_complex<static_cast<unsigned>(S)>...}};
@@ -303,25 +381,21 @@ constexpr std::array<CrossFill, sizeof...(S)> real_fills(std::index_sequence<S..
 class PureKernel {
   public:
     PureKernel(const StateView &state, const FourthTuning &tuning)
-        : amp_(state.data), dim_(state.size), tuning_(tuning) {
+        : state_(state.data), amp_(reinterpret_cast<const double *>(state.data)), dim_(state.size),
+          tuning_(tuning) {
         const Complex *a = state.data;
         chunked_ = dim_ >= 2 * K;
         real_ = std::all_of(a, a + dim_, [](Complex z) { return z.imag() == 0.0; });
         if (!chunked_)
             return;
+        const std::size_t chunks = dim_ / K;
+        buffer_ = std::max({column_doubles(chunks, K, tuning_),
+                            column_doubles(chunks, real_ ? K / 2 : K, tuning_),
+                            column_doubles(chunks / 2, real_ ? K : 2 * K, tuning_)});
         if (real_) {
-            forms_.u.resize(dim_);
+            re_.resize(dim_);
             for (std::size_t b = 0; b < dim_; ++b)
-                forms_.u[b] = a[b].real();
-            return;
-        }
-        forms_.u.resize(4 * dim_);
-        forms_.v.resize(4 * dim_);
-        for (std::size_t b = 0; b < dim_; ++b) {
-            const double re = a[b].real(), im = a[b].imag();
-            double *u = forms_.u.data() + 4 * b, *v = forms_.v.data() + 4 * b;
-            u[0] = re, u[1] = im, u[2] = im, u[3] = re;
-            v[0] = re, v[1] = re, v[2] = im, v[3] = -im;
+                re_[b] = a[b].real();
         }
     }
     bool real() const {
@@ -330,8 +404,9 @@ class PureKernel {
     std::size_t tasks() const {
         return chunked_ ? dim_ / K : dim_;
     }
+    // Work array of dim doubles followed by the column buffer.
     std::size_t scratch() const {
-        return dim_;
+        return dim_ + buffer_;
     }
     double task(std::size_t index, double *work) const {
         if (!chunked_)
@@ -345,7 +420,7 @@ class PureKernel {
     double block(std::size_t x, double *work) const {
         if (!chunked_)
             return plain_block(dim_, x, work, [&](std::size_t b, std::size_t mask) {
-                const Complex p = amp_[b], q = amp_[b ^ mask];
+                const Complex p = state_[b], q = state_[b ^ mask];
                 return std::array<double, 2>{p.real() * q.real() + p.imag() * q.imag(),
                                              p.imag() * q.real() - p.real() * q.imag()};
             });
@@ -353,30 +428,32 @@ class PureKernel {
         static constexpr auto real_table = real_fills(std::make_index_sequence<K>{});
         const std::size_t chunks = dim_ / K, xh = x >> chunk_log2;
         const unsigned s = static_cast<unsigned>(x & (K - 1));
+        double *buffer = work + dim_;
         if (x == 0)
-            return family(work, chunks, K, tuning_,
+            return family(work, buffer, chunks, K, tuning_,
                           [&](std::size_t first, std::size_t count, double *out) {
                               diagonal(first, count, out);
                           });
         if (xh == 0)
-            return 16 * family(work, chunks, real_ ? K / 2 : K, tuning_,
+            return 16 * family(work, buffer, chunks, real_ ? K / 2 : K, tuning_,
                                [&](std::size_t first, std::size_t count, double *out) {
                                    self(s, first, count, out);
                                });
         const CrossFill fill = real_ ? real_table[s] : complex_table[s];
-        return 16 * family(work, chunks / 2, real_ ? K : 2 * K, tuning_,
+        const double *source = real_ ? re_.data() : amp_;
+        return 16 * family(work, buffer, chunks / 2, real_ ? K : 2 * K, tuning_,
                            [&](std::size_t first, std::size_t count, double *out) {
-                               fill(forms_, xh, first, count, out);
+                               fill(source, xh, first, count, out);
                            });
     }
 
   private:
     void diagonal(std::size_t first, std::size_t count, double *out) const {
-        const double *u = forms_.u.data() + (real_ ? 1 : 4) * K * first;
-        for (std::size_t j = 0; j < count; ++j, u += (real_ ? 1 : 4) * K, out += K) {
+        const double *u = (real_ ? re_.data() : amp_) + (real_ ? 1 : 2) * K * first;
+        for (std::size_t j = 0; j < count; ++j, u += (real_ ? 1 : 2) * K, out += K) {
             double g[K];
             for (unsigned i = 0; i < K; ++i)
-                g[i] = real_ ? u[i] * u[i] : u[4 * i] * u[4 * i] + u[4 * i + 1] * u[4 * i + 1];
+                g[i] = real_ ? u[i] * u[i] : u[2 * i] * u[2 * i] + u[2 * i + 1] * u[2 * i + 1];
             hadamard<K>(g);
             for (unsigned i = 0; i < K; ++i)
                 out[i] = g[i];
@@ -386,7 +463,7 @@ class PureKernel {
     void self(unsigned s, std::size_t first, std::size_t count, double *out) const {
         const unsigned pivot = s & (~s + 1u);
         if (real_) {
-            const double *u = forms_.u.data() + K * first;
+            const double *u = re_.data() + K * first;
             for (std::size_t j = 0; j < count; ++j, u += K, out += K / 2) {
                 double g[K / 2];
                 for (unsigned k = 0; k < K / 2; ++k) {
@@ -399,24 +476,24 @@ class PureKernel {
             }
             return;
         }
-        const double *u = forms_.u.data() + 4 * K * first, *v = forms_.v.data() + 4 * K * first;
-        for (std::size_t j = 0; j < count; ++j, u += 4 * K, v += 4 * K, out += K) {
+        const double *a = amp_ + 2 * K * first;
+        for (std::size_t j = 0; j < count; ++j, a += 2 * K, out += K) {
             Vec2 g[K / 2];
             for (unsigned k = 0; k < K / 2; ++k) {
                 const auto i = static_cast<unsigned>(insert_zero(k, pivot));
-                g[k] = load2(u + 4 * i) * load2(v + 4 * (i ^ s)) +
-                       load2(u + 4 * i + 2) * load2(v + 4 * (i ^ s) + 2);
+                g[k] = conj_product(a + 2 * i, a + 2 * (i ^ s));
             }
             hadamard<K / 2>(g);
             for (unsigned k = 0; k < K / 2; ++k)
                 store2(out + 2 * k, g[k]);
         }
     }
-    const Complex *amp_;
-    std::size_t dim_;
+    const Complex *state_;
+    const double *amp_; // the same amplitudes as interleaved (re, im) doubles
+    std::size_t dim_, buffer_ = 0;
     FourthTuning tuning_;
     bool chunked_ = false, real_ = false;
-    PureForms forms_;
+    std::vector<double> re_; // real parts, only for a real state
 };
 
 // ---- Density matrices ----------------------------------------------------------------------
@@ -437,6 +514,10 @@ class DensityKernel {
                 real_ = false;
                 break;
             }
+        work_ = chunked_ ? dim_ * T : dim_;
+        if (chunked_)
+            buffer_ = std::max(column_doubles(dim_ / T, real_ ? T + (T - 1) * T / 2 : T * T, tuning_),
+                               column_doubles(dim_ / T / 2, real_ ? T * T : 2 * T * T, tuning_));
     }
     bool real() const {
         return real_;
@@ -444,8 +525,9 @@ class DensityKernel {
     std::size_t tasks() const {
         return chunked_ ? dim_ / T : dim_;
     }
+    // Work array followed by the column buffer.
     std::size_t scratch() const {
-        return chunked_ ? dim_ * T : dim_;
+        return work_ + buffer_;
     }
     double task(std::size_t xh, double *work) const {
         const std::size_t row = 2 * dim_;
@@ -455,12 +537,13 @@ class DensityKernel {
                 return std::array<double, 2>{z[0], z[1]};
             });
         const std::size_t tiles = dim_ / T;
+        double *buffer = work + work_;
         if (xh == 0)
-            return family(work, tiles, real_ ? T + (T - 1) * T / 2 : T * T, tuning_,
+            return family(work, buffer, tiles, real_ ? T + (T - 1) * T / 2 : T * T, tuning_,
                           [&](std::size_t first, std::size_t count, double *out) {
                               diagonal(first, count, out);
                           });
-        return 16 * family(work, tiles / 2, real_ ? T * T : 2 * T * T, tuning_,
+        return 16 * family(work, buffer, tiles / 2, real_ ? T * T : 2 * T * T, tuning_,
                            [&](std::size_t first, std::size_t count, double *out) {
                                cross(xh, first, count, out);
                            });
@@ -524,7 +607,7 @@ class DensityKernel {
         }
     }
     const double *data_;
-    std::size_t dim_;
+    std::size_t dim_, work_ = 0, buffer_ = 0;
     FourthTuning tuning_;
     bool chunked_ = false, real_ = false;
 };
