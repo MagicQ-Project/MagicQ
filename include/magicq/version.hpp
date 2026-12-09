@@ -5,7 +5,7 @@
 // for the wheel metadata, and the Python module reports MAGICQ_VERSION_STRING.
 #define MAGICQ_VERSION_MAJOR 0
 #define MAGICQ_VERSION_MINOR 1
-#define MAGICQ_VERSION_PATCH 0
+#define MAGICQ_VERSION_PATCH 1
 
 #define MAGICQ_VERSION_STRINGIFY_(value) #value
 #define MAGICQ_VERSION_STRINGIFY(value) MAGICQ_VERSION_STRINGIFY_(value)

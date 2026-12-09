@@ -7,6 +7,12 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
+A patch release for 0.1.0. It adds the license files that the 0.1.0 distributions lacked,
+fixes a thread-safety bug and the type stub, and adds wheels for four more platforms. The C++
+API is unchanged.
+
 ### Added
 
 - Wheels for Linux aarch64 (manylinux2014), musllinux_1_2 x86_64 and aarch64, and macOS
@@ -138,6 +144,7 @@ First public release, published as the
   consumer.
 - MIT license and `CITATION.cff`.
 
-[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0...v0.1.0
 [v0]: https://github.com/MagicQ-Project/MagicQ/releases/tag/v0

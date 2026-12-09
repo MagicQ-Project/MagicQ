@@ -18,11 +18,12 @@ and scripts behind its worked many-body examples.
 [中文](https://magicq-project.github.io/MagicQ/zh/index.html). Both cover installation, a
 quickstart, tutorials and the C++ and Python API reference.
 
-> **Release status.** MagicQ 0.1.0, tagged
-> [`v0.1.0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0) on 2026-12-08, is
-> the first release on [PyPI](https://pypi.org/project/magicq/) and the first with the Python
-> module. The earlier tag [`v0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0)
-> contains only the C++ library.
+> **Release status.** The current release is MagicQ 0.1.1, tagged
+> [`v0.1.1`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1) on 2026-12-09. MagicQ
+> 0.1.0, tagged [`v0.1.0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0) on
+> 2026-12-08, was the first release on [PyPI](https://pypi.org/project/magicq/) and the first
+> with the Python module. The earlier tag
+> [`v0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0) contains only the C++ library.
 
 ## Installation
 
@@ -35,14 +36,16 @@ python -m pip install magicq
 python -c "import magicq; print(magicq.__version__)"
 ```
 
-The prebuilt wheels for 0.1.0 target standard CPython 3.9 to 3.15 on Linux x86_64 (glibc 2.17
-or later), macOS 11 or later on Apple silicon, and Windows x64. They need no compiler, and pip
-installs NumPy with them. On other platforms you can try a source build (see below); these
-are outside the tested matrix. Free-threaded CPython is untested.
+The prebuilt wheels for 0.1.1 target standard CPython 3.9 to 3.15 on Linux x86_64 and aarch64
+(glibc 2.17 or later, or musl 1.2 or later), macOS 11 or later on Apple silicon and Intel, and
+Windows x64. They need no compiler, and pip installs NumPy with them. On other platforms you
+can try a source build (see below); these are outside the tested matrix. Free-threaded CPython
+is untested.
 
-NumPy 2.3 and later have Linux x86_64 wheels only for glibc 2.27 or later. On older systems
-such as CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, and CPython 3.9 and
-3.10 still get a NumPy wheel. On CPython 3.11 to 3.13, install with
+NumPy 2.3 and later have Linux x86_64 and aarch64 wheels only for glibc 2.27 or later; musl
+systems get NumPy wheels for every CPython above. On older glibc systems such as CentOS or
+RHEL 7 (glibc 2.17), the MagicQ wheel still installs, and CPython 3.9 and 3.10 still get a
+NumPy wheel. On CPython 3.11 to 3.13, install with
 
 ```bash
 python -m pip install --prefer-binary magicq
@@ -173,7 +176,7 @@ for the whole C++ API, or one topic header. Each public header compiles on its o
 | Tensor networks ([`tensor_networks.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/tensor_networks.hpp)) | MPS and density-MPO evolution with truncation, Ising and XXZ operator MPOs, DMRG, Pauli sampling of M2 with a Hoeffding interval, exact replica contraction, sampled witnesses | Truncated results depend on the bond cap, so check convergence. When a gate discards more than 1e-24 of the weight, the positivity of a density MPO is checked densely. This check works up to eight sites; a longer chain throws and is left unchanged |
 | Models ([`models.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/models.hpp)) | The sampled stabilizer entropy of the periodic Ising ring, the two-copy edge replica, the four-replica onset contraction, the diffusive charge kernel and the random gates used by the applications | Specialized to the worked examples below |
 | CPU threads ([`parallel.hpp`](https://github.com/MagicQ-Project/MagicQ/blob/main/include/magicq/parallel.hpp)) | Worker count per call. `threads = 0` never exceeds the hardware threads, the affinity mask or the Slurm allocation. `tune_threads` times the actual call. The dense fourth-moment sums give the same result for every worker count | Shared-memory threads in one process. The automatic choice is a guard, not an optimum |
-| Python (`import magicq`) | The C++ API under the same names, type stubs, NumPy input and output, the GIL released during native work | CPython 3.9 or later. PyPI wheels target standard CPython 3.9 to 3.15 on Linux x86_64, macOS arm64 and Windows x64; elsewhere a source build can be tried. Free-threaded CPython is untested. The model routines of `models.hpp` (`EdgeReplica`, `ising_ring_moment`, `haar_charge_gate`, `annealed_brickwork_onset`, `diffusive_charge_kernel`), `pauli_blocks` and `MPO::verify_positive` are C++ only |
+| Python (`import magicq`) | The C++ API under the same names, type stubs, NumPy input and output, the GIL released during native work | CPython 3.9 or later. PyPI wheels target standard CPython 3.9 to 3.15 on Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x64; elsewhere a source build can be tried. Free-threaded CPython is untested. The model routines of `models.hpp` (`EdgeReplica`, `ising_ring_moment`, `haar_charge_gate`, `annealed_brickwork_onset`, `diffusive_charge_kernel`), `pauli_blocks` and `MPO::verify_positive` are C++ only |
 
 Continuous integration builds and tests the C++ library on Linux (GCC 14, Clang 18) and macOS
 arm64 (Apple Clang), and under AddressSanitizer and UndefinedBehaviorSanitizer. It builds and
@@ -211,18 +214,18 @@ use only the installed public API.
 If MagicQ contributes to your work, please cite the software version you used.
 [`CITATION.cff`](https://github.com/MagicQ-Project/MagicQ/blob/main/CITATION.cff) holds the
 metadata, and GitHub's "Cite this repository" button reads it. The file describes release
-0.1.0, tagged [`v0.1.0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0). No
+0.1.1, tagged [`v0.1.1`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1). No
 DOI has been assigned. If you used the earlier C++-only tag `v0`, cite version `v0` instead.
 If you use an unreleased checkout, also give the commit hash.
 
 ```bibtex
-@software{MagicQ_0_1_0,
+@software{MagicQ_0_1_1,
   author  = {Li, Han-Ze},
   title   = {{MagicQ}},
-  version = {0.1.0},
-  date    = {2026-12-08},
+  version = {0.1.1},
+  date    = {2026-12-09},
   year    = {2026},
-  url     = {https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0}
+  url     = {https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1}
 }
 ```
 

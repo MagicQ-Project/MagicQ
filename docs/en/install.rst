@@ -7,7 +7,8 @@ MagicQ runs on CPUs. Continuous integration builds and tests the C++ library on 
 a C++17 compiler and CMake 3.15 or later; Eigen 5.0.1 is vendored in ``third_party/eigen``,
 so the C++ build has no other dependency and works offline.
 
-MagicQ 0.1.0 (tag ``v0.1.0``, released 2026-12-08) is the first release on
+The current release is MagicQ 0.1.1 (tag ``v0.1.1``, released 2026-12-09). MagicQ 0.1.0
+(tag ``v0.1.0``, released 2026-12-08) was the first release on
 `PyPI <https://pypi.org/project/magicq/>`_ and the first with the Python module. The
 earlier tag ``v0`` contains only the C++ library.
 
@@ -19,10 +20,11 @@ Python package
    python -m pip install magicq
    python -c "import magicq; print(magicq.__version__)"
 
-The prebuilt wheels for 0.1.0 target standard CPython 3.9 to 3.15 on:
+The prebuilt wheels for 0.1.1 target standard CPython 3.9 to 3.15 on:
 
-* Linux x86-64 with glibc 2.17 or later (manylinux2014);
-* macOS 11 or later on Apple silicon;
+* Linux x86-64 and aarch64 with glibc 2.17 or later (manylinux2014);
+* Linux x86-64 and aarch64 with musl 1.2 or later, such as Alpine (musllinux_1_2);
+* macOS 11 or later on Apple silicon and Intel;
 * 64-bit Windows.
 
 A wheel needs no compiler, and pip installs NumPy with it. On other platforms you can try
@@ -32,9 +34,10 @@ Free-threaded CPython is untested.
 NumPy on older Linux
 ~~~~~~~~~~~~~~~~~~~~
 
-NumPy 2.3 and later have Linux x86-64 wheels only for glibc 2.27 or later. On older
-systems, such as CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, but
-depending on the Python version pip may compile NumPy from source:
+NumPy 2.3 and later have Linux x86-64 and aarch64 wheels only for glibc 2.27 or later;
+musl systems get NumPy wheels for every CPython above. On older glibc systems, such as
+CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, but depending on the Python
+version pip may compile NumPy from source:
 
 .. list-table::
    :header-rows: 1
