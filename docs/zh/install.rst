@@ -2,13 +2,13 @@
 ====
 
 MagicQ 运行于 CPU。持续集成在 Linux（GCC 与 Clang）和 macOS（Apple Clang）上构建并测试 C++
-库，并在 Linux x86-64、Apple 芯片的 macOS 以及 64 位 Windows 上构建并测试 Python 模块。C++
-构建需要 C++17 编译器和 CMake 3.15 或更高版本；Eigen 5.0.1 已随源码附在
-``third_party/eigen`` 中，因此 C++ 构建没有其他依赖，可以离线完成。
+库，并在 Linux x86-64 与 aarch64（glibc 与 musl）、Apple 芯片与 Intel 的 macOS 以及 64 位
+Windows 上构建并测试 Python 模块。C++ 构建需要 C++17 编译器和 CMake 3.15 或更高版本；
+Eigen 5.0.1 已随源码附在 ``third_party/eigen`` 中，因此 C++ 构建没有其他依赖，可以离线完成。
 
-MagicQ 0.1.0（标签 ``v0.1.0``，发布于 2026-12-08）是首个在
-`PyPI <https://pypi.org/project/magicq/>`_ 上发布的版本，也是首个包含 Python 模块的版本。较早的
-``v0`` 标签只包含 C++ 库。
+当前版本是 MagicQ 0.1.1（标签 ``v0.1.1``，发布于 2026-12-10）。MagicQ 0.1.0（标签 ``v0.1.0``，发布于
+2026-12-08）是首个在 `PyPI <https://pypi.org/project/magicq/>`_ 上发布的版本，也是首个包含 Python
+模块的版本。较早的 ``v0`` 标签只包含 C++ 库。
 
 Python 包
 ---------
@@ -18,10 +18,11 @@ Python 包
    python -m pip install magicq
    python -c "import magicq; print(magicq.__version__)"
 
-0.1.0 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：
+0.1.1 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：
 
-* glibc 2.17 或更高版本的 Linux x86-64（manylinux2014）；
-* Apple 芯片上的 macOS 11 或更高版本；
+* glibc 2.17 或更高版本的 Linux x86-64 与 aarch64（manylinux2014）；
+* musl 1.2 或更高版本的 Linux x86-64 与 aarch64，例如 Alpine（musllinux_1_2）；
+* Apple 芯片与 Intel 上的 macOS 11 或更高版本；
 * 64 位 Windows。
 
 wheel 无需编译器，pip 会同时安装 NumPy。在其他平台上可以尝试从源码构建（见
@@ -30,9 +31,9 @@ wheel 无需编译器，pip 会同时安装 NumPy。在其他平台上可以尝�
 较旧 Linux 上的 NumPy
 ~~~~~~~~~~~~~~~~~~~~~
 
-NumPy 2.3 及之后的版本只为 glibc 2.27 或更高版本提供 Linux x86-64 wheel。在更旧的系统上（例如
-glibc 2.17 的 CentOS 或 RHEL 7），MagicQ 的 wheel 仍可安装，但视 Python 版本而定，pip 可能会从源码
-编译 NumPy：
+NumPy 2.3 及之后的版本只为 glibc 2.27 或更高版本提供 Linux x86-64 与 aarch64 wheel；musl 系统上
+所有上述 CPython 版本都有 NumPy wheel。在更旧的 glibc 系统上（例如 glibc 2.17 的 CentOS 或
+RHEL 7），MagicQ 的 wheel 仍可安装，但视 Python 版本而定，pip 可能会从源码编译 NumPy：
 
 .. list-table::
    :header-rows: 1

@@ -171,3 +171,51 @@ def test_invalid_tensor_network_input():
         mpo.depolarize(5, 0.1)
     with pytest.raises(TypeError):
         magicq.MPO.product([None])
+
+
+class GeneratedSequence:
+    """A sequence that creates a new element on every access, as a lazy view does."""
+
+    def __init__(self, make, length: int):
+        self.make, self.length = make, length
+
+    def __len__(self) -> int:
+        return self.length
+
+    def __getitem__(self, index: int):
+        if not 0 <= index < self.length:
+            raise IndexError(index)
+        return self.make(index)
+
+
+def mpo_values(mpo: magicq.MPO) -> np.ndarray:
+    return np.concatenate([t.ravel() for t in mpo.tensors()])
+
+
+SEQUENCE_ARGUMENTS = {
+    "Density.mixture": (
+        lambda states: magicq.Density.mixture([0.5, 0.5], states).elements().ravel(),
+        lambda i: magicq.State.plus(6) if i == 0 else magicq.State.zero(6),
+        2,
+    ),
+    "MPO.mixture": (
+        lambda states: mpo_values(magicq.MPO.mixture([0.5, 0.5], states)),
+        lambda i: magicq.MPS.product("010101" if i == 0 else "111000"),
+        2,
+    ),
+    "MPO.product": (
+        lambda sites: mpo_values(magicq.MPO.product(sites)),
+        lambda i: magicq.Density.maximally_mixed(1),
+        6,
+    ),
+}
+
+
+@pytest.mark.parametrize("name", sorted(SEQUENCE_ARGUMENTS))
+def test_sequence_arguments_may_create_their_elements(name):
+    # Only the sequence creates and holds these elements; 0.1.0 read them after nanobind had
+    # released its temporary copy of the sequence, and so after they were freed.
+    call, make, length = SEQUENCE_ARGUMENTS[name]
+    expected = call([make(i) for i in range(length)])
+    for _ in range(20):
+        np.testing.assert_allclose(call(GeneratedSequence(make, length)), expected)

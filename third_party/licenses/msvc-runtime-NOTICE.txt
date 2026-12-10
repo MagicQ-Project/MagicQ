@@ -1,0 +1,13 @@
+Microsoft Visual C++ runtime in the Windows wheels of MagicQ
+
+The Windows wheels (win_amd64) contain msvcp140.dll, the Microsoft Visual C++ standard library
+runtime, in the directory magicq.libs. delvewheel copies the file there when the wheel is
+repaired, under a name that carries a hash of its contents, so that the extension module loads
+on systems without the Visual C++ Redistributable. The file itself is not modified.
+
+msvcp140.dll is Copyright (c) Microsoft Corporation. Microsoft allows it to be redistributed
+with an application under the Distributable Code terms of the Microsoft Visual Studio license.
+Microsoft documents these terms and the redistributable files at
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
+
+The source distribution and the Linux and macOS wheels of MagicQ do not contain this file.

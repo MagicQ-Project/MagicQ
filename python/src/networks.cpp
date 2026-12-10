@@ -19,11 +19,13 @@ std::vector<SiteTensor> copy_tensors(const std::vector<TensorIn> &arrays) {
         sites.push_back(SiteTensor{a.shape(0), a.shape(1), a.shape(2), copy_tensor(a)});
     return sites;
 }
-nb::list tensor_arrays(const std::vector<SiteTensor> &sites) {
-    nb::list out;
+// A std::vector rather than nb::list, so that the stub types the result as a list of arrays.
+std::vector<nb::ndarray<nb::numpy, Complex>> tensor_arrays(const std::vector<SiteTensor> &sites) {
+    std::vector<nb::ndarray<nb::numpy, Complex>> out;
+    out.reserve(sites.size());
     for (const auto &s : sites) {
         const std::vector<std::size_t> shape{s.left, s.physical, s.right};
-        out.append(numpy_array(s.data, shape));
+        out.push_back(numpy_array(s.data, shape));
     }
     return out;
 }
@@ -45,7 +47,8 @@ void bind_networks(nb::module_ &m) {
     mps.def(
            "__init__",
            [](PyMPS *p, const std::vector<TensorIn> &tensors) {
-               new (p) PyMPS(MPS(copy_tensors(tensors)));
+               auto sites = copy_tensors(tensors);
+               new (p) PyMPS(without_gil([&] { return MPS(std::move(sites)); }));
            },
            "tensors"_a, "Copy site tensors into a new MPS.")
         .def_static("product", [](const std::string &bits) { return PyMPS(MPS::product(bits)); },
@@ -56,7 +59,10 @@ void bind_networks(nb::module_ &m) {
                 return read(psi, [&](const State &v) { return PyMPS(MPS::from_state(v, truncation)); });
             },
             "psi"_a, "truncation"_a = Truncation{0, 0})
-        .def("qubits", [](const PyMPS &p) { return p.value.qubits(); })
+        .def("qubits", [](const PyMPS &p) {
+            Reading<PyMPS> access(p); // the site count is the size of the vector apply() replaces
+            return p.value.qubits();
+        })
         .def("tensors", [](const PyMPS &p) {
             Reading<PyMPS> access(p);
             return tensor_arrays(p.value.tensors());
@@ -115,6 +121,7 @@ void bind_networks(nb::module_ &m) {
             },
             "samples"_a, "seed"_a)
         .def("__repr__", [](const PyMPS &p) {
+            Reading<PyMPS> access(p);
             return "<magicq.MPS qubits=" + std::to_string(p.value.qubits()) + ">";
         });
     auto copy_mps = [](const PyMPS &p) { return read(p, [](const MPS &v) { return PyMPS(v); }); };
@@ -128,13 +135,15 @@ void bind_networks(nb::module_ &m) {
     mpo.def(
            "__init__",
            [](PyMPO *p, const std::vector<TensorIn> &tensors) {
-               new (p) PyMPO(MPO(copy_tensors(tensors)));
+               auto sites = copy_tensors(tensors);
+               new (p) PyMPO(without_gil([&] { return MPO(std::move(sites)); }));
            },
            "tensors"_a, "Copy site tensors; positivity is checked where MagicQ can check it.")
         .def_static(
             "from_verified_tensors",
             [](const std::vector<TensorIn> &tensors) {
-                return PyMPO(MPO::from_verified_tensors(copy_tensors(tensors)));
+                auto sites = copy_tensors(tensors);
+                return PyMPO(without_gil([&] { return MPO::from_verified_tensors(std::move(sites)); }));
             },
             "tensors"_a, "Copy site tensors whose positivity the caller certifies.")
         .def_static("pure", [](const PyMPS &psi) {
@@ -142,30 +151,16 @@ void bind_networks(nb::module_ &m) {
         }, "psi"_a)
         .def_static(
             "mixture",
-            [](const std::vector<double> &probabilities, const std::vector<const PyMPS *> &states) {
-                std::vector<MPS> copies;
-                copies.reserve(states.size());
-                for (const PyMPS *s : states) {
-                    if (!s)
-                        throw nb::type_error("mixture() needs MPS objects");
-                    Reading<PyMPS> access(*s);
-                    copies.push_back(s->value);
-                }
+            [](const std::vector<double> &probabilities, nb::typed<nb::sequence, PyMPS> states) {
+                auto copies = copy_values<PyMPS>(states, "mixture() needs MPS objects");
                 nb::gil_scoped_release unlocked;
                 return PyMPO(MPO::mixture(probabilities, copies));
             },
             "probabilities"_a, "states"_a)
         .def_static(
             "product",
-            [](const std::vector<const PyDensity *> &sites) {
-                std::vector<Density> copies;
-                copies.reserve(sites.size());
-                for (const PyDensity *s : sites) {
-                    if (!s)
-                        throw nb::type_error("product() needs Density objects");
-                    Reading<PyDensity> access(*s);
-                    copies.push_back(s->value);
-                }
+            [](nb::typed<nb::sequence, PyDensity> sites) {
+                auto copies = copy_values<PyDensity>(sites, "product() needs Density objects");
                 nb::gil_scoped_release unlocked;
                 return PyMPO(MPO::product(copies));
             },
@@ -176,7 +171,10 @@ void bind_networks(nb::module_ &m) {
                 return read(rho, [&](const Density &v) { return PyMPO(MPO::from_density(v, truncation)); });
             },
             "rho"_a, "truncation"_a = Truncation{0, 0})
-        .def("qubits", [](const PyMPO &p) { return p.value.qubits(); })
+        .def("qubits", [](const PyMPO &p) {
+            Reading<PyMPO> access(p); // the site count is the size of the vector apply() replaces
+            return p.value.qubits();
+        })
         .def("tensors", [](const PyMPO &p) {
             Reading<PyMPO> access(p);
             return tensor_arrays(p.value.tensors());
@@ -240,6 +238,7 @@ void bind_networks(nb::module_ &m) {
             },
             "count"_a = 0, "max_elements"_a = replica_cap)
         .def("__repr__", [](const PyMPO &p) {
+            Reading<PyMPO> access(p);
             return "<magicq.MPO qubits=" + std::to_string(p.value.qubits()) + ">";
         });
     auto copy_mpo = [](const PyMPO &p) { return read(p, [](const MPO &v) { return PyMPO(v); }); };

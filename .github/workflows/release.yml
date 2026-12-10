@@ -3,10 +3,11 @@
 #
 #   version         tag == v + the version CMake reads from include/magicq/version.hpp
 #   dists           wheels.yml (full): sdist, isolated sdist install, cibuildwheel wheels for
-#                   CPython 3.9 to 3.15 on Linux x86_64, macOS arm64 and Windows x64
+#                   CPython 3.9 to 3.15 on Linux x86_64 and aarch64 (manylinux2014 and
+#                   musllinux_1_2), macOS arm64 and x86_64, and Windows x64
 #   source-archive  git archive of the tagged commit, the auditable source of the release
-#   check           every distribution carries that version, every platform has wheels,
-#                   twine metadata check, SHA256SUMS, release notes
+#   check           every distribution carries that version, every platform has one wheel
+#                   per CPython, twine metadata check, SHA256SUMS, release notes
 #   attest          build provenance for every release file (Sigstore, via GitHub)
 #   github-release  GitHub Release with all files, created only after the checks above
 #   testpypi, pypi  optional OIDC Trusted Publishing, no stored tokens (see below)
@@ -131,11 +132,14 @@ jobs:
         with:
           name: source-archive
           path: source
-      - name: One version everywhere, a wheel for every platform
+      - name: One version everywhere, a wheel for every platform and CPython
         run: |
           test "$(find dist -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 1
           python -I .github/scripts/release_check.py dists dist --version "$VERSION" \
-            --platform linux-x86_64 --platform macos-arm64 --platform windows-amd64 \
+            --platform linux-x86_64 --platform linux-aarch64 \
+            --platform musllinux-x86_64 --platform musllinux-aarch64 \
+            --platform macos-arm64 --platform macos-x86_64 --platform windows-amd64 \
+            --python cp39 cp310 cp311 cp312 cp313 cp314 cp315 \
             --summary dists.md
           cat dists.md >> "$GITHUB_STEP_SUMMARY"
       - name: Package index metadata check
@@ -153,9 +157,13 @@ jobs:
             cat dists.md
             echo
             echo "- \`magicq-${VERSION}-source.tar.gz\`: \`git archive\` of the tagged commit."
-            echo "- Linux wheels are manylinux2014 and install on glibc 2.17 or newer. On glibc"
-            echo "  2.17 systems numpy publishes binary wheels for CPython 3.9-3.13 only (up to numpy"
-            echo "  2.2.6), so install there with \`pip install --prefer-binary\`."
+            echo "- Linux wheels for x86_64 and aarch64 are manylinux2014, for glibc 2.17 or newer,"
+            echo "  and musllinux_1_2, for musl 1.2 or newer (Alpine). For glibc older than 2.27 numpy"
+            echo "  publishes binary wheels for CPython 3.9-3.13 only (up to numpy 2.2.6), so install"
+            echo "  there with \`pip install --prefer-binary\`."
+            echo "- macOS wheels (arm64 and x86_64) need macOS 11 or newer. Windows wheels contain the"
+            echo "  Microsoft Visual C++ runtime \`msvcp140.dll\`, and musllinux wheels the GCC runtime"
+            echo "  libraries \`libstdc++\` and \`libgcc_s\`; their notices are among the license files."
             echo
             echo "Verify a download with \`sha256sum -c SHA256SUMS\` and"
             echo "\`gh attestation verify <file> --repo ${REPOSITORY}\`."

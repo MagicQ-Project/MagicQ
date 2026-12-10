@@ -1,0 +1,4 @@
+# The article's companion notes stay in the repository but out of the release source archive,
+# which release.yml builds with git archive and rejects if it holds paper/ or .tex files.
+# pyproject.toml keeps them out of the sdist in the same way.
+docs/paper export-ignore

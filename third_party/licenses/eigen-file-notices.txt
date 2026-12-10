@@ -1,0 +1,191 @@
+Notices in individual headers of the bundled Eigen 5.0.1 (third_party/eigen)
+
+Eigen is primarily MPL-2.0 (third_party/eigen/COPYING.MPL2). The headers listed below also
+carry third-party notices, or copyright lines, that are not among the license texts in
+third_party/eigen/COPYING.*. They are reproduced here verbatim, without comment markers, so
+that they accompany every MagicQ distribution. The headers themselves remain the authoritative
+text. In package metadata these notices are referred to as LicenseRef-Eigen-File-Notices.
+
+The MagicQ library, which the extension module links, includes four of these headers when it is
+compiled: BFloat16.h, Half.h, AlignedBox.h and InverseSize4.h. The others are only part of the
+sdist, which contains all of Eigen.
+
+Paths are relative to third_party/eigen/Eigen/src.
+
+===============================================================================
+Core/arch/Default/BFloat16.h (the bfloat16 type)
+===============================================================================
+
+Copyright 2017 The TensorFlow Authors. All Rights Reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+===============================================================================
+Core/arch/Default/Half.h (the half-precision conversion routines)
+===============================================================================
+
+Copyright (c) Fabian Giesen, 2016
+All rights reserved.
+Redistribution and use in source and binary forms, with or without
+modification, are permitted.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+===============================================================================
+Geometry/AlignedBox.h (the function AlignedBox::transform)
+===============================================================================
+
+Software License Agreement (BSD License)
+
+Copyright (c) 2011-2014, Willow Garage, Inc.
+Copyright (c) 2014-2015, Open Source Robotics Foundation
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+ * Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above
+   copyright notice, this list of conditions and the following
+   disclaimer in the documentation and/or other materials provided
+   with the distribution.
+ * Neither the name of Open Source Robotics Foundation nor the names of its
+   contributors may be used to endorse or promote products derived
+   from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+===============================================================================
+LU/arch/InverseSize4.h
+===============================================================================
+
+  Copyright (c) 2001 Intel Corporation.
+
+Permission is granted to use, copy, distribute and prepare derivative works
+of this library for any purpose and without fee, provided, that the above
+copyright notice and this statement appear in all copies.
+Intel makes no representations about the suitability of this software for
+any purpose, and specifically disclaims all warranties.
+See LEGAL.TXT for all the legal information.
+
+
+===============================================================================
+OrderingMethods/Eigen_Colamd.h (modified from the colamd/symamd library)
+===============================================================================
+
+    Notice:
+
+  Copyright (c) 1998-2003 by the University of Florida.
+  All Rights Reserved.
+
+  THIS MATERIAL IS PROVIDED AS IS, WITH ABSOLUTELY NO WARRANTY
+  EXPRESSED OR IMPLIED.  ANY USE IS AT YOUR OWN RISK.
+
+  Permission is hereby granted to use, copy, modify, and/or distribute
+  this program, provided that the Copyright, this License, and the
+  Availability of the original version is retained on all copies and made
+  accessible to the end-user of any code or package that includes COLAMD
+  or any modified version of COLAMD.
+
+    Availability:
+
+  The colamd/symamd library is available at
+
+      http://www.suitesparse.com
+
+
+===============================================================================
+Code derived from SuperLU, in
+    SparseCore/SparseColEtree.h
+    SparseLU/SparseLU_Memory.h
+    SparseLU/SparseLU_column_bmod.h
+    SparseLU/SparseLU_column_dfs.h
+    SparseLU/SparseLU_copy_to_ucol.h
+    SparseLU/SparseLU_heap_relax_snode.h
+    SparseLU/SparseLU_panel_bmod.h
+    SparseLU/SparseLU_panel_dfs.h
+    SparseLU/SparseLU_pivotL.h
+    SparseLU/SparseLU_pruneL.h
+    SparseLU/SparseLU_relax_snode.h
+===============================================================================
+
+Copyright (c) 1994 by Xerox Corporation.  All rights reserved.
+
+THIS MATERIAL IS PROVIDED AS IS, WITH ABSOLUTELY NO WARRANTY
+EXPRESSED OR IMPLIED.  ANY USE IS AT YOUR OWN RISK.
+
+Permission is hereby granted to use or copy this program for any
+purpose, provided the above notices are retained on all copies.
+Permission to modify the code and to distribute modified code is
+granted, provided the above notices are retained, and a notice that
+the code was modified is included with the above copyright notice.
+
+
+===============================================================================
+Code adapted from SuperLU's MATLAB interface, with this shorter notice, in
+    SuperLUSupport/SuperLUSupport.h
+===============================================================================
+
+ Copyright (c) 1994 by Xerox Corporation.  All rights reserved.
+
+ THIS MATERIAL IS PROVIDED AS IS, WITH ABSOLUTELY NO WARRANTY
+ EXPRESSED OR IMPLIED.  ANY USE IS AT YOUR OWN RISK.
+
+
+===============================================================================
+Intel's BSD license, the text of third_party/eigen/COPYING.BSD, under other
+copyright lines, in
+    Core/Assign_MKL.h
+    SVD/BDCSVD_LAPACKE.h
+    misc/lapacke.h
+===============================================================================
+
+Core/Assign_MKL.h:
+
+ Copyright (c) 2011, Intel Corporation. All rights reserved.
+ Copyright (C) 2015 Gael Guennebaud <gael.guennebaud@inria.fr>
+
+SVD/BDCSVD_LAPACKE.h:
+
+ Copyright (C) 2022 Melven Roehrig-Zoellner <Melven.Roehrig-Zoellner@DLR.de>
+ Copyright (c) 2011, Intel Corporation. All rights reserved.
+
+misc/lapacke.h:
+
+  Copyright (c) 2010, Intel Corp.
+  All rights reserved.

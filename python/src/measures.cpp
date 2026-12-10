@@ -10,24 +10,24 @@ using namespace nb::literals;
 namespace {
 // moments() and fourth_moment() on a borrowed NumPy array. The array is read in place:
 // it must already be complex128, C-contiguous, aligned and on the CPU (no implicit cast or
-// copy), and the caller must not write to it until the call returns. Validation is that of
-// State(...) for a vector and Density.from_matrix(...) for a square matrix.
-template <class F> auto borrowed_vector(const VectorIn &a, F &&f) {
+// copy), and the caller must not write to it until the call returns. A vector is a pure state
+// and a matrix a density matrix, validated as State(...) and Density.from_matrix(...) would.
+// One binding takes both shapes, so the type stub has a single array signature: a type
+// checker cannot tell two NDArray[complex128] overloads apart by their number of dimensions.
+using ArrayIn = nb::ndarray<const Complex, nb::c_contig, nb::device::cpu>;
+template <class F> auto borrowed(const ArrayIn &a, F &&f) {
+    if (a.ndim() != 1 && a.ndim() != 2)
+        throw nb::type_error("a borrowed array must be a state vector (1-D) or a density matrix (2-D)");
     require_aligned(a.data());
     const Complex *data = a.data();
-    const std::size_t size = a.shape(0);
+    const bool matrix = a.ndim() == 2;
+    const std::size_t rows = a.shape(0), cols = matrix ? a.shape(1) : 0;
     nb::gil_scoped_release unlocked;
-    return f(detail::borrow_state(data, size));
+    return matrix ? f(detail::borrow_density(data, rows, cols)) : f(detail::borrow_state(data, rows));
 }
-template <class F> auto borrowed_matrix(const MatrixIn &a, F &&f) {
-    require_aligned(a.data());
-    const Complex *data = a.data();
-    const std::size_t rows = a.shape(0), cols = a.shape(1);
-    nb::gil_scoped_release unlocked;
-    return f(detail::borrow_density(data, rows, cols));
-}
-const char *borrow_note = "A NumPy array is read in place without a copy. It must be complex128, "
-                          "C-contiguous and aligned; other arrays raise TypeError.";
+const char *borrow_note = "A NumPy array is read in place without a copy: a vector is a pure state "
+                          "and a square matrix a density matrix. It must be complex128, C-contiguous "
+                          "and aligned; other arrays raise TypeError.";
 } // namespace
 
 void bind_measures(nb::module_ &m) {
@@ -48,16 +48,10 @@ void bind_measures(nb::module_ &m) {
         "state"_a, "threads"_a = 1);
     m.def(
         "moments",
-        [](const VectorIn &a, unsigned threads) {
-            return borrowed_vector(a, [&](const auto &v) { return detail::moments(v, threads); });
+        [](const ArrayIn &a, unsigned threads) {
+            return borrowed(a, [&](const auto &v) { return detail::moments(v, threads); });
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
-    m.def(
-        "moments",
-        [](const MatrixIn &a, unsigned threads) {
-            return borrowed_matrix(a, [&](const auto &v) { return detail::moments(v, threads); });
-        },
-        "state"_a.noconvert(), "threads"_a = 1);
 
     m.def(
         "fourth_moment",
@@ -74,16 +68,10 @@ void bind_measures(nb::module_ &m) {
         "state"_a, "threads"_a = 1);
     m.def(
         "fourth_moment",
-        [](const VectorIn &a, unsigned threads) {
-            return borrowed_vector(a, [&](const auto &v) { return detail::fourth_moment(v, threads); });
+        [](const ArrayIn &a, unsigned threads) {
+            return borrowed(a, [&](const auto &v) { return detail::fourth_moment(v, threads); });
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
-    m.def(
-        "fourth_moment",
-        [](const MatrixIn &a, unsigned threads) {
-            return borrowed_matrix(a, [&](const auto &v) { return detail::fourth_moment(v, threads); });
-        },
-        "state"_a.noconvert(), "threads"_a = 1);
 
     m.def(
         "reference_moments",

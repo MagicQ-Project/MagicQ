@@ -1,0 +1,38 @@
+Notices in individual files of nanobind that the extension module compiles
+
+The Python build compiles nanobind (https://github.com/wjakob/nanobind) and its bundled
+robin-map into the extension module magicq._core; nanobind-LICENSE and robin-map-LICENSE hold
+their licenses. The nanobind files below also name other copyright holders. Their notices are
+reproduced here verbatim, without comment markers, as they read in nanobind 3.1.0; each file
+refers to nanobind's LICENSE (BSD-3-Clause).
+
+===============================================================================
+include/nanobind/stl/complex.h
+===============================================================================
+
+    Copyright (c) 2023 Degottex Gilles and Wenzel Jakob
+    Copyright (c) 2025 High Performance Kernels LLC
+
+    All rights reserved. Use of this source code is governed by a
+    BSD-style license that can be found in the LICENSE file.
+
+
+===============================================================================
+include/nanobind/stl/optional.h and include/nanobind/stl/detail/nb_optional.h
+===============================================================================
+
+    Copyright (c) 2022 Yoshiki Matsuda and Wenzel Jakob
+
+    All rights reserved. Use of this source code is governed by a
+    BSD-style license that can be found in the LICENSE file.
+
+
+===============================================================================
+src/nb_datetime.cpp
+===============================================================================
+
+    Copyright (c) 2023 Hudson River Trading LLC <opensource@hudson-trading.com>
+    Copyright (c) 2026 Wenzel Jakob
+
+    All rights reserved. Use of this source code is governed by a
+    BSD-style license that can be found in the LICENSE file.
