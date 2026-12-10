@@ -78,8 +78,10 @@ or later, `cmake --workflow --preset core` configures, builds and tests that con
 
 ### Python module from a source checkout (optional)
 
-Where a wheel fits, building from source is optional. You need Python 3.9 or later and the
-same C++17 compiler. In the checkout from above:
+Where a wheel fits, building from source is optional. You need Python 3.9 or later with its
+development headers, and the same C++17 compiler. Most Linux distributions package the headers
+separately (`python3-dev` on Debian and Ubuntu, `python3-devel` on Fedora and RHEL). In the
+checkout from above:
 
 ```bash
 python -m pip install .

@@ -108,7 +108,10 @@ C++ 库、测试与程序
 ----------------------
 
 在有合适 wheel 的平台上，从源码构建是可选的。该模块需要 Python 3.9 或更高版本以及 NumPy。pip 使用
-scikit-build-core 和 nanobind（作为构建依赖自动下载）以及同一个 C++17 编译器从源码构建它。
+scikit-build-core 和 nanobind（作为构建依赖自动下载）以及同一个 C++17 编译器从源码构建它。构建还需要
+Python 开发头文件。多数 Linux 发行版把它们放在单独的软件包里，例如 Debian 和 Ubuntu 上的
+``python3-dev``、Fedora 和 RHEL 上的 ``python3-devel``；未安装时 CMake 会报错
+``Could NOT find Python (missing: Development.Module)`` 并停止。
 
 .. code-block:: sh
 
