@@ -28,7 +28,7 @@ This file is not a standalone document and does not compile on its own. It is th
 
 ## Versions
 
-The article describes release v0. The timings of its Fig. 8 and Table 2 were measured with commit [`577a770`](https://github.com/MagicQ-Project/MagicQ/commit/577a770b39f9cd2845a39f413581572159d43464). That commit is later than release v0 and changes `fourth_moment`; release v0 does not contain this change. The notes give the commands that check out this commit.
+The article describes release 0.1.1. The timings of its Fig. 8 and Table 2 were measured with commit [`577a770`](https://github.com/MagicQ-Project/MagicQ/commit/577a770b39f9cd2845a39f413581572159d43464), whose library sources are those of release 0.1.1 apart from the version number. The archived benchmarks in the notes were made with release v0, so their timings need not hold for release 0.1.1. The notes give the commands that check out this commit.
 
 ## Data
 
