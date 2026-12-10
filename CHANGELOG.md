@@ -7,7 +7,7 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-09
+## [0.1.1] - 2026-12-10
 
 A patch release for 0.1.0. It adds the license files that the 0.1.0 distributions lacked,
 fixes a use-after-free, a stack overflow on small thread stacks, a thread-safety bug and the

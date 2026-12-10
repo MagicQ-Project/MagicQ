@@ -15,7 +15,7 @@ abstract: >-
   witnesses and robustness of magic for up to three qubits. Matrix product states and
   operators support spin-chain evolution and subsystem measurements.
 version: "0.1.1"
-date-released: 2026-12-09
+date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/MagicQ-Project/MagicQ"
 url: "https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1"

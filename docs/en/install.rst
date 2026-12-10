@@ -7,7 +7,7 @@ MagicQ runs on CPUs. Continuous integration builds and tests the C++ library on 
 a C++17 compiler and CMake 3.15 or later; Eigen 5.0.1 is vendored in ``third_party/eigen``,
 so the C++ build has no other dependency and works offline.
 
-The current release is MagicQ 0.1.1 (tag ``v0.1.1``, released 2026-12-09). MagicQ 0.1.0
+The current release is MagicQ 0.1.1 (tag ``v0.1.1``, released 2026-12-10). MagicQ 0.1.0
 (tag ``v0.1.0``, released 2026-12-08) was the first release on
 `PyPI <https://pypi.org/project/magicq/>`_ and the first with the Python module. The
 earlier tag ``v0`` contains only the C++ library.

@@ -19,7 +19,7 @@ and scripts behind its worked many-body examples.
 quickstart, tutorials and the C++ and Python API reference.
 
 > **Release status.** The current release is MagicQ 0.1.1, tagged
-> [`v0.1.1`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1) on 2026-12-09. MagicQ
+> [`v0.1.1`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1) on 2026-12-10. MagicQ
 > 0.1.0, tagged [`v0.1.0`](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.0) on
 > 2026-12-08, was the first release on [PyPI](https://pypi.org/project/magicq/) and the first
 > with the Python module. The earlier tag
@@ -223,7 +223,7 @@ If you use an unreleased checkout, also give the commit hash.
   author  = {Li, Han-Ze},
   title   = {{MagicQ}},
   version = {0.1.1},
-  date    = {2026-12-09},
+  date    = {2026-12-10},
   year    = {2026},
   url     = {https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.1.1}
 }
