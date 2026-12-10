@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="快速入门" href="quickstart.html"><link rel="prev" title="中文文档" href="index.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>安装 - MagicQ 0.1.0</title>
+        <title>安装 - MagicQ 0.1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.1.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.1.1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">MagicQ 0.1.0</span>
+  <span class="sidebar-brand-text">MagicQ 0.1.1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -316,31 +316,32 @@
           <section id="id1">
 <h1>安装<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>MagicQ 运行于 CPU。持续集成在 Linux（GCC 与 Clang）和 macOS（Apple Clang）上构建并测试 C++
-库，并在 Linux x86-64、Apple 芯片的 macOS 以及 64 位 Windows 上构建并测试 Python 模块。C++
-构建需要 C++17 编译器和 CMake 3.15 或更高版本；Eigen 5.0.1 已随源码附在
-<code class="docutils literal notranslate"><span class="pre">third_party/eigen</span></code> 中，因此 C++ 构建没有其他依赖，可以离线完成。</p>
-<p>MagicQ 0.1.0（标签 <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>，发布于 2026-12-08）是首个在
-<a class="reference external" href="https://pypi.org/project/magicq/">PyPI</a> 上发布的版本，也是首个包含 Python 模块的版本。较早的
-<code class="docutils literal notranslate"><span class="pre">v0</span></code> 标签只包含 C++ 库。</p>
+库，并在 Linux x86-64 与 aarch64（glibc 与 musl）、Apple 芯片与 Intel 的 macOS 以及 64 位
+Windows 上构建并测试 Python 模块。C++ 构建需要 C++17 编译器和 CMake 3.15 或更高版本；
+Eigen 5.0.1 已随源码附在 <code class="docutils literal notranslate"><span class="pre">third_party/eigen</span></code> 中，因此 C++ 构建没有其他依赖，可以离线完成。</p>
+<p>当前版本是 MagicQ 0.1.1（标签 <code class="docutils literal notranslate"><span class="pre">v0.1.1</span></code>，发布于 2026-12-10）。MagicQ 0.1.0（标签 <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>，发布于
+2026-12-08）是首个在 <a class="reference external" href="https://pypi.org/project/magicq/">PyPI</a> 上发布的版本，也是首个包含 Python
+模块的版本。较早的 <code class="docutils literal notranslate"><span class="pre">v0</span></code> 标签只包含 C++ 库。</p>
 <section id="python">
 <h2>Python 包<a class="headerlink" href="#python" title="Link to this heading">¶</a></h2>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>magicq
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq; print(magicq.__version__)"</span>
 </pre></div>
 </div>
-<p>0.1.0 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：</p>
+<p>0.1.1 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：</p>
 <ul class="simple">
-<li><p>glibc 2.17 或更高版本的 Linux x86-64（manylinux2014）；</p></li>
-<li><p>Apple 芯片上的 macOS 11 或更高版本；</p></li>
+<li><p>glibc 2.17 或更高版本的 Linux x86-64 与 aarch64（manylinux2014）；</p></li>
+<li><p>musl 1.2 或更高版本的 Linux x86-64 与 aarch64，例如 Alpine（musllinux_1_2）；</p></li>
+<li><p>Apple 芯片与 Intel 上的 macOS 11 或更高版本；</p></li>
 <li><p>64 位 Windows。</p></li>
 </ul>
 <p>wheel 无需编译器，pip 会同时安装 NumPy。在其他平台上可以尝试从源码构建（见
 <a class="reference internal" href="#id2">从源码构建 Python 模块</a>），但这些平台不在测试范围内。自由线程 CPython 未经测试。</p>
 <section id="linux-numpy">
 <h3>较旧 Linux 上的 NumPy<a class="headerlink" href="#linux-numpy" title="Link to this heading">¶</a></h3>
-<p>NumPy 2.3 及之后的版本只为 glibc 2.27 或更高版本提供 Linux x86-64 wheel。在更旧的系统上（例如
-glibc 2.17 的 CentOS 或 RHEL 7），MagicQ 的 wheel 仍可安装，但视 Python 版本而定，pip 可能会从源码
-编译 NumPy：</p>
+<p>NumPy 2.3 及之后的版本只为 glibc 2.27 或更高版本提供 Linux x86-64 与 aarch64 wheel；musl 系统上
+所有上述 CPython 版本都有 NumPy wheel。在更旧的 glibc 系统上（例如 glibc 2.17 的 CentOS 或
+RHEL 7），MagicQ 的 wheel 仍可安装，但视 Python 版本而定，pip 可能会从源码编译 NumPy：</p>
 <div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-default">
 <colgroup>
@@ -546,7 +547,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=2caa9db7"></script>
+</div><script src="../_static/documentation_options.js?v=48654df3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

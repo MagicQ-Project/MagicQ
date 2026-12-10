@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Quickstart" href="quickstart.html"><link rel="prev" title="English documentation" href="index.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Installation - MagicQ 0.1.0</title>
+        <title>Installation - MagicQ 0.1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.1.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.1.1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">MagicQ 0.1.0</span>
+  <span class="sidebar-brand-text">MagicQ 0.1.1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -316,11 +316,12 @@
           <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
 <p>MagicQ runs on CPUs. Continuous integration builds and tests the C++ library on Linux
-(GCC and Clang) and macOS (Apple Clang), and the Python module on Linux x86-64, macOS on
-Apple silicon and 64-bit Windows. The C++ build needs a C++17 compiler and CMake 3.15 or
-later; Eigen 5.0.1 is vendored in <code class="docutils literal notranslate"><span class="pre">third_party/eigen</span></code>, so the C++ build has no other
-dependency and works offline.</p>
-<p>MagicQ 0.1.0 (tag <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>, released 2026-12-08) is the first release on
+(GCC and Clang) and macOS (Apple Clang), and the Python module on Linux x86-64 and aarch64
+(glibc and musl), macOS on Apple silicon and Intel, and 64-bit Windows. The C++ build needs
+a C++17 compiler and CMake 3.15 or later; Eigen 5.0.1 is vendored in <code class="docutils literal notranslate"><span class="pre">third_party/eigen</span></code>,
+so the C++ build has no other dependency and works offline.</p>
+<p>The current release is MagicQ 0.1.1 (tag <code class="docutils literal notranslate"><span class="pre">v0.1.1</span></code>, released 2026-12-10). MagicQ 0.1.0
+(tag <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>, released 2026-12-08) was the first release on
 <a class="reference external" href="https://pypi.org/project/magicq/">PyPI</a> and the first with the Python module. The
 earlier tag <code class="docutils literal notranslate"><span class="pre">v0</span></code> contains only the C++ library.</p>
 <section id="python-package">
@@ -329,10 +330,11 @@ earlier tag <code class="docutils literal notranslate"><span class="pre">v0</spa
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq; print(magicq.__version__)"</span>
 </pre></div>
 </div>
-<p>The prebuilt wheels for 0.1.0 target standard CPython 3.9 to 3.15 on:</p>
+<p>The prebuilt wheels for 0.1.1 target standard CPython 3.9 to 3.15 on:</p>
 <ul class="simple">
-<li><p>Linux x86-64 with glibc 2.17 or later (manylinux2014);</p></li>
-<li><p>macOS 11 or later on Apple silicon;</p></li>
+<li><p>Linux x86-64 and aarch64 with glibc 2.17 or later (manylinux2014);</p></li>
+<li><p>Linux x86-64 and aarch64 with musl 1.2 or later, such as Alpine (musllinux_1_2);</p></li>
+<li><p>macOS 11 or later on Apple silicon and Intel;</p></li>
 <li><p>64-bit Windows.</p></li>
 </ul>
 <p>A wheel needs no compiler, and pip installs NumPy with it. On other platforms you can try
@@ -340,9 +342,10 @@ a source build (see <a class="reference internal" href="#python-module-from-sour
 Free-threaded CPython is untested.</p>
 <section id="numpy-on-older-linux">
 <h3>NumPy on older Linux<a class="headerlink" href="#numpy-on-older-linux" title="Link to this heading">¶</a></h3>
-<p>NumPy 2.3 and later have Linux x86-64 wheels only for glibc 2.27 or later. On older
-systems, such as CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, but
-depending on the Python version pip may compile NumPy from source:</p>
+<p>NumPy 2.3 and later have Linux x86-64 and aarch64 wheels only for glibc 2.27 or later;
+musl systems get NumPy wheels for every CPython above. On older glibc systems, such as
+CentOS or RHEL 7 (glibc 2.17), the MagicQ wheel still installs, but depending on the Python
+version pip may compile NumPy from source:</p>
 <div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-default">
 <colgroup>
@@ -554,7 +557,7 @@ how to time the choice.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=2caa9db7"></script>
+</div><script src="../_static/documentation_options.js?v=48654df3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="prev" title="CPU workers (magicq/parallel.hpp)" href="cpp/parallel.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Python API - MagicQ 0.1.0</title>
+        <title>Python API - MagicQ 0.1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.1.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.1.1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">MagicQ 0.1.0</span>
+  <span class="sidebar-brand-text">MagicQ 0.1.1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -319,6 +319,14 @@
 names follow the C++ spellings, so the <a class="reference internal" href="cpp/index.html"><span class="doc">C++ reference</span></a> also describes the
 numerical behaviour of each call: qubit 0 is the least significant bit, Pauli strings are
 given by X and Z bit masks, and entropies are in bits unless a name says nats.</p>
+<p>The package binds the C++ API except for two parts, which are C++ only: <code class="docutils literal notranslate"><span class="pre">models.hpp</span></code>, the
+model routines behind the worked examples (<code class="docutils literal notranslate"><span class="pre">EdgeReplica</span></code>, <code class="docutils literal notranslate"><span class="pre">ising_ring_moment</span></code>,
+<code class="docutils literal notranslate"><span class="pre">haar_charge_gate</span></code>, <code class="docutils literal notranslate"><span class="pre">annealed_brickwork_onset</span></code> and <code class="docutils literal notranslate"><span class="pre">diffusive_charge_kernel</span></code>, with their
+result types <code class="docutils literal notranslate"><span class="pre">GaussianMoment</span></code> and <code class="docutils literal notranslate"><span class="pre">ChargeKernelMoment</span></code>), and the streaming function
+<code class="docutils literal notranslate"><span class="pre">pauli_blocks</span></code> with its callback type <code class="docutils literal notranslate"><span class="pre">PauliBlock</span></code>. Where C++ uses <code class="docutils literal notranslate"><span class="pre">Amplitudes</span></code>, Python
+uses NumPy arrays, a vector for a state and a matrix for a density matrix; <code class="docutils literal notranslate"><span class="pre">SiteTensor</span></code>
+values are NumPy arrays of shape (left, physical, right), and <code class="docutils literal notranslate"><span class="pre">Complex</span></code> values are Python
+complex numbers.</p>
 <p>The overview below is the package docstring. The entries after it are generated from
 <code class="docutils literal notranslate"><span class="pre">magicq/_core.pyi</span></code>, the type stub that nanobind writes from the compiled module when the
 wheel is built, so every signature and overload is one the installed module accepts. A
@@ -873,7 +881,7 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
 
 <dl class="py method">
 <dt class="sig sig-object py" id="magicq.MPO.tensors">
-<span class="sig-name descname"><span class="pre">tensors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#magicq.MPO.tensors" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">tensors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.MPO.tensors" title="Link to this definition">¶</a></dt>
 <dd><p>NumPy copies of the site tensors.</p>
 </dd></dl>
 
@@ -961,7 +969,7 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
 
 <dl class="py method">
 <dt class="sig sig-object py" id="magicq.MPS.tensors">
-<span class="sig-name descname"><span class="pre">tensors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#magicq.MPS.tensors" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">tensors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.MPS.tensors" title="Link to this definition">¶</a></dt>
 <dd><p>NumPy copies of the site tensors.</p>
 </dd></dl>
 
@@ -1051,7 +1059,7 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
 
 <dl class="py method">
 <dt class="sig sig-object py" id="magicq.OperatorMPO.tensors">
-<span class="sig-name descname"><span class="pre">tensors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#magicq.OperatorMPO.tensors" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">tensors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.OperatorMPO.tensors" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1336,11 +1344,9 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">fourth_moment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#magicq.Density" title="magicq.Density"><span class="pre">Density</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span></dt>
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">fourth_moment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'1-D,</span> <span class="pre">C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span></dt>
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">fourth_moment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'2-D,</span> <span class="pre">C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span></dt>
+<span class="sig-name descname"><span class="pre">fourth_moment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span></dt>
 <dd><p>Scalar 2^-N sum_P tr(rho P)^4, without the weight spectrum.</p>
-<p>A NumPy array is read in place without a copy. It must be complex128, C-contiguous and aligned; other arrays raise TypeError.</p>
+<p>A NumPy array is read in place without a copy: a vector is a pure state and a square matrix a density matrix. It must be complex128, C-contiguous and aligned; other arrays raise TypeError.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1382,11 +1388,9 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#magicq.Density" title="magicq.Density"><span class="pre">Density</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a></span></span></dt>
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'1-D,</span> <span class="pre">C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a></span></span></dt>
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'2-D,</span> <span class="pre">C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a></span></span></dt>
+<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a></span></span></dt>
 <dd><p>Exact purity, fourth Pauli moment, SRE2 and W2 from the paired XOR fast Walsh-Hadamard transform. threads=0 uses the available CPUs.</p>
-<p>A NumPy array is read in place without a copy. It must be complex128, C-contiguous and aligned; other arrays raise TypeError.</p>
+<p>A NumPy array is read in place without a copy: a vector is a pure state and a square matrix a density matrix. It must be complex128, C-contiguous and aligned; other arrays raise TypeError.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1455,7 +1459,7 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
 <h2>Data<a class="headerlink" href="#data" title="Link to this heading">¶</a></h2>
 <dl class="py data">
 <dt class="sig sig-object py" id="magicq.__version__">
-<span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.1.0'</span></span><a class="headerlink" href="#magicq.__version__" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.1.1'</span></span><a class="headerlink" href="#magicq.__version__" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </section>
@@ -1777,7 +1781,7 @@ wait for each other, so they cannot deadlock. An array borrowed by <code class="
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=2caa9db7"></script>
+</div><script src="../_static/documentation_options.js?v=48654df3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
