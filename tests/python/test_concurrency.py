@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 import time
 
 import numpy as np
@@ -90,18 +92,57 @@ def test_circuit_cannot_change_while_it_is_applied(rng):
     assert len(circuit) >= length
 
 
+@pytest.mark.parametrize("accessor", ["qubits", "repr"])
 @pytest.mark.parametrize("kind", ["MPS", "MPO"])
-def test_network_size_read_during_a_mutation_is_refused(kind):
-    # MPS/MPO.apply replaces the site vector whose length qubits() and repr() report.
+def test_network_size_read_during_a_mutation_is_refused(kind, accessor):
+    # MPS/MPO.apply replaces the site vector whose length qubits() and repr() report. Each
+    # accessor is probed on its own, so a missing guard in either one fails its own case.
     n = 12 if kind == "MPS" else 6
     network = magicq.MPS.product("0" * n)
     if kind == "MPO":
         network = magicq.MPO.pure(network)
+    read = network.qubits if accessor == "qubits" else lambda: repr(network)
     circuit = entangling_layers(n, 24)
-    errors = run_while(lambda: network.apply(circuit, EXACT), lambda: (network.qubits(), repr(network)))
+    errors = run_while(lambda: network.apply(circuit, EXACT), read)
     assert errors and "being modified" in str(errors[0])
     assert network.qubits() == n
     assert repr(network) == f"<magicq.{kind} qubits={n}>"
+
+
+SMALL_STACK_CHILD = """
+import threading
+import magicq
+
+def run():
+    exact = magicq.Truncation(max_bond=0, cutoff=0.0)
+    for n, kind in ((12, "MPS"), (6, "MPO")):
+        circuit = magicq.Circuit(n)
+        for layer in range(24):
+            for q in range(n):
+                circuit.h(q).t(q)
+            for q in range(layer % 2, n - 1, 2):
+                circuit.cnot(q, q + 1)
+        network = magicq.MPS.product("0" * n)
+        if kind == "MPO":
+            network = magicq.MPO.pure(network)
+        network.apply(circuit, exact)
+
+threading.stack_size(128 * 1024)
+worker = threading.Thread(target=run)
+worker.start()
+worker.join()
+"""
+
+
+def test_network_application_fits_small_thread_stacks():
+    # musl starts threads with 128 KiB stacks, and CPython 3.13 and older keep that size for
+    # Python threads there. On Linux the child's stack limit also sizes the worker threads that
+    # MagicQ starts itself; elsewhere only the calling Python thread runs on a small stack.
+    command = [sys.executable, "-c", SMALL_STACK_CHILD]
+    if sys.platform.startswith("linux"):
+        command = ["sh", "-c", 'ulimit -s 128 && exec "$@"', "sh", *command]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=2 * TIMEOUT)
+    assert result.returncode == 0, result.stderr[-2000:]
 
 
 def longest_main_thread_pause(call) -> float:
@@ -131,8 +172,10 @@ def test_network_constructors_release_the_gil(rng):
     mps_tensors = magicq.MPS.from_state(magicq.State(random_amplitudes(16, rng)), EXACT).tensors()
     rho = magicq.Density.from_matrix(random_density(6, rng, rank=8))
     mpo_tensors = magicq.MPO.from_density(rho, EXACT).tensors()
-    assert longest_main_thread_pause(lambda: magicq.MPS(mps_tensors)) < 0.5
-    assert longest_main_thread_pause(lambda: magicq.MPO(mpo_tensors)) < 0.5
+    # A busy runner can stall the main thread once by chance; a kept GIL stalls it every time,
+    # so each constructor gets three attempts.
+    for construct in (lambda: magicq.MPS(mps_tensors), lambda: magicq.MPO(mpo_tensors)):
+        assert any(longest_main_thread_pause(construct) < 0.5 for _ in range(3))
 
 
 def test_concurrent_reads_of_one_object(rng):

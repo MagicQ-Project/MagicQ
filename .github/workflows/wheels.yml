@@ -3,7 +3,9 @@
 #
 #   full: true   CPython 3.9 to 3.15 per platform (release.yml, manual runs): every stable
 #                CPython that the pinned cibuildwheel (4.3.5) offers within requires-python
-#   full: false  one CPython (3.13) per platform: pull requests that touch the packaging
+#   full: false  one CPython (3.13) per platform: pull requests that touch the packaging, the
+#                native sources (src, include, cmake, the bundled Eigen) or the Python tests,
+#                so that a change that breaks one platform fails before a release
 #
 # Platforms, all required (a failure on any of them fails the run and blocks a release), each
 # built and tested natively on a runner of its architecture:
@@ -34,8 +36,12 @@ on:
     paths:
       - pyproject.toml
       - CMakeLists.txt
-      - include/magicq/version.hpp
+      - cmake/**
+      - src/**
+      - include/**
       - python/**
+      - tests/python/**
+      - third_party/eigen/**
       - third_party/licenses/**
       - .github/workflows/wheels.yml
       - .github/scripts/release_check.py

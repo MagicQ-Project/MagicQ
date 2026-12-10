@@ -40,21 +40,29 @@ def test_package_contains_only_runtime_files():
 
 
 def test_license_files_cover_the_compiled_code():
-    # MagicQ, Eigen and its header notices, and nanobind with robin-map, which the build
-    # links statically into magicq._core.
-    files = importlib.metadata.files("magicq") or []
-    licenses = {f.name for f in files if "licenses" in f.parts}
+    # MagicQ, Eigen and its header notices, nanobind with robin-map, which the build links
+    # statically into magicq._core, and the runtimes that the Windows and musllinux wheels
+    # carry. Every License-File entry names a file that the installed distribution contains.
+    meta = importlib.metadata.metadata("magicq")
+    entries = set(meta.get_all("License-File") or [])
     assert {
         "LICENSE",
-        "COPYING.MPL2",
-        "COPYING.APACHE",
-        "COPYING.BSD",
-        "eigen-file-notices.txt",
-        "nanobind-LICENSE",
-        "robin-map-LICENSE",
-        "msvc-runtime-NOTICE.txt",
-    } <= licenses
-    expression = importlib.metadata.metadata("magicq")["License-Expression"]
+        "third_party/eigen/COPYING.MPL2",
+        "third_party/eigen/COPYING.APACHE",
+        "third_party/eigen/COPYING.BSD",
+        "third_party/licenses/eigen-file-notices.txt",
+        "third_party/licenses/nanobind-LICENSE",
+        "third_party/licenses/nanobind-file-notices.txt",
+        "third_party/licenses/robin-map-LICENSE",
+        "third_party/licenses/msvc-runtime-NOTICE.txt",
+        "third_party/licenses/gcc-runtime-NOTICE.txt",
+    } <= entries
+    installed = {f.as_posix() for f in importlib.metadata.files("magicq") or []}
+    missing = [
+        e for e in entries if not any(f.endswith(f".dist-info/licenses/{e}") for f in installed)
+    ]
+    assert not missing
+    expression = meta["License-Expression"]
     assert set(expression.split(" AND ")) == {
         "MIT",
         "MPL-2.0",

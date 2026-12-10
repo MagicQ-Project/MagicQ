@@ -7,12 +7,14 @@
     release_check.py dists DIR [--version X.Y.Z] [--platform KEY ...] [--python TAG ...]
                      [--summary FILE]
         All distributions in DIR are of the project magicq and carry one version, in file
-        names and metadata, and contain no manuscript or cluster files. With --platform the
-        wheels are release builds: each must belong to one of the given platforms, and every
-        given platform needs a wheel. Linux wheels must install on glibc 2.17 or musl 1.2,
-        and macOS wheels on macOS 11. With --python TAG ... (cp39 cp310 ...) the set is
-        exact: every given platform needs one wheel for each given CPython, built for that
-        CPython's own ABI (no free-threaded or stable-ABI wheels), and no other wheel.
+        names and metadata, and contain no manuscript or cluster files. The tags in each
+        wheel's .dist-info/WHEEL are those of its file name. With --platform the wheels are
+        release builds: all platform tags of a wheel must belong to one of the given
+        platforms, and every given platform needs a wheel. Linux wheels must install on glibc
+        2.17 or musl 1.2, and macOS wheels on macOS 11; universal2 wheels are not accepted.
+        With --python TAG ... (cp39 cp310 ...) the set is exact: every given platform needs
+        one wheel for each given CPython, built for that CPython's own ABI (no free-threaded
+        or stable-ABI wheels), and no other wheel.
 
     release_check.py site DIR
         The built documentation site contains static web content only.
@@ -45,8 +47,8 @@ PLATFORMS = {
     "musllinux-x86_64": re.compile(r"^musllinux_1_[12]_x86_64$"),
     "musllinux-aarch64": re.compile(r"^musllinux_1_[12]_aarch64$"),
     # macOS <= 11.0.
-    "macos-arm64": re.compile(r"^macosx_(10_\d+|11_0)_(arm64|universal2)$"),
-    "macos-x86_64": re.compile(r"^macosx_(10_\d+|11_0)_(x86_64|universal2)$"),
+    "macos-arm64": re.compile(r"^macosx_(10_\d+|11_0)_arm64$"),
+    "macos-x86_64": re.compile(r"^macosx_(10_\d+|11_0)_x86_64$"),
     "windows-amd64": re.compile(r"^win_amd64$"),
 }
 FORBIDDEN = re.compile(
@@ -89,8 +91,19 @@ def read_wheel(path: Path) -> tuple[list[str], tuple[str, str], re.Match]:
     with zipfile.ZipFile(path) as wheel:
         names = wheel.namelist()
         meta = [n for n in names if re.fullmatch(r"[^/]+\.dist-info/METADATA", n)]
-        if len(meta) != 1:
-            fail(f"{path.name}: expected one .dist-info/METADATA")
+        info = [n for n in names if re.fullmatch(r"[^/]+\.dist-info/WHEEL", n)]
+        if len(meta) != 1 or len(info) != 1:
+            fail(f"{path.name}: expected one .dist-info/METADATA and one .dist-info/WHEEL")
+        text = wheel.read(info[0]).decode("utf-8")
+        tags = set(email.parser.Parser().parsestr(text, headersonly=True).get_all("Tag") or [])
+        named = {
+            f"{python}-{abi}-{platform}"
+            for python in match["python"].split(".")
+            for abi in match["abi"].split(".")
+            for platform in match["platform"].split(".")
+        }
+        if tags != named:
+            fail(f"{path.name}: .dist-info/WHEEL tags {sorted(tags)} differ from {sorted(named)}")
         return names, metadata(wheel.read(meta[0]).decode("utf-8")), match
 
 
@@ -105,6 +118,9 @@ def read_sdist(path: Path) -> tuple[list[str], tuple[str, str], str]:
 def cmd_dists(args: argparse.Namespace) -> None:
     if args.python and not args.platform:
         fail("--python needs --platform")
+    odd = [tag for tag in args.python or [] if not re.fullmatch(r"cp3\d+", tag)]
+    if odd:
+        fail(f"--python takes CPython tags such as cp313, not {odd}")
     root = Path(args.dir)
     names, versions = set(), set()
     # platform key -> CPython tag -> wheel file names
@@ -123,11 +139,10 @@ def cmd_dists(args: argparse.Namespace) -> None:
                 fail(f"{path.name}: built for {python}-{abi}, expected one of {args.python}")
             if args.platform:
                 tags = match["platform"].split(".")
-                keys = [k for k in args.platform if any(PLATFORMS[k].match(t) for t in tags)]
-                if not keys:
-                    fail(f"{path.name}: platform tags {tags} are none of {args.platform}")
-                for key in keys:
-                    rows[key].setdefault(python, []).append(path.name)
+                keys = [k for k in args.platform if all(PLATFORMS[k].match(t) for t in tags)]
+                if len(keys) != 1:
+                    fail(f"{path.name}: platform tags {tags} are not all of one of {args.platform}")
+                rows[keys[0]].setdefault(python, []).append(path.name)
         else:
             members, (name, version), top = read_sdist(path)
             if top != path.name[: -len(".tar.gz")]:

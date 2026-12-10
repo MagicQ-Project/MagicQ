@@ -1,8 +1,8 @@
 # Python package checks on every change: Ruff, then a wheel built from the checkout with
 # scikit-build-core, installed into a clean virtual environment and tested with tests/python
-# on the oldest and newest supported CPython, and the installed package (its Python files and
-# the generated stub _core.pyi) type-checked with mypy --strict. Distributable wheels for every
-# release platform are built and tested by wheels.yml.
+# on the oldest supported CPython and the two newest, and the installed package (its Python
+# files and the generated stub _core.pyi) type-checked with mypy --strict. Distributable wheels
+# for every release platform are built and tested by wheels.yml.
 name: Python package
 
 on:
@@ -50,6 +50,8 @@ jobs:
           - os: ubuntu-24.04
             python: "3.14"
             mypy: true # mypy 2 needs Python 3.10 or later; one stub is enough
+          - os: ubuntu-24.04
+            python: "3.15" # newest supported, as in the release wheels
           - os: macos-15
             python: "3.13"
     steps:

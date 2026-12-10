@@ -10,8 +10,9 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 ## [0.1.1] - 2026-12-09
 
 A patch release for 0.1.0. It adds the license files that the 0.1.0 distributions lacked,
-fixes a thread-safety bug and the type stub, and adds wheels for four more platforms. The C++
-API is unchanged.
+fixes a use-after-free, a stack overflow on small thread stacks, a thread-safety bug and the
+type stub, reduces the memory traffic of `fourth_moment`, and adds wheels for four more
+platforms. The C++ API is unchanged.
 
 ### Added
 
@@ -19,9 +20,11 @@ API is unchanged.
   x86_64, each built and tested natively on a runner of its architecture. With the platforms
   of 0.1.0, a release now has wheels for CPython 3.9 to 3.15 on seven platforms.
 - `third_party/licenses`: the licenses of nanobind (BSD-3-Clause) and robin-map (MIT), which
-  the extension links statically, the notices of individual Eigen headers, and a notice for
-  the Microsoft Visual C++ runtime in the Windows wheels. A native `cmake --install` also
-  installs the Eigen header notices.
+  the extension links statically, the notices of individual Eigen and nanobind files, and
+  notices for the runtime libraries that some wheels contain: the Microsoft Visual C++ runtime
+  in the Windows wheels, and the GCC runtime in the musllinux wheels with the texts of the GCC
+  Runtime Library Exception and the GPL version 3. A native `cmake --install` also installs
+  the Eigen header notices.
 - `python.yml` type-checks the installed package with `mypy --strict`.
 - Documentation and Changelog links in the package metadata.
 - The CTest `fourth_moment_independent` checks `fourth_moment` against explicit Pauli-string
@@ -40,8 +43,15 @@ API is unchanged.
   these sizes the arithmetic is unchanged. The value still does not depend on the worker count.
 - The constructors of `State`, `MPS` and `MPO` release the GIL.
 - `release_check.py` requires the project name `magicq` and, given `--python`, exactly one
-  wheel for each platform and CPython. `wheels.yml` and `release.yml` pass the full list.
-- The documentation lists the C++ routines that have no Python binding.
+  wheel for each platform and CPython. It accepts only CPython tags for `--python`, rejects
+  universal2 wheels and wheels with a platform tag outside the given platforms, and checks the
+  tags in each wheel's `.dist-info/WHEEL` against its file name. `wheels.yml` and
+  `release.yml` pass the full list.
+- A source build needs nanobind 2.9 or later, whose stub generator writes NumPy array types
+  as `NDArray`.
+- `wheels.yml` also runs for pull requests that change the native sources, the bundled Eigen
+  or the Python tests, and `python.yml` also tests CPython 3.15.
+- The documentation lists the C++ names that have no Python binding.
 
 ### Fixed
 
@@ -56,6 +66,13 @@ API is unchanged.
   `MPO.tensors()` return `list[NDArray[complex128]]`, and `moments` and `fourth_moment` have
   one overload for a borrowed array (1-D for a state vector, 2-D for a density matrix) instead
   of two overlapping ones.
+- `Density.mixture`, `MPO.mixture` and `MPO.product` read their elements after these had been
+  freed when the sequence argument, neither a list nor a tuple, created its elements on
+  access. Each element now stays referenced until its value has been copied.
+- Network evolution could overflow a small thread stack. Eigen kept temporaries of up to
+  128 KiB on the stack, and musl gives new threads 128 KiB, a size that CPython 3.13 and older
+  keep for Python threads there. MagicQ now compiles Eigen with
+  `EIGEN_STACK_ALLOCATION_LIMIT=16384`, so larger temporaries go to the heap.
 
 ## [0.1.0] - 2026-12-08
 

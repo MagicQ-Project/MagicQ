@@ -9,11 +9,11 @@ authors:
   - family-names: "Li"
     given-names: "Han-Ze"
 abstract: >-
-  MagicQ is a C++17 library, with a Python package of the same API, for studying quantum magic
-  (nonstabilizerness) in pure and mixed many-body states on CPUs. It includes streamed Pauli
-  transforms, stabilizer Rényi entropies, mixed-state witnesses and robustness of magic for up
-  to three qubits. Matrix product states and operators support spin-chain evolution and
-  subsystem measurements.
+  MagicQ is a C++17 library, with a Python package that offers most of it under the same
+  names, for studying quantum magic (nonstabilizerness) in pure and mixed many-body states on
+  CPUs. It includes streamed Pauli transforms, stabilizer Rényi entropies, mixed-state
+  witnesses and robustness of magic for up to three qubits. Matrix product states and
+  operators support spin-chain evolution and subsystem measurements.
 version: "0.1.1"
 date-released: 2026-12-09
 license: MIT

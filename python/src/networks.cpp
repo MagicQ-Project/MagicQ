@@ -151,30 +151,16 @@ void bind_networks(nb::module_ &m) {
         }, "psi"_a)
         .def_static(
             "mixture",
-            [](const std::vector<double> &probabilities, const std::vector<const PyMPS *> &states) {
-                std::vector<MPS> copies;
-                copies.reserve(states.size());
-                for (const PyMPS *s : states) {
-                    if (!s)
-                        throw nb::type_error("mixture() needs MPS objects");
-                    Reading<PyMPS> access(*s);
-                    copies.push_back(s->value);
-                }
+            [](const std::vector<double> &probabilities, nb::typed<nb::sequence, PyMPS> states) {
+                auto copies = copy_values<PyMPS>(states, "mixture() needs MPS objects");
                 nb::gil_scoped_release unlocked;
                 return PyMPO(MPO::mixture(probabilities, copies));
             },
             "probabilities"_a, "states"_a)
         .def_static(
             "product",
-            [](const std::vector<const PyDensity *> &sites) {
-                std::vector<Density> copies;
-                copies.reserve(sites.size());
-                for (const PyDensity *s : sites) {
-                    if (!s)
-                        throw nb::type_error("product() needs Density objects");
-                    Reading<PyDensity> access(*s);
-                    copies.push_back(s->value);
-                }
+            [](nb::typed<nb::sequence, PyDensity> sites) {
+                auto copies = copy_values<PyDensity>(sites, "product() needs Density objects");
                 nb::gil_scoped_release unlocked;
                 return PyMPO(MPO::product(copies));
             },

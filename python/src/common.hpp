@@ -117,6 +117,27 @@ template <class F> auto without_gil(F &&f) {
     return f();
 }
 
+// Copy the value of every element of a sequence, each under its read guard. The elements stay
+// referenced until all are copied: a sequence that creates its elements on access, unlike a
+// list or tuple, would otherwise free them before they are read.
+template <class S>
+std::vector<decltype(S::value)> copy_values(nb::handle sequence, const char *message) {
+    std::vector<nb::object> elements;
+    for (nb::handle item : sequence) {
+        if (!nb::isinstance<S>(item) || !nb::inst_ready(item))
+            throw nb::type_error(message);
+        elements.push_back(nb::borrow(item));
+    }
+    std::vector<decltype(S::value)> copies;
+    copies.reserve(elements.size());
+    for (const nb::object &item : elements) {
+        const S &object = *nb::inst_ptr<S>(item);
+        Reading<S> access(object);
+        copies.push_back(object.value);
+    }
+    return copies;
+}
+
 inline constexpr char state_name[] = "State";
 inline constexpr char density_name[] = "Density";
 inline constexpr char pauli_density_name[] = "PauliDensity";

@@ -162,7 +162,8 @@ jobs:
             echo "  publishes binary wheels for CPython 3.9-3.13 only (up to numpy 2.2.6), so install"
             echo "  there with \`pip install --prefer-binary\`."
             echo "- macOS wheels (arm64 and x86_64) need macOS 11 or newer. Windows wheels contain the"
-            echo "  Microsoft Visual C++ runtime \`msvcp140.dll\`."
+            echo "  Microsoft Visual C++ runtime \`msvcp140.dll\`, and musllinux wheels the GCC runtime"
+            echo "  libraries \`libstdc++\` and \`libgcc_s\`; their notices are among the license files."
             echo
             echo "Verify a download with \`sha256sum -c SHA256SUMS\` and"
             echo "\`gh attestation verify <file> --repo ${REPOSITORY}\`."
