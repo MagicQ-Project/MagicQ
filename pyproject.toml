@@ -60,12 +60,14 @@ build-dir = "build/python-{wheel_tag}"
 # wheel: no C++ headers, libraries, test programs, examples or research data.
 wheel.packages = ["python/magicq"]
 wheel.exclude = ["**.cpp", "**.hpp", "**.csv"]
-# The sdist holds everything a rebuild needs; research data and cluster scripts stay out.
+# The sdist holds everything a rebuild needs; research data, the article's companion notes
+# and cluster scripts stay out.
 sdist.exclude = [
   ".github",
   "applications/data",
   "benchmarks/data",
   "docs/data",
+  "docs/paper",
   "hpc",
   "build*",
 ]

@@ -81,6 +81,10 @@ add_library(MagicQ::magicq ALIAS magicq)
 target_compile_features(magicq PUBLIC cxx_std_17)
 target_link_libraries(magicq PRIVATE Threads::Threads)
 target_include_directories(magicq SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/third_party/eigen")
+# Eigen keeps temporaries of up to EIGEN_STACK_ALLOCATION_LIMIT bytes on the stack, 128 KiB by
+# default. On musl a new thread gets a 128 KiB stack, and CPython 3.13 and older keep that size
+# for Python threads there, so matrix products overflowed it. Larger temporaries go to the heap.
+target_compile_definitions(magicq PRIVATE EIGEN_STACK_ALLOCATION_LIMIT=16384)
 # Preserve the former installed model header for source compatibility.
 set(compat_dir "${CMAKE_CURRENT_BINARY_DIR}/compat")
 file(MAKE_DIRECTORY "${compat_dir}/magicq")
