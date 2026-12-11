@@ -458,7 +458,10 @@ builds only the library unless the options above are set.</p>
 <h2>Python module from source<a class="headerlink" href="#python-module-from-source" title="Link to this heading">¶</a></h2>
 <p>Where a wheel fits, building from source is optional. The module needs Python 3.9 or later
 and NumPy. pip builds it from source with scikit-build-core and nanobind, which it
-downloads as build requirements, and the same C++17 compiler.</p>
+downloads as build requirements, and the same C++17 compiler. The build also needs the
+Python development headers. Most Linux distributions package them separately, as
+<code class="docutils literal notranslate"><span class="pre">python3-dev</span></code> on Debian and Ubuntu or <code class="docutils literal notranslate"><span class="pre">python3-devel</span></code> on Fedora and RHEL; without
+them, CMake stops with <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">NOT</span> <span class="pre">find</span> <span class="pre">Python</span> <span class="pre">(missing:</span> <span class="pre">Development.Module)</span></code>.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
