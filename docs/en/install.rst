@@ -117,7 +117,10 @@ Python module from source
 
 Where a wheel fits, building from source is optional. The module needs Python 3.9 or later
 and NumPy. pip builds it from source with scikit-build-core and nanobind, which it
-downloads as build requirements, and the same C++17 compiler.
+downloads as build requirements, and the same C++17 compiler. The build also needs the
+Python development headers. Most Linux distributions package them separately, as
+``python3-dev`` on Debian and Ubuntu or ``python3-devel`` on Fedora and RHEL; without
+them, CMake stops with ``Could NOT find Python (missing: Development.Module)``.
 
 .. code-block:: sh
 

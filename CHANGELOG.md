@@ -7,6 +7,11 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+### Changed
+
+- The installation page and the README say that a source build of the Python module needs the
+  Python development headers, which most Linux distributions package separately.
+
 ## [0.1.1] - 2026-12-10
 
 A patch release for 0.1.0. It adds the license files that the 0.1.0 distributions lacked,
