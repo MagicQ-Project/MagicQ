@@ -95,26 +95,41 @@ Density MPS::reduced(const std::vector<unsigned> &keep) const {
         return Density(n, std::move(gram.data));
     }
     Amplitudes rho(mul(d, d));
+    // Outside the requested span, isometries cancel up to the centre.
+    // Contract the remaining left environment just once for all matrix elements.
+    auto bounds = std::minmax_element(keep.begin(), keep.end());
+    size_t first = *bounds.first, last = std::max<size_t>(*bounds.second, center_);
+    size_t start = std::min(first, center_);
+    Matrix common(sites_[start].left, sites_[start].left);
+    for (size_t i = 0; i < common.rows; ++i)
+        common(i, i) = 1.;
+    auto trace_site = [](const Matrix &env, const std::array<Matrix, 2> &a) {
+        auto e0 = gemm(a[0], gemm(env, a[0]), true), e1 = gemm(a[1], gemm(env, a[1]), true);
+        for (size_t k = 0; k < e0.data.size(); ++k)
+            e0.data[k] += e1.data[k];
+        return e0;
+    };
+    for (size_t q = start; q < first; ++q)
+        common = trace_site(common, {slice(sites_[q], 0), slice(sites_[q], 1)});
     std::vector<std::array<Matrix, 2>> matrices;
-    for (const auto &t : sites_)
-        matrices.push_back({slice(t, 0), slice(t, 1)});
-    for (std::size_t i = 0; i < d; ++i)
-        for (std::size_t j = 0; j <= i; ++j) {
-            Matrix env(1, 1);
-            env(0, 0) = 1;
-            for (std::size_t q = 0; q < sites_.size(); ++q) {
-                const auto &a = matrices[q];
+    for (size_t q = first; q <= last; ++q)
+        matrices.push_back({slice(sites_[q], 0), slice(sites_[q], 1)});
+    for (size_t i = 0; i < d; ++i)
+        for (size_t j = 0; j <= i; ++j) {
+            Matrix env = common;
+            for (size_t q = first; q <= last; ++q) {
+                const auto &a = matrices[q - first];
                 int k = pos[q];
-                if (k < 0) {
-                    auto e0 = gemm(a[0], gemm(env, a[0]), true), e1 = gemm(a[1], gemm(env, a[1]), true);
-                    for (std::size_t b = 0; b < e0.data.size(); ++b)
-                        e0.data[b] += e1.data[b];
-                    env = std::move(e0);
-                } else
+                if (k < 0)
+                    env = trace_site(env, a);
+                else
                     env = gemm(a[(j >> k) & 1], gemm(env, a[(i >> k) & 1]), true);
             }
-            rho[i * d + j] = env(0, 0);
-            rho[j * d + i] = std::conj(env(0, 0));
+            Complex value = 0.;
+            for (size_t k = 0; k < env.rows; ++k)
+                value += env(k, k);
+            rho[i * d + j] = value;
+            rho[j * d + i] = std::conj(value);
         }
     return Density::from_matrix(n, std::move(rho));
 }

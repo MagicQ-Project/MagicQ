@@ -27,6 +27,8 @@ nanobind_add_module(_core NB_STATIC
   src/module.cpp
   src/states.cpp
   src/measures.cpp
+  src/unit_cell.cpp
+  src/full_update.cpp
   src/networks.cpp)
 target_link_libraries(_core PRIVATE MagicQ::magicq)
 # Internal read-only views (src/core/views.hpp) for the borrowed NumPy path.

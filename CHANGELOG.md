@@ -7,7 +7,23 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+### Added
+
+- Mixed local dimensions in periodic cells, one-site CTM density matrices and complex two-site gates via `full_update_gate`. See the [qubit–qutrit example](python/examples/qudit.py).
+
+- Directional CTMRG for complex periodic cells, shared cell measurements and CTM-based Full Update with independent environment and local fit diagnostics.
+
+- Fixed-charge XXZ DMRG and TDVP, sparse charge boundaries, complex periodic cells and environment-weighted two-site updates.
+
+- Charge-resolved XXZ evolution, finite square-lattice time evolution and single-site C4v iPEPS with CTMRG. The Python names are `tebd_u1`, `tebd_2d` and `IPEPS`.
+
+- Two-site TDVP and second-order XXZ TEBD with time series diagnostics.
+- Finite PEPS exact contractions, local density matrices and compressed boundary estimates.
+- Python examples and a CPU scaling driver for chains and grids.
+
 ### Changed
+
+- DMRG uses tridiagonal Ritz solves and selective residual checks. Larger sweeps on macOS can use Accelerate.
 
 - The installation page and the README say that a source build of the Python module needs the
   Python development headers, which most Linux distributions package separately.

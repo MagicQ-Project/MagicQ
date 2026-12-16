@@ -220,5 +220,7 @@ inline std::vector<Amplitudes> copy_operators(const std::vector<MatrixIn> &opera
 void bind_results(nb::module_ &m);
 void bind_states(nb::module_ &m);
 void bind_measures(nb::module_ &m);
+void bind_unit_cell(nb::module_ &m);
+void bind_full_update(nb::module_ &m);
 void bind_networks(nb::module_ &m);
 } // namespace magicq::python

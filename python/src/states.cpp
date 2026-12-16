@@ -43,10 +43,11 @@ void bind_states(nb::module_ &m) {
                 new (g) Gate(std::move(sites), copy_square(matrix, "gate matrix"));
             },
             "sites"_a, "matrix"_a)
-        .def("sites", &Gate::sites)
-        .def("matrix", [](const Gate &g) {
-            return matrix_array(g.matrix(), std::size_t{1} << g.sites().size());
-        });
+        .def("sites", &Gate::sites, "Return the ordered target qubits.")
+        .def(
+            "matrix",
+            [](const Gate &g) { return matrix_array(g.matrix(), std::size_t{1} << g.sites().size()); },
+            "Return the gate matrix in the basis defined by the ordered sites.");
 
     // ---- Circuit ------------------------------------------------------------------------------
     nb::class_<PyCircuit> circuit(m, "Circuit",
@@ -54,17 +55,26 @@ void bind_states(nb::module_ &m) {
                                   "circuit and return it, so calls chain: "
                                   "Circuit(1).h(0).t(0).apply(psi).");
     circuit
-        .def("__init__", [](PyCircuit *c, unsigned qubits) { new (c) PyCircuit(Circuit(qubits)); },
-             "qubits"_a)
-        .def("qubits", [](const PyCircuit &c) { return c.value.qubits(); })
-        .def("gates", [](const PyCircuit &c) {
-            Reading<PyCircuit> access(c);
-            return c.value.gates();
-        })
-        .def("__len__", [](const PyCircuit &c) {
-            Reading<PyCircuit> access(c);
-            return c.value.gates().size();
-        })
+        .def(
+            "__init__", [](PyCircuit *c, unsigned qubits) { new (c) PyCircuit(Circuit(qubits)); },
+            "qubits"_a)
+        .def(
+            "qubits", [](const PyCircuit &c) { return c.value.qubits(); },
+            "Return the number of qubits.")
+        .def(
+            "gates",
+            [](const PyCircuit &c) {
+                Reading<PyCircuit> access(c);
+                return c.value.gates();
+            },
+            "Return the ordered sequence of gates.")
+        .def(
+            "__len__",
+            [](const PyCircuit &c) {
+                Reading<PyCircuit> access(c);
+                return c.value.gates().size();
+            },
+            "Number of gates currently in the circuit.")
         .def("__repr__",
              [](const PyCircuit &c) {
                  Reading<PyCircuit> access(c);
@@ -78,7 +88,7 @@ void bind_states(nb::module_ &m) {
                 c.value.add(gate);
                 return c;
             },
-            "gate"_a, nb::rv_policy::reference)
+            "gate"_a, nb::rv_policy::reference, "Append a gate and return this circuit for chaining.")
         .def(
             "adjoint",
             [](const PyCircuit &c) {
@@ -88,13 +98,13 @@ void bind_states(nb::module_ &m) {
         .def(
             "apply", [](const PyCircuit &c, PyState &s) { apply_circuit(c, s); }, "state"_a,
             "Apply every gate in order, in place.")
-        .def("apply", [](const PyCircuit &c, PyDensity &s) { apply_circuit(c, s); }, "state"_a)
-        .def("apply", [](const PyCircuit &c, PyPauliDensity &s) { apply_circuit(c, s); },
-             "state"_a);
+        .def(
+            "apply", [](const PyCircuit &c, PyDensity &s) { apply_circuit(c, s); }, "state"_a)
+        .def("apply", [](const PyCircuit &c, PyPauliDensity &s) { apply_circuit(c, s); }, "state"_a);
     add_copies(circuit);
-    const std::pair<const char *, CircuitMethod> single[] = {
-        {"h", &Circuit::h}, {"x", &Circuit::x}, {"y", &Circuit::y},
-        {"z", &Circuit::z}, {"s", &Circuit::s}, {"t", &Circuit::t}};
+    const std::pair<const char *, CircuitMethod> single[] = {{"h", &Circuit::h}, {"x", &Circuit::x},
+                                                             {"y", &Circuit::y}, {"z", &Circuit::z},
+                                                             {"s", &Circuit::s}, {"t", &Circuit::t}};
     for (const auto &[name, method] : single)
         circuit.def(
             name,
@@ -103,7 +113,8 @@ void bind_states(nb::module_ &m) {
                 (c.value.*method)(q);
                 return c;
             },
-            "qubit"_a, nb::rv_policy::reference);
+            "qubit"_a, nb::rv_policy::reference,
+            "Append this single-qubit gate and return the circuit.");
     const std::pair<const char *, RotationMethod> rotations[] = {
         {"rx", &Circuit::rx}, {"ry", &Circuit::ry}, {"rz", &Circuit::rz}};
     for (const auto &[name, method] : rotations)
@@ -114,7 +125,8 @@ void bind_states(nb::module_ &m) {
                 (c.value.*method)(q, angle);
                 return c;
             },
-            "qubit"_a, "angle"_a, nb::rv_policy::reference);
+            "qubit"_a, "angle"_a, nb::rv_policy::reference,
+            "Append a rotation in radians about the indicated axis and return the circuit.");
     const std::pair<const char *, PairMethod> pairs[] = {
         {"cnot", &Circuit::cnot}, {"cz", &Circuit::cz}, {"swap", &Circuit::swap}};
     for (const auto &[name, method] : pairs)
@@ -125,7 +137,8 @@ void bind_states(nb::module_ &m) {
                 (c.value.*method)(a, b);
                 return c;
             },
-            "a"_a, "b"_a, nb::rv_policy::reference);
+            "a"_a, "b"_a, nb::rv_policy::reference,
+            "Append this two-qubit gate in site order and return the circuit.");
     m.def(
         "xxz_step",
         [](unsigned sites, double dt, double delta, double exchange) {
@@ -154,35 +167,43 @@ void bind_states(nb::module_ &m) {
                 new (s) PyState(without_gil([&] { return State(std::move(amplitudes)); }));
             },
             "amplitudes"_a)
-        .def_static("zero", [](unsigned n) { return PyState(without_gil([&] { return State::zero(n); })); },
-                    "n"_a)
+        .def_static(
+            "zero", [](unsigned n) { return PyState(without_gil([&] { return State::zero(n); })); },
+            "n"_a, "Construct the computational all-zero state.")
         .def_static(
             "basis",
             [](unsigned n, std::size_t index) {
                 return PyState(without_gil([&] { return State::basis(n, index); }));
             },
-            "n"_a, "index"_a)
-        .def_static("plus", [](unsigned n) { return PyState(without_gil([&] { return State::plus(n); })); },
-                    "n"_a)
-        .def("qubits", [](const PyState &s) { return s.value.qubits(); })
+            "n"_a, "index"_a, "Construct a computational basis vector at the given index.")
+        .def_static(
+            "plus", [](unsigned n) { return PyState(without_gil([&] { return State::plus(n); })); },
+            "n"_a, "Prepare all qubits in the positive X eigenstate.")
+        .def(
+            "qubits", [](const PyState &s) { return s.value.qubits(); }, "Return the number of qubits.")
         .def(
             "amplitudes",
             [](const PyState &s) {
                 return vector_array(read(s, [](const State &v) { return v.amplitudes(); }));
             },
             "A NumPy copy of the amplitudes.")
-        .def("probability", [](const PyState &s, std::size_t index) {
-            Reading<PyState> access(s);
-            return s.value.probability(index);
-        }, "index"_a)
+        .def(
+            "probability",
+            [](const PyState &s, std::size_t index) {
+                Reading<PyState> access(s);
+                return s.value.probability(index);
+            },
+            "index"_a, "Probability of the specified computational basis index.")
         .def(
             "sample_basis",
             [](const PyState &s, std::size_t shots, std::uint64_t seed) {
-                return draws_array(read(s, [&](const State &v) { return v.sample_basis(shots, seed); }));
+                return draws_array(
+                    read(s, [&](const State &v) { return v.sample_basis(shots, seed); }));
             },
-            "shots"_a, "seed"_a)
-        .def("apply", [](PyState &s, const Gate &g) { write(s, [&](State &v) { v.apply(g); }); },
-             "gate"_a)
+            "shots"_a, "seed"_a, "Draw computational basis indices without collapsing the state.")
+        .def(
+            "apply", [](PyState &s, const Gate &g) { write(s, [&](State &v) { v.apply(g); }); },
+            "gate"_a, "Apply the supplied gate in place.")
         .def("__repr__", [](const PyState &s) { return describe(s, s.value.qubits()); });
     add_copies(state);
 
@@ -217,21 +238,20 @@ void bind_states(nb::module_ &m) {
                 nb::gil_scoped_release unlocked;
                 return PyDensity(Density::from_matrix(n, std::move(values)));
             },
-            "matrix"_a,
-            "Copy a Hermitian, positive, unit-trace 2^n x 2^n matrix into a new density.")
+            "matrix"_a, "Copy a Hermitian, positive, unit-trace 2^n x 2^n matrix into a new density.")
         .def_static(
             "pure",
             [](const PyState &psi) {
                 return read(psi, [](const State &v) { return PyDensity(Density::pure(v)); });
             },
-            "psi"_a)
+            "psi"_a, "Form the rank-one projector of a pure state.")
         .def_static(
             "maximally_mixed",
             [](unsigned n) {
                 nb::gil_scoped_release unlocked;
                 return PyDensity(Density::maximally_mixed(n));
             },
-            "n"_a)
+            "n"_a, "Construct the normalized identity on the register.")
         .def_static(
             "mixture",
             [](const std::vector<double> &probabilities, nb::typed<nb::sequence, PyState> states) {
@@ -239,9 +259,13 @@ void bind_states(nb::module_ &m) {
                 nb::gil_scoped_release unlocked;
                 return PyDensity(Density::mixture(probabilities, copies));
             },
-            "probabilities"_a, "states"_a)
-        .def("qubits", [](const PyDensity &r) { return r.value.qubits(); })
-        .def("dimension", [](const PyDensity &r) { return r.value.dimension(); })
+            "probabilities"_a, "states"_a, "Construct a statistical mixture with the supplied weights.")
+        .def(
+            "qubits", [](const PyDensity &r) { return r.value.qubits(); },
+            "Return the number of qubits.")
+        .def(
+            "dimension", [](const PyDensity &r) { return r.value.dimension(); },
+            "Dimension of the Hilbert space.")
         .def(
             "elements",
             [](const PyDensity &r) {
@@ -249,20 +273,29 @@ void bind_states(nb::module_ &m) {
                                     r.value.dimension());
             },
             "A NumPy copy of the matrix.")
-        .def("probability", [](const PyDensity &r, std::size_t index) {
-            Reading<PyDensity> access(r);
-            return r.value.probability(index);
-        }, "index"_a)
+        .def(
+            "probability",
+            [](const PyDensity &r, std::size_t index) {
+                Reading<PyDensity> access(r);
+                return r.value.probability(index);
+            },
+            "index"_a, "Probability of the specified computational basis index.")
         .def(
             "sample_basis",
             [](const PyDensity &r, std::size_t shots, std::uint64_t seed) {
-                return draws_array(read(r, [&](const Density &v) { return v.sample_basis(shots, seed); }));
+                return draws_array(
+                    read(r, [&](const Density &v) { return v.sample_basis(shots, seed); }));
             },
-            "shots"_a, "seed"_a)
-        .def("purity", [](const PyDensity &r) { return read(r, [](const Density &v) { return v.purity(); }); })
+            "shots"_a, "seed"_a, "Draw computational basis indices without collapsing the state.")
+        .def(
+            "purity",
+            [](const PyDensity &r) { return read(r, [](const Density &v) { return v.purity(); }); },
+            "Trace of the squared density operator.")
         .def(
             "von_neumann_entropy",
-            [](const PyDensity &r) { return read(r, [](const Density &v) { return v.von_neumann_entropy(); }); },
+            [](const PyDensity &r) {
+                return read(r, [](const Density &v) { return v.von_neumann_entropy(); });
+            },
             "Entropy in bits.")
         .def(
             "reduced",
@@ -270,21 +303,29 @@ void bind_states(nb::module_ &m) {
                 return read(r, [&](const Density &v) { return PyDensity(v.reduced(keep)); });
             },
             "keep"_a, "Partial trace onto the listed qubits.")
-        .def("apply", [](PyDensity &r, const Gate &g) { write(r, [&](Density &v) { v.apply(g); }); },
-             "gate"_a)
+        .def(
+            "apply", [](PyDensity &r, const Gate &g) { write(r, [&](Density &v) { v.apply(g); }); },
+            "gate"_a, "Apply the supplied gate in place.")
         .def(
             "depolarize",
-            [](PyDensity &r, unsigned q, double p) { write(r, [&](Density &v) { v.depolarize(q, p); }); },
+            [](PyDensity &r, unsigned q, double p) {
+                write(r, [&](Density &v) { v.depolarize(q, p); });
+            },
             "qubit"_a, "probability"_a, "rho -> (1-p) rho + p tr_q(rho) (x) I/2 on qubit q.")
-        .def("dephase", [](PyDensity &r, unsigned q, double p) { write(r, [&](Density &v) { v.dephase(q, p); }); },
-             "qubit"_a, "probability"_a)
+        .def(
+            "dephase",
+            [](PyDensity &r, unsigned q, double p) { write(r, [&](Density &v) { v.dephase(q, p); }); },
+            "qubit"_a, "probability"_a, "Apply local dephasing in the computational basis in place.")
         .def(
             "amplitude_damp",
-            [](PyDensity &r, unsigned q, double p) { write(r, [&](Density &v) { v.amplitude_damp(q, p); }); },
-            "qubit"_a, "probability"_a)
+            [](PyDensity &r, unsigned q, double p) {
+                write(r, [&](Density &v) { v.amplitude_damp(q, p); });
+            },
+            "qubit"_a, "probability"_a, "Apply the amplitude damping channel to one site in place.")
         .def(
             "apply_kraus",
-            [](PyDensity &r, const std::vector<unsigned> &sites, const std::vector<MatrixIn> &operators) {
+            [](PyDensity &r, const std::vector<unsigned> &sites,
+               const std::vector<MatrixIn> &operators) {
                 auto ops = copy_operators(operators);
                 write(r, [&](Density &v) { v.apply_kraus(sites, ops); });
             },
@@ -308,32 +349,45 @@ void bind_states(nb::module_ &m) {
                                      "tr(rho P). Site 0 is the least significant base-four digit "
                                      "in the order I, X, Y, Z.");
     pauli
-        .def_static("zero", [](unsigned n) {
-            nb::gil_scoped_release unlocked;
-            return PyPauliDensity(PauliDensity::zero(n));
-        }, "qubits"_a)
+        .def_static(
+            "zero",
+            [](unsigned n) {
+                nb::gil_scoped_release unlocked;
+                return PyPauliDensity(PauliDensity::zero(n));
+            },
+            "qubits"_a, "Construct the computational all-zero state.")
         .def_static(
             "from_density",
             [](const PyDensity &rho) {
-                return read(rho, [](const Density &v) { return PyPauliDensity(PauliDensity::from_density(v)); });
+                return read(rho, [](const Density &v) {
+                    return PyPauliDensity(PauliDensity::from_density(v));
+                });
             },
-            "rho"_a)
-        .def("qubits", [](const PyPauliDensity &p) { return p.value.qubits(); })
-        .def("coefficients", [](const PyPauliDensity &p) {
-            auto values = read(p, [](const PauliDensity &v) { return v.coefficients(); });
-            const std::vector<std::size_t> shape{values.size()};
-            return numpy_array(std::move(values), shape);
-        }, "A NumPy copy of the 4^n coefficients.")
-        .def("coefficient", [](const PyPauliDensity &p, std::size_t x, std::size_t z) {
-            Reading<PyPauliDensity> access(p);
-            return p.value.coefficient(x, z);
-        }, "x"_a, "z"_a)
+            "rho"_a, "Transform a dense state to real Pauli coefficients.")
+        .def(
+            "qubits", [](const PyPauliDensity &p) { return p.value.qubits(); },
+            "Return the number of qubits.")
+        .def(
+            "coefficients",
+            [](const PyPauliDensity &p) {
+                auto values = read(p, [](const PauliDensity &v) { return v.coefficients(); });
+                const std::vector<std::size_t> shape{values.size()};
+                return numpy_array(std::move(values), shape);
+            },
+            "A NumPy copy of the 4^n coefficients.")
+        .def(
+            "coefficient",
+            [](const PyPauliDensity &p, std::size_t x, std::size_t z) {
+                Reading<PyPauliDensity> access(p);
+                return p.value.coefficient(x, z);
+            },
+            "x"_a, "z"_a, "Return the expectation for the requested Pauli operator.")
         .def(
             "depolarize",
             [](PyPauliDensity &p, unsigned site, double probability) {
                 write(p, [&](PauliDensity &v) { v.depolarize(site, probability); });
             },
-            "site"_a, "probability"_a)
+            "site"_a, "probability"_a, "Apply a local depolarizing channel in place.")
         .def(
             "apply",
             [](PyPauliDensity &p, const Gate &g, double local) {
