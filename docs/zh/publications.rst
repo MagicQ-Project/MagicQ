@@ -1,9 +1,12 @@
 论文与引用
 ==========
 
-使用 MagicQ 时，请引用下方论文并注明软件版本或提交号。
+使用 MagicQ 时，请引用软件论文并注明软件版本或提交号。
 建议同时记录计算后端、数值精度和截断参数。
 :doc:`physics` 介绍论文案例的复现方法，:doc:`gallery` 提供六个交互式示例。
+
+软件论文
+--------
 
 **MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states**
 
@@ -24,4 +27,31 @@ Ching Hua Lee and Jian-Xin Zhong (2026).
      archivePrefix = {arXiv},
      primaryClass = {quant-ph},
      url = {https://arxiv.org/abs/2612.20433}
+   }
+
+XOR-FWHT 算法
+---------------
+
+使用 XOR-FWHT 计算稳定子 Rényi 熵时，请同时引用以下算法论文。
+
+**Fast and exact approach for stabilizer Rényi entropy via the XOR-FWHT algorithm**
+
+Xuyang Huang, Han-Ze Li, Ching Hua Lee and Jian-Xin Zhong.
+*Physical Review Research* **8**, L042005 (2026).
+
+`DOI 10.1103/f7ss-6tl1 <https://doi.org/10.1103/f7ss-6tl1>`_ ·
+`APS <https://journals.aps.org/prresearch/abstract/10.1103/f7ss-6tl1>`_
+
+.. code-block:: text
+
+   @article{Huang2026XORFWHT,
+     author = {Huang, Xuyang and Li, Han-Ze and Lee, Ching Hua and Zhong, Jian-Xin},
+     title = {Fast and exact approach for stabilizer {R{\'e}nyi} entropy via the {XOR-FWHT} algorithm},
+     journal = {Phys. Rev. Research},
+     volume = {8},
+     number = {4},
+     pages = {L042005},
+     year = {2026},
+     doi = {10.1103/f7ss-6tl1},
+     url = {https://doi.org/10.1103/f7ss-6tl1}
    }
