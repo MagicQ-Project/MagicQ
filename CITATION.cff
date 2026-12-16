@@ -3,7 +3,7 @@
 cff-version: 1.2.0
 title: "MagicQ"
 message: >-
-  If you use MagicQ, please cite the release you used. No DOI has been assigned.
+  Please cite the MagicQ paper and report the software version or commit used.
 type: software
 authors:
   - family-names: "Li"
@@ -27,3 +27,25 @@ keywords:
   - tensor networks
   - C++
   - Python
+preferred-citation:
+  type: article
+  title: "MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states"
+  authors:
+    - family-names: "Li"
+      given-names: "Han-Ze"
+    - family-names: "Yan"
+      given-names: "Xianquan"
+    - family-names: "Zhao"
+      given-names: "Yu-Jun"
+    - family-names: "Zhang"
+      given-names: "Yi-Rui"
+    - family-names: "Liu"
+      given-names: "Shuo"
+    - family-names: "Lee"
+      given-names: "Ching Hua"
+    - family-names: "Zhong"
+      given-names: "Jian-Xin"
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.20433 [quant-ph]"
+  doi: "10.48550/arXiv.2612.20433"
+  url: "https://arxiv.org/abs/2612.20433"

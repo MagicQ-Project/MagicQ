@@ -46,6 +46,7 @@ dependencies = ["numpy>=1.21"]
 test = ["pytest>=7"]
 
 [project.urls]
+Paper = "https://arxiv.org/abs/2612.20433"
 Documentation = "https://magicq-project.github.io/MagicQ/"
 Repository = "https://github.com/MagicQ-Project/MagicQ"
 Issues = "https://github.com/MagicQ-Project/MagicQ/issues"
