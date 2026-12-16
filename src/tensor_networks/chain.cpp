@@ -220,6 +220,26 @@ double split_pair(Chain &chain, std::size_t i, Matrix merged, Truncation t, bool
     b = from_right(dec.vh, k, p, b.right);
     return chosen.fraction_lost;
 }
+// A PEPS boundary has nonuniform physical dimensions. Preserve its scale and
+// permit cuts inside degenerate multiplets: this is a vector, not a density MPO.
+double compress_boundary(Chain &c, std::size_t cap, double cutoff) {
+    double loss = 0;
+    for (std::size_t i = 0; i + 1 < c.size(); ++i) {
+        auto &a = c[i];
+        auto &b = c[i+1];
+        auto dec = svd(left_matrix(a));
+        auto chosen = keep(dec.s, Truncation{cap, cutoff}, false);
+        const auto k = chosen.count;
+        loss += chosen.fraction_lost;
+        Matrix factor(k, a.right);
+        for (std::size_t j = 0; j < a.right; ++j)
+            for (std::size_t m = 0; m < k; ++m)
+                factor(m,j) = dec.s[m] * dec.vh(m,j);
+        a = from_left(dec.u, a.left, a.physical, k);
+        b = from_right(gemm(factor, right_matrix(b)), k, b.physical, b.right);
+    }
+    return loss;
+}
 void right_canonical(Chain &c) {
     for (std::size_t i = c.size() - 1; i > 0; --i)
         move_left(c, i);
