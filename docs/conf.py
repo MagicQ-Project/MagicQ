@@ -60,7 +60,8 @@ root_doc = "index"
 language = "en"
 exclude_patterns = ["_build", "_doxygen", "data", ".DS_Store"]
 highlight_language = "none"
-pygments_style = "default"
+pygments_style = "github-dark"
+pygments_dark_style = "github-dark"
 nitpicky = False
 
 # C++ reference: Doxygen XML through Breathe. Each declaration appears once, on the
@@ -112,11 +113,9 @@ html_favicon = "brand/icon.svg"
 html_css_files = ["magicq.css"]
 html_baseurl = "https://magicq-project.github.io/MagicQ/"
 html_theme_options.update(
-    light_logo="magicq.svg",
+    light_logo="magicq-dark.svg",
     dark_logo="magicq-dark.svg",
     sidebar_hide_name=True,
-    light_css_variables={"color-brand-primary": "#244b98", "color-brand-content": "#2553a5"},
-    dark_css_variables={"color-brand-primary": "#a7b9ff", "color-brand-content": "#a7c1ff"},
 )
 
 
