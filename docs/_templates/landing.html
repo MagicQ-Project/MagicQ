@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compute quantum magic in pure and mixed states with MagicQ. Explore reproducible spin-chain calculations in C++17 and Python, with optional GPU acceleration.">
   <meta property="og:title" content="MagicQ · Quantum magic in many-body systems">
@@ -9,18 +11,19 @@
   <title>MagicQ {{ release }} · Quantum magic in many-body systems</title>
   <link rel="canonical" href="{{ pageurl }}">
   <link rel="icon" href="{{ pathto('_static/icon.svg', 1) }}">
-  <link rel="stylesheet" href="{{ pathto('_static/magicq.css', 1) }}?v={{ release }}">
+  <link rel="stylesheet" href="{{ pathto('_static/magicq.css', 1) }}?v={{ release }}-gallery">
 </head>
 <body class="mq-home">
   <a class="mq-skip" href="#main">Skip to content</a>
   <header>
     <div class="mq-wrap mq-header">
       <a class="mq-tag" href="https://github.com/MagicQ-Project/MagicQ/releases/tag/v{{ release }}">
-        <img src="{{ pathto('_static/icon.svg', 1) }}" width="36" height="36" alt="MagicQ"> v{{ release }}
+        <img src="{{ pathto('_static/icon.svg', 1) }}" width="38" height="38" alt="">
+        MagicQ <span>v{{ release }}</span>
       </a>
       <nav aria-label="Main">
         <a href="{{ pathto('en/index') }}">Docs</a>
-        <a href="{{ pathto('en/gallery') }}">Gallery</a>
+        <a href="#research">Research</a>
         <a href="{{ pathto('api/index') }}">API</a>
         <a href="{{ pathto('en/benchmarks') }}">Benchmarks</a>
         <a href="https://github.com/MagicQ-Project/MagicQ">GitHub ↗</a>
@@ -30,41 +33,57 @@
   </header>
   <main id="main" class="mq-wrap">
     <section class="mq-hero">
-      <div>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="{{ pathto('_static/magicq-dark.svg', 1) }}">
-          <img class="mq-word" src="{{ pathto('_static/magicq.svg', 1) }}" width="845" height="264" alt="MagicQ">
-        </picture>
-        <h1>Quantum magic from one qubit to a spin chain</h1>
-        <p>Measure nonstabilizerness in pure and mixed states. Simulate noisy circuits and tensor networks in Python or C++17. Start on a CPU and use a GPU when it helps.</p>
+      <div class="mq-intro">
+        <img class="mq-word" src="{{ pathto('_static/magicq-dark.svg', 1) }}" width="845" height="264" alt="MagicQ">
+        <h1>Quantum magic from a qubit to a spin chain.</h1>
+        <p>Measure magic in pure and mixed states. Simulate circuits and spin chains in Python or C++17 on CPUs and GPUs.</p>
         <div class="mq-row">
-          <a class="mq-button" href="{{ pathto('en/quickstart') }}">Quickstart →</a>
+          <a class="mq-button" href="{{ pathto('en/quickstart') }}">Quickstart <span>→</span></a>
           <a class="mq-button mq-outline" lang="zh-Hans" href="{{ pathto('zh/quickstart') }}">快速入门</a>
         </div>
-        <a class="mq-command" href="{{ pathto('en/install') }}"><code>python -m pip install magicq=={{ release }}</code></a>
+        <div class="mq-command">
+          <a href="{{ pathto('en/install') }}"><code id="install">pip install magicq=={{ release }}</code></a>
+          <button type="button" id="copy" aria-label="Copy install command" title="Copy install command" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.6"/><path d="M10 3V2H2v8h1"/></svg>
+          </button>
+          <span role="status" id="copied"></span>
+        </div>
       </div>
-      <figure>
-        <div class="mq-label">Mixed states <span>01 / 05</span></div>
-        <a href="{{ pathto('en/gallery') }}#en-noise"><img class="mq-chart" src="{{ pathto('_static/gallery/noise.png', 1) }}" alt="Robustness and the second-order witness of a depolarized T state"></a>
-        <figcaption>
-          <strong>Magic can outlast its witness.</strong> At 20% depolarization, robustness still detects magic in a T state.
-          <a href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v{{ release }}/python/examples/gallery/noise.ipynb">Run in Colab ↗</a>
-        </figcaption>
+      <figure class="mq-experiment" aria-label="Interactive noise experiment">
+        <div class="mq-line"><span class="mq-kicker">Noisy T state</span>
+          <a class="mq-link" href="{{ pathto('en/gallery') }}#en-noise">View case →</a>
+        </div>
+        <div class="mq-metrics">
+          <span>Log-robustness <output id="robust" for="noise">0.178</output></span>
+          <span>Witness W₂ <output id="witness" for="noise">−0.128</output></span>
+        </div>
+        <div id="curve"><img src="{{ pathto('_static/gallery/noise.svg', 1) }}" alt="Robustness still detects magic after the witness becomes negative"></div>
+        <label class="mq-slider" hidden>Noise <input type="range" id="noise" min="0" max="200" value="100" step="1"><output for="noise" id="amount">20%</output></label>
+        <figcaption id="interpretation">The witness is negative, yet robustness still detects magic.</figcaption>
       </figure>
     </section>
-    <section class="mq-showcase">
-      <div class="mq-label">Research examples <a href="{{ pathto('en/gallery') }}">All five notebooks →</a></div>
+    <section class="mq-showcase" id="research">
+      <div class="mq-line">
+        <h2>Research gallery</h2>
+        <a class="mq-link" href="{{ pathto('en/gallery') }}">All six cases →</a>
+      </div>
       <div class="mq-studies">
         {% for plot, name, caption in [
-            ('mpemba', 'Magic Mpemba effect', 'See two relaxation curves reverse order.'),
-            ('criticality', 'Ground states', 'Study the Ising chain across its transition.'),
-            ('spreading', 'Magic dynamics', 'Track local magic as a chain evolves.'),
-            ('gradients', 'Differentiable magic', 'Follow a magic gradient through a circuit.')
+            ('noise', 'Magic under noise', 'Compare a witness with exact robustness for a depolarized T state.'),
+            ('mpemba', 'Magic Mpemba effect', 'Follow two relaxation curves as their order reverses.'),
+            ('criticality', 'Ising criticality', 'Find the peak in magic per spin as the transverse field changes.'),
+            ('spreading', 'Local magic in an XX chain', 'Trace a local rotation as its effect travels along a spin chain.'),
+            ('haar', 'Magic in random circuits', 'Track exponential saturation in Haar-random circuits up to 1,024 qubits.'),
+            ('gradients', 'Differentiable magic', 'Optimize the angle of a quantum gate with PyTorch.')
         ] %}
-        <a href="{{ pathto('en/gallery') }}#en-{{ plot }}">
-          <img class="mq-chart" src="{{ pathto('_static/gallery/' + plot + '.png', 1) }}" alt="" loading="lazy">
-          <h2>{{ name }} →</h2><p>{{ caption }}</p>
-        </a>
+        <article>
+          <a class="mq-study" href="{{ pathto('en/gallery') }}#en-{{ plot }}">
+            <img src="{{ pathto('_static/gallery/' + plot + '.svg', 1) }}" alt="" loading="lazy" width="460" height="266">
+            <h3>{{ name }} <span aria-hidden="true">↗</span></h3>
+            <p>{{ caption }}</p>
+          </a>
+          <a class="mq-notebook" aria-label="Run {{ name }} in Colab" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/{% if plot == 'haar' %}main/applications/haar.ipynb{% else %}v{{ release }}/python/examples/gallery/{{ plot }}.ipynb{% endif %}">Run in Colab ↗</a>
+        </article>
         {% endfor %}
       </div>
     </section>
@@ -100,5 +119,6 @@
     <a href="https://pypi.org/project/magicq/{{ release }}/">PyPI</a>
     <a href="https://github.com/MagicQ-Project/MagicQ/issues">Report an issue</a>
   </footer>
+  <script src="{{ pathto('_static/experiment.js', 1) }}"></script>
 </body>
 </html>
