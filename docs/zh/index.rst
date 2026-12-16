@@ -22,7 +22,7 @@ C++17 CPU 内核，部分计算支持 CUDA 加速或自动微分。可以从一�
       :link: gallery
       :link-type: doc
 
-      在 Colab 直接运行五个物理案例，普通 CPU 即可。
+      在 Colab 直接运行六个物理案例，普通 CPU 即可。
 
    .. grid-item-card:: 自旋链
       :link: frontend

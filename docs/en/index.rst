@@ -19,11 +19,11 @@ a complete spin-chain simulation.
 
       Compare a witness with exact robustness on a noisy T state.
 
-   .. grid-item-card:: Notebook gallery
+   .. grid-item-card:: Research gallery
       :link: gallery
       :link-type: doc
 
-      Run five physics examples in Colab. Start with a CPU.
+      Run six physics examples in Colab. Start with a CPU.
 
    .. grid-item-card:: Spin chains
       :link: frontend
