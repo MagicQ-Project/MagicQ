@@ -4,13 +4,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Tensor networks (magicq/tensor_networks.hpp)" href="tensor_networks.html"><link rel="prev" title="Gates and circuits (magicq/circuits.hpp)" href="circuits.html">
+        <link rel="canonical" href="https://magicq-project.github.io/MagicQ/api/cpp/magic.html">
+        <link rel="prefetch" href="../../_static/magicq.svg" as="image">
+        <link rel="prefetch" href="../../_static/magicq-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Magic measures (magicq/magic.hpp) - MagicQ 0.2.0</title>
+    <link rel="shortcut icon" href="../../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Magic measures (magicq/magic.hpp) - MagicQ 0.7.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/magicq.css?v=0e0caaed" />
     
     
 
@@ -19,18 +23,24 @@
   body {
     --color-code-background: #f8f8f8;
   --color-code-foreground: black;
+  --color-brand-primary: #244b98;
+  --color-brand-content: #2553a5;
   
   }
   @media not print {
     body[data-theme="dark"] {
       --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
         --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
       }
     }
@@ -162,7 +172,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">MagicQ 0.2.0</div></a>
+      <a href="../../index.html"><div class="brand">MagicQ 0.7.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,9 +191,20 @@
   <aside class="sidebar-drawer">
     <div class="sidebar-container">
       
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+      <div class="sidebar-sticky">  <nav class="mq-links" aria-label="Site">
+    
+      <a href="../../en/index.html">EN</a>
+      <a href="../../zh/index.html" lang="zh-Hans">中文</a>
+    
+    <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
+    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+  </nav>
+<a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/magicq.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/magicq-dark.svg" alt="Dark Logo"/>
+  </div>
   
-  <span class="sidebar-brand-text">MagicQ 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +217,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../en/index.html">English documentation</a><input aria-label="Toggle navigation of English documentation" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../en/install.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../en/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/frontend.html">Spin chains in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/gallery.html">Notebook gallery</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../en/tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/first.html">First calculation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/states.html">State vectors and bit order</a></li>
@@ -217,8 +240,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../../en/tutorials/cpu.html">CPU workers</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/accelerated.html">Accelerated measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/benchmarks.html">Hardware guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../en/physics.html">Reproducing the physics studies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../en/performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../en/publications.html">Publications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../en/docs.html">Building this documentation</a></li>
 </ul>
 </li>
@@ -228,6 +254,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../zh/index.html">中文文档</a><input aria-label="Toggle navigation of 中文文档" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../zh/install.html">安装</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../zh/quickstart.html">快速入门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/frontend.html">Python 自旋链计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/gallery.html">研究案例</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../zh/tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/first.html">第一个计算</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/states.html">态矢量与比特顺序</a></li>
@@ -249,8 +277,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../../zh/tutorials/cpu.html">CPU 工作线程</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/accelerated.html">加速计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/benchmarks.html">硬件选择</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../zh/physics.html">复现物理研究</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../zh/performance.html">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../zh/publications.html">论文与引用</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../zh/docs.html">构建本文档</a></li>
 </ul>
 </li>
@@ -346,6 +377,11 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6magicq7momentsERK7Densityj">
 <span id="_CPPv3N6magicq7momentsERK7Densityj"></span><span id="_CPPv2N6magicq7momentsERK7Densityj"></span><span id="magicq::moments__DensityCR.unsigned"></span><span class="target" id="namespacemagicq_1a69d4d6118f550a192bad44d15b14b53c"></span><a class="reference internal" href="#_CPPv4N6magicq7MomentsE" title="magicq::Moments"><span class="n"><span class="pre">Moments</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">moments</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="states.html#_CPPv4N6magicq7DensityE" title="magicq::Density"><span class="n"><span class="pre">Density</span></span></a><span class="p"><span class="pre">&amp;</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threads</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq7momentsERK7Densityj" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq23terminal_depolarizationERK7Momentsd">
+<span id="_CPPv3N6magicq23terminal_depolarizationERK7Momentsd"></span><span id="_CPPv2N6magicq23terminal_depolarizationERK7Momentsd"></span><span id="magicq::terminal_depolarization__MomentsCR.double"></span><span class="target" id="namespacemagicq_1ac035f36bad2ec3abf7d149264e1cd201"></span><a class="reference internal" href="#_CPPv4N6magicq7MomentsE" title="magicq::Moments"><span class="n"><span class="pre">Moments</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">terminal_depolarization</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6magicq7MomentsE" title="magicq::Moments"><span class="n"><span class="pre">Moments</span></span></a><span class="p"><span class="pre">&amp;</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6magicq23terminal_depolarizationERK7Momentsd" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -586,6 +622,11 @@
 <span id="_CPPv3N6magicq7Moments13weight_fourthE"></span><span id="_CPPv2N6magicq7Moments13weight_fourthE"></span><span id="magicq::Moments::weight_fourth__std::vector:double:"></span><span class="target" id="structmagicq_1_1Moments_1a2ab845303c96499aab4498ecf060ed84"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">weight_fourth</span></span></span><a class="headerlink" href="#_CPPv4N6magicq7Moments13weight_fourthE" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6magicq7Moments13weight_secondE">
+<span id="_CPPv3N6magicq7Moments13weight_secondE"></span><span id="_CPPv2N6magicq7Moments13weight_secondE"></span><span id="magicq::Moments::weight_second__std::vector:double:"></span><span class="target" id="structmagicq_1_1Moments_1a2cd6ab63f6dfc7144fcd7cf25c7d7fca"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">weight_second</span></span></span><a class="headerlink" href="#_CPPv4N6magicq7Moments13weight_secondE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
 </div>
 </dd></dl>
 
@@ -655,6 +696,7 @@
 <li><a class="reference internal" href="#_CPPv4N6magicq12pauli_blocksERK7DensityRK10PauliBlock"><code class="docutils literal notranslate"><span class="pre">pauli_blocks()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq7momentsERK5Statej"><code class="docutils literal notranslate"><span class="pre">moments()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq7momentsERK7Densityj"><code class="docutils literal notranslate"><span class="pre">moments()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq23terminal_depolarizationERK7Momentsd"><code class="docutils literal notranslate"><span class="pre">terminal_depolarization()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq13fourth_momentERK5Statej"><code class="docutils literal notranslate"><span class="pre">fourth_moment()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq13fourth_momentERK7Densityj"><code class="docutils literal notranslate"><span class="pre">fourth_moment()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq17reference_momentsERK5State"><code class="docutils literal notranslate"><span class="pre">reference_moments()</span></code></a></li>
@@ -707,6 +749,7 @@
 <li><a class="reference internal" href="#_CPPv4N6magicq7Moments4sre2E"><code class="docutils literal notranslate"><span class="pre">sre2</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq7Moments8witness2E"><code class="docutils literal notranslate"><span class="pre">witness2</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N6magicq7Moments13weight_fourthE"><code class="docutils literal notranslate"><span class="pre">weight_fourth</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N6magicq7Moments13weight_secondE"><code class="docutils literal notranslate"><span class="pre">weight_second</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -722,7 +765,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=1be0d999"></script>
+</div><script src="../../_static/documentation_options.js?v=423e15eb"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -4,13 +4,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Installation" href="install.html"><link rel="prev" title="MagicQ" href="../index.html">
+        <link rel="canonical" href="https://magicq-project.github.io/MagicQ/en/index.html">
+        <link rel="prefetch" href="../_static/magicq.svg" as="image">
+        <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>English documentation - MagicQ 0.2.0</title>
+    <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>English documentation - MagicQ 0.7.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=0e0caaed" />
     
     
 
@@ -19,18 +23,24 @@
   body {
     --color-code-background: #f8f8f8;
   --color-code-foreground: black;
+  --color-brand-primary: #244b98;
+  --color-brand-content: #2553a5;
   
   }
   @media not print {
     body[data-theme="dark"] {
       --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
         --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
       }
     }
@@ -162,7 +172,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.2.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,9 +191,19 @@
   <aside class="sidebar-drawer">
     <div class="sidebar-container">
       
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+      <div class="sidebar-sticky">  <nav class="mq-links" aria-label="Site">
+    
+      <a href="../zh/index.html" lang="zh-Hans">中文</a>
+    
+    <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
+    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+  </nav>
+<a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/magicq.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/magicq-dark.svg" alt="Dark Logo"/>
+  </div>
   
-  <span class="sidebar-brand-text">MagicQ 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +216,8 @@
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">English documentation</a><input aria-label="Toggle navigation of English documentation" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend.html">Spin chains in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery.html">Notebook gallery</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="tutorials/first.html">First calculation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tutorials/states.html">State vectors and bit order</a></li>
@@ -217,8 +239,11 @@
 <li class="toctree-l3"><a class="reference internal" href="tutorials/cpu.html">CPU workers</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="accelerated.html">Accelerated measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Hardware guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics.html">Reproducing the physics studies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publications.html">Publications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docs.html">Building this documentation</a></li>
 </ul>
 </li>
@@ -228,6 +253,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../zh/index.html">中文文档</a><input aria-label="Toggle navigation of 中文文档" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../zh/install.html">安装</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/quickstart.html">快速入门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/frontend.html">Python 自旋链计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/gallery.html">研究案例</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../zh/tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../zh/tutorials/first.html">第一个计算</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zh/tutorials/states.html">态矢量与比特顺序</a></li>
@@ -249,8 +276,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../zh/tutorials/cpu.html">CPU 工作线程</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/accelerated.html">加速计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/benchmarks.html">硬件选择</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/physics.html">复现物理研究</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/performance.html">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/publications.html">论文与引用</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/docs.html">构建本文档</a></li>
 </ul>
 </li>
@@ -315,94 +345,67 @@
         <article role="main" id="furo-main-content">
           <section id="english-documentation">
 <h1>English documentation<a class="headerlink" href="#english-documentation" title="Link to this heading">¶</a></h1>
-<p>MagicQ computes nonstabilizerness (“magic”) of pure and mixed states on CPUs. Every
-algorithm runs in C++17; the Python module calls the same library with the same names.
-A few specialized C++ routines have no Python binding; <a class="reference internal" href="../api/python.html"><span class="doc">Python API</span></a> lists them.</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="install.html"><span class="doc">Installation</span></a> builds the C++ library, its tests and programs, and the Python module.</p></li>
-<li><p><a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> shows the same calculations in C++ and Python side by side, and which
-inputs MagicQ copies or borrows.</p></li>
-<li><p><a class="reference internal" href="tutorials/index.html"><span class="doc">Tutorials</span></a> walks through the eighteen C++ lessons in <code class="docutils literal notranslate"><span class="pre">examples/tutorials</span></code>.</p></li>
-<li><p><a class="reference internal" href="physics.html"><span class="doc">Reproducing the physics studies</span></a> reruns the many-body studies with the programs in <code class="docutils literal notranslate"><span class="pre">applications</span></code>.</p></li>
-<li><p><a class="reference internal" href="performance.html"><span class="doc">Reproducing the performance measurements</span></a> reruns the CPU measurements with the programs in <code class="docutils literal notranslate"><span class="pre">benchmarks</span></code>.</p></li>
-<li><p><a class="reference internal" href="docs.html"><span class="doc">Building this documentation</span></a> builds this site and lists what the build checks.</p></li>
-<li><p>The <a class="reference internal" href="../api/index.html"><span class="doc">API reference / API 参考</span></a> lists every public C++ declaration and Python name.</p></li>
-</ul>
+<p>MagicQ measures the quantum resource called magic in pure and mixed states.
+The Python package includes the C++17 CPU kernels. Optional backends support
+CUDA and differentiable calculations. Start with a noisy qubit or run
+a complete spin-chain simulation.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
+</pre></div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+First calculation</div>
+<p class="sd-card-text">Compare a witness with exact robustness on a noisy T state.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Notebook gallery</div>
+<p class="sd-card-text">Run five physics examples in Colab. Start with a CPU.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery.html"><span class="doc">Notebook gallery</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Spin chains</div>
+<p class="sd-card-text">Get the ground-state energy, entanglement entropy and a local witness.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="frontend.html"><span class="doc">Spin chains in Python</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Hardware guide</div>
+<p class="sd-card-text">Compare measured errors, run times and memory use.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="benchmarks.html"><span class="doc">Hardware guide</span></a></div>
+</div>
+</div>
+</div>
+<p>The API is shared across both languages. <a class="reference internal" href="../api/python.html"><span class="doc">Python</span></a> · <a class="reference internal" href="../api/cpp/index.html"><span class="doc">C++</span></a></p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#python-package">Python package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#c-library-tests-and-programs">C++ library, tests and programs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#use-from-another-cmake-project">Use from another CMake project</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#python-module-from-source">Python module from source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#worker-threads">Worker threads</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#a-noisy-t-state">A noisy T state</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#a-32-qubit-matrix-product-state">A 32-qubit matrix product state</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#inputs-copied-or-borrowed">Inputs: copied or borrowed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#chain-dynamics">Chain dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#charge-sectors-and-square-lattices">Charge sectors and square lattices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#charge-sectors-and-periodic-cells">Charge sectors and periodic cells</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#infinite-environments">Infinite environments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#a-qubit-and-a-qutrit">A qubit and a qutrit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#next-steps">Next steps</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/first.html">First calculation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/states.html">State vectors and bit order</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/circuits.html">Gates and circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/density.html">Density matrices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/noise.html">Noise channels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/magic.html">Stabilizer Rényi entropy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/xor_trace.html">Inside the Pauli transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mixedmagic.html">Robustness and the W2 witness</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/filtered_witness.html">Witness orders and the filtered witness</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mixed_bell.html">Bell magic of mixed states</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/qutrit_mana.html">Qutrit mana</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mps.html">Matrix product states and sampled SRE</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/entanglement.html">Entanglement and magic of two qubits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mpo.html">Noisy encoding with a density MPO</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/block_witness.html">Subsystem witnesses on a chain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/sampled_witness.html">Sampled witness of a long mixed chain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/charge_blocks.html">Charge asymmetry of blocks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/cpu.html">CPU workers</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="physics.html">Reproducing the physics studies</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#four-kinds-of-results">Four kinds of results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#setup">Setup</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#exact-one-and-two-qubit-tables">Exact one- and two-qubit tables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#charge-asymmetry-of-two-edge-spins-li-et-al">Charge asymmetry of two edge spins (Li et al.)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#sampled-magic-of-the-ising-ring-liu-and-clark">Sampled magic of the Ising ring (Liu and Clark)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#magic-onset-and-spreading-xiao-and-ryu">Magic onset and spreading (Xiao and Ryu)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#mixed-state-witnesses-of-many-body-states-haug-and-tarabunga">Mixed-state witnesses of many-body states (Haug and Tarabunga)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#pauli-sampling-of-matrix-product-states-lami-and-collura">Pauli sampling of matrix product states (Lami and Collura)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#replica-contraction-against-exact-diagonalization-haug-and-piroli">Replica contraction against exact diagonalization (Haug and Piroli)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#all-archived-comparisons-at-once">All archived comparisons at once</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#limits">Limits</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="performance.html">Reproducing the performance measurements</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#how-timings-are-taken-and-reported">How timings are taken and reported</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#setup">Setup</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#quick-benchmarks">Quick benchmarks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#smoke-runs-of-the-external-comparisons">Smoke runs of the external comparisons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#full-suites">Full suites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#regenerating-the-archived-summaries">Regenerating the archived summaries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#limits">Limits</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="docs.html">Building this documentation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#commands">Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#what-the-build-checks">What the build checks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#how-the-pages-are-generated">How the pages are generated</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#adding-a-lesson">Adding a lesson</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frontend.html">Spin chains in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gallery.html">Notebook gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accelerated.html">Accelerated measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Hardware guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="physics.html">Reproducing the physics studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="publications.html">Publications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docs.html">Building this documentation</a></li>
 </ul>
 </div>
 </section>
@@ -456,7 +459,7 @@ inputs MagicQ copies or borrows.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1be0d999"></script>
+</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

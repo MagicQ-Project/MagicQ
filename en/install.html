@@ -4,13 +4,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Quickstart" href="quickstart.html"><link rel="prev" title="English documentation" href="index.html">
+        <link rel="canonical" href="https://magicq-project.github.io/MagicQ/en/install.html">
+        <link rel="prefetch" href="../_static/magicq.svg" as="image">
+        <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Installation - MagicQ 0.2.0</title>
+    <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Installation - MagicQ 0.7.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=0e0caaed" />
     
     
 
@@ -19,18 +23,24 @@
   body {
     --color-code-background: #f8f8f8;
   --color-code-foreground: black;
+  --color-brand-primary: #244b98;
+  --color-brand-content: #2553a5;
   
   }
   @media not print {
     body[data-theme="dark"] {
       --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
         --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
       }
     }
@@ -162,7 +172,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.2.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,9 +191,19 @@
   <aside class="sidebar-drawer">
     <div class="sidebar-container">
       
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+      <div class="sidebar-sticky">  <nav class="mq-links" aria-label="Site">
+    
+      <a href="../zh/install.html" lang="zh-Hans">中文</a>
+    
+    <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
+    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+  </nav>
+<a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/magicq.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/magicq-dark.svg" alt="Dark Logo"/>
+  </div>
   
-  <span class="sidebar-brand-text">MagicQ 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +216,8 @@
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">English documentation</a><input aria-label="Toggle navigation of English documentation" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend.html">Spin chains in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery.html">Notebook gallery</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="tutorials/first.html">First calculation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tutorials/states.html">State vectors and bit order</a></li>
@@ -217,8 +239,11 @@
 <li class="toctree-l3"><a class="reference internal" href="tutorials/cpu.html">CPU workers</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="accelerated.html">Accelerated measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">Hardware guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics.html">Reproducing the physics studies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publications.html">Publications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docs.html">Building this documentation</a></li>
 </ul>
 </li>
@@ -228,6 +253,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../zh/index.html">中文文档</a><input aria-label="Toggle navigation of 中文文档" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../zh/install.html">安装</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/quickstart.html">快速入门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/frontend.html">Python 自旋链计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/gallery.html">研究案例</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../zh/tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../zh/tutorials/first.html">第一个计算</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zh/tutorials/states.html">态矢量与比特顺序</a></li>
@@ -249,8 +276,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../zh/tutorials/cpu.html">CPU 工作线程</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/accelerated.html">加速计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/benchmarks.html">硬件选择</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/physics.html">复现物理研究</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/performance.html">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zh/publications.html">论文与引用</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../zh/docs.html">构建本文档</a></li>
 </ul>
 </li>
@@ -315,22 +345,47 @@
         <article role="main" id="furo-main-content">
           <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
-<p>MagicQ runs on CPUs. Continuous integration builds and tests the C++ library on Linux
-(GCC and Clang) and macOS (Apple Clang), and the Python module on Linux x86-64 and aarch64
-(glibc and musl), macOS on Apple silicon and Intel, and 64-bit Windows. The C++ build needs
-a C++17 compiler and CMake 3.15 or later; Eigen 5.0.1 is vendored in <code class="docutils literal notranslate"><span class="pre">third_party/eigen</span></code>,
-so the C++ build has no other dependency and works offline.</p>
-<p>The current release is MagicQ 0.2.0 (tag <code class="docutils literal notranslate"><span class="pre">v0.2.0</span></code>, released 2026-12-16). MagicQ 0.1.0
-(tag <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>, released 2026-12-08) was the first release on
-<a class="reference external" href="https://pypi.org/project/magicq/">PyPI</a> and the first with the Python module. The
-earlier tag <code class="docutils literal notranslate"><span class="pre">v0</span></code> contains only the C++ library.</p>
+<p>For a CPU installation use the Python package from
+<a class="reference external" href="https://pypi.org/project/magicq/0.7.0/">PyPI</a> in a clean environment.
+The prebuilt wheel contains the C++17 kernels. You can run the
+<a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> with just the package and its NumPy dependency.</p>
 <section id="python-package">
 <h2>Python package<a class="headerlink" href="#python-package" title="Link to this heading">¶</a></h2>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>magicq
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq; print(magicq.__version__)"</span>
 </pre></div>
 </div>
-<p>The prebuilt wheels for 0.2.0 target standard CPython 3.9 to 3.15 on:</p>
+<p>For NVIDIA hardware choose <strong>one</strong> CuPy build matching your driver and
+toolkit. For differentiation install PyTorch for your device. Python
+and hardware support for these optional packages varies by build.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+CUDA 12</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"magicq[cuda12]==0.7.0"</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+CUDA 13</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"magicq[cuda13]==0.7.0"</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+PyTorch</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"magicq[torch]==0.7.0"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">magicq</span> <span class="pre">as</span> <span class="pre">mq;</span> <span class="pre">print(mq.diagnostics())&quot;</span></code> to inspect
+the installation. See <a class="reference internal" href="benchmarks.html"><span class="doc">Hardware guide</span></a> for the scope of hardware testing.</p>
+<section id="wheel-availability">
+<h3>Wheel availability<a class="headerlink" href="#wheel-availability" title="Link to this heading">¶</a></h3>
+<p>The prebuilt wheels for 0.7.0 target standard CPython 3.9 to 3.15 on:</p>
 <ul class="simple">
 <li><p>Linux x86-64 and aarch64 with glibc 2.17 or later (manylinux2014);</p></li>
 <li><p>Linux x86-64 and aarch64 with musl 1.2 or later, such as Alpine (musllinux_1_2);</p></li>
@@ -340,6 +395,7 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import
 <p>A wheel needs no compiler, and pip installs NumPy with it. On other platforms you can try
 a source build (see <a class="reference internal" href="#python-module-from-source">Python module from source</a>); these are outside the tested matrix.
 Free-threaded CPython is untested.</p>
+</section>
 <section id="numpy-on-older-linux">
 <h3>NumPy on older Linux<a class="headerlink" href="#numpy-on-older-linux" title="Link to this heading">¶</a></h3>
 <p>NumPy 2.3 and later have Linux x86-64 and aarch64 wheels only for glibc 2.27 or later;
@@ -377,7 +433,9 @@ this.</p></td>
 </section>
 <section id="c-library-tests-and-programs">
 <h2>C++ library, tests and programs<a class="headerlink" href="#c-library-tests-and-programs" title="Link to this heading">¶</a></h2>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
+<p>Use a C++17 compiler and CMake 3.15 or later. The checkout includes
+Eigen 5.0.1. The C++ library can be built offline after cloning.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
 cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">4</span>
@@ -450,8 +508,8 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-consumer
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">find_package(MagicQ</span> <span class="pre">0.1</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> additionally requests a compatible version;
-the package accepts any 0.1.x. Added with <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code> or <code class="docutils literal notranslate"><span class="pre">FetchContent</span></code>, MagicQ
+<p><code class="docutils literal notranslate"><span class="pre">find_package(MagicQ</span> <span class="pre">0.7</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> additionally requests a compatible version;
+the package accepts any 0.7.x. Added with <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code> or <code class="docutils literal notranslate"><span class="pre">FetchContent</span></code>, MagicQ
 builds only the library unless the options above are set.</p>
 </section>
 <section id="python-module-from-source">
@@ -462,7 +520,7 @@ downloads as build requirements, and the same C++17 compiler. The build also nee
 Python development headers. Most Linux distributions package them separately, as
 <code class="docutils literal notranslate"><span class="pre">python3-dev</span></code> on Debian and Ubuntu or <code class="docutils literal notranslate"><span class="pre">python3-devel</span></code> on Fedora and RHEL; without
 them, CMake stops with <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">NOT</span> <span class="pre">find</span> <span class="pre">Python</span> <span class="pre">(missing:</span> <span class="pre">Development.Module)</span></code>.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq; print(magicq.__version__)"</span>
@@ -542,6 +600,7 @@ how to time the choice.</p>
             <ul>
 <li><a class="reference internal" href="#">Installation</a><ul>
 <li><a class="reference internal" href="#python-package">Python package</a><ul>
+<li><a class="reference internal" href="#wheel-availability">Wheel availability</a></li>
 <li><a class="reference internal" href="#numpy-on-older-linux">NumPy on older Linux</a></li>
 </ul>
 </li>
@@ -560,7 +619,7 @@ how to time the choice.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1be0d999"></script>
+</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

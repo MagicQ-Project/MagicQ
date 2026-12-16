@@ -1,16 +1,20 @@
 <!doctype html>
-<html class="no-js" lang="en" data-content_root="../">
+<html class="no-js" lang="zh-Hans" data-content_root="../">
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="安装" href="install.html"><link rel="prev" title="Building this documentation" href="../en/docs.html">
+        <link rel="canonical" href="https://magicq-project.github.io/MagicQ/zh/index.html">
+        <link rel="prefetch" href="../_static/magicq.svg" as="image">
+        <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>中文文档 - MagicQ 0.2.0</title>
+    <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>中文文档 - MagicQ 0.7.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=0e0caaed" />
     
     
 
@@ -19,18 +23,24 @@
   body {
     --color-code-background: #f8f8f8;
   --color-code-foreground: black;
+  --color-brand-primary: #244b98;
+  --color-brand-content: #2553a5;
   
   }
   @media not print {
     body[data-theme="dark"] {
       --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
         --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #a7b9ff;
+  --color-brand-content: #a7c1ff;
   
       }
     }
@@ -162,7 +172,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.2.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,9 +191,19 @@
   <aside class="sidebar-drawer">
     <div class="sidebar-container">
       
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+      <div class="sidebar-sticky">  <nav class="mq-links" aria-label="Site">
+    
+      <a href="../en/index.html" lang="en">English</a>
+    
+    <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
+    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+  </nav>
+<a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/magicq.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/magicq-dark.svg" alt="Dark Logo"/>
+  </div>
   
-  <span class="sidebar-brand-text">MagicQ 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +216,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../en/index.html">English documentation</a><input aria-label="Toggle navigation of English documentation" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../en/install.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../en/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/frontend.html">Spin chains in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/gallery.html">Notebook gallery</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../en/tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../en/tutorials/first.html">First calculation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../en/tutorials/states.html">State vectors and bit order</a></li>
@@ -217,8 +239,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../en/tutorials/cpu.html">CPU workers</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../en/accelerated.html">Accelerated measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/benchmarks.html">Hardware guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../en/physics.html">Reproducing the physics studies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../en/performance.html">Reproducing the performance measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/publications.html">Publications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../en/docs.html">Building this documentation</a></li>
 </ul>
 </li>
@@ -228,6 +253,8 @@
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">中文文档</a><input aria-label="Toggle navigation of 中文文档" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="install.html">安装</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend.html">Python 自旋链计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery.html">研究案例</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="tutorials/index.html">教程</a><input aria-label="Toggle navigation of 教程" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="tutorials/first.html">第一个计算</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tutorials/states.html">态矢量与比特顺序</a></li>
@@ -249,8 +276,11 @@
 <li class="toctree-l3"><a class="reference internal" href="tutorials/cpu.html">CPU 工作线程</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="accelerated.html">加速计算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks.html">硬件选择</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics.html">复现物理研究</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">复现性能测量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publications.html">论文与引用</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docs.html">构建本文档</a></li>
 </ul>
 </li>
@@ -315,93 +345,66 @@
         <article role="main" id="furo-main-content">
           <section id="id1">
 <h1>中文文档<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
-<p>MagicQ 在 CPU 上计算纯态与混合态的非稳定子性（magic）。全部算法以 C++17 实现；Python
-模块调用同一个库，名称与 C++ 相同。少数专用的 C++ 例程没有 Python 绑定，<a class="reference internal" href="../api/python.html"><span class="doc">Python API</span></a>
-列出了它们。</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="install.html"><span class="doc">安装</span></a>：构建 C++ 库、测试与程序，以及 Python 模块。</p></li>
-<li><p><a class="reference internal" href="quickstart.html"><span class="doc">快速入门</span></a>：用 C++ 和 Python 并列完成同样的计算，并说明哪些输入被复制、哪些被借用。</p></li>
-<li><p><a class="reference internal" href="tutorials/index.html"><span class="doc">教程</span></a>：逐一讲解 <code class="docutils literal notranslate"><span class="pre">examples/tutorials</span></code> 中的十八课 C++ 程序。</p></li>
-<li><p><a class="reference internal" href="physics.html"><span class="doc">复现物理研究</span></a>：用 <code class="docutils literal notranslate"><span class="pre">applications</span></code> 中的程序重现多体研究。</p></li>
-<li><p><a class="reference internal" href="performance.html"><span class="doc">复现性能测量</span></a>：用 <code class="docutils literal notranslate"><span class="pre">benchmarks</span></code> 中的程序重现 CPU 性能测量。</p></li>
-<li><p><a class="reference internal" href="docs.html"><span class="doc">构建本文档</span></a>：构建本站，并列出构建时的检查项。</p></li>
-<li><p><a class="reference internal" href="../api/index.html"><span class="doc">API reference / API 参考</span></a>：列出全部公开的 C++ 声明与 Python 名称（英文，两种语言共用）。</p></li>
-</ul>
+<p>MagicQ 可以计算纯态和混态的量子魔性（非稳定子性）。Python 包内置
+C++17 CPU 内核，部分计算支持 CUDA 加速或自动微分。可以从一个含噪量子比特
+开始，也可以直接求自旋链基态。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
+</pre></div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+第一次计算</div>
+<p class="sd-card-text">比较含噪 T 态的魔性见证量与精确鲁棒性。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="quickstart.html"><span class="doc">快速入门</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+研究案例</div>
+<p class="sd-card-text">在 Colab 直接运行五个物理案例，普通 CPU 即可。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery.html"><span class="doc">研究案例</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+自旋链</div>
+<p class="sd-card-text">求基态能量、纠缠熵与局域魔性见证量。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="frontend.html"><span class="doc">Python 自旋链计算</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+硬件选择</div>
+<p class="sd-card-text">比较数值误差、计算用时和内存开销。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="benchmarks.html"><span class="doc">硬件选择</span></a></div>
+</div>
+</div>
+</div>
+<p>中英文文档共用同一份 API 参考。 <a class="reference internal" href="../api/python.html"><span class="doc">Python</span></a> · <a class="reference internal" href="../api/cpp/index.html"><span class="doc">C++</span></a></p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">安装</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#python">Python 包</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#c">C++ 库、测试与程序</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#cmake">在其他 CMake 项目中使用</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#id2">从源码构建 Python 模块</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#id3">工作线程</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#t">含噪的 T 态</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">32 量子比特的矩阵乘积态</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id3">输入：复制还是借用</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id4">自旋链演化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id5">电荷分块与方格晶格</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id6">电荷扇区与周期晶胞</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id7">无限环境</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id8">不同局域维数的晶胞</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id9">后续内容</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">教程</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/first.html">第一个计算</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/states.html">态矢量与比特顺序</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/circuits.html">门与线路</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/density.html">密度矩阵</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/noise.html">噪声信道</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/magic.html">稳定子 Rényi 熵</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/xor_trace.html">深入 Pauli 变换</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mixedmagic.html">鲁棒性与 W2 见证量</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/filtered_witness.html">见证量的阶与过滤见证量</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mixed_bell.html">混合态的 Bell magic</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/qutrit_mana.html">三能级系统（qutrit）的 mana</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mps.html">矩阵乘积态与采样的稳定子 Rényi 熵</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/entanglement.html">两量子比特的纠缠与非稳定子性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/mpo.html">用密度 MPO 做含噪编码</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/block_witness.html">链上的子系统见证量</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/sampled_witness.html">长混合链的采样见证量</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/charge_blocks.html">块的电荷不对称性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/cpu.html">CPU 工作线程</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="physics.html">复现物理研究</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#id2">四类结果</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#id3">准备工作</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#id4">单量子比特与双量子比特的精确表格</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#li">两个边缘自旋的电荷不对称性（Li 等）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#ising-liu-clark">Ising 环的采样非稳定子性（Liu 和 Clark）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#xiao-ryu">非稳定子性的产生与扩散（Xiao 和 Ryu）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#haug-tarabunga">多体态的混态见证量（Haug 和 Tarabunga）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#pauli-lami-collura">矩阵乘积态的 Pauli 采样（Lami 和 Collura）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#haug-piroli">复本缩并与精确对角化的比较（Haug 和 Piroli）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#id5">一次性完成全部归档比较</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics.html#id6">局限</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="performance.html">复现性能测量</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id2">计时的测量与报告方式</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id3">准备工作</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id4">快速基准测试</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id5">外部比较的冒烟测试</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id6">完整套件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id7">重新生成归档的汇总</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html#id8">局限</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="docs.html">构建本文档</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#id2">依赖</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#id3">命令</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#id4">构建会检查什么</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#id5">页面如何生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs.html#id6">添加一课</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frontend.html">Python 自旋链计算</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gallery.html">研究案例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accelerated.html">加速计算</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">硬件选择</a></li>
+<li class="toctree-l1"><a class="reference internal" href="physics.html">复现物理研究</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">复现性能测量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="publications.html">论文与引用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docs.html">构建本文档</a></li>
 </ul>
 </div>
 </section>
@@ -455,7 +458,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1be0d999"></script>
+</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
