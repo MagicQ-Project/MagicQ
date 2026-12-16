@@ -8,6 +8,8 @@ matrix product states and operators, and the many-body applications built on the
 MagicQ 是一个 C++17 库（附 Python 模块），在 CPU 上计算纯态与混合态的非稳定子性（magic）：
 态矢量、密度矩阵、含噪线路、矩阵乘积态与矩阵乘积算符，以及基于它们的多体应用。
 
+`Paper / 论文 <https://arxiv.org/abs/2612.20433>`_ · `BibTeX <https://arxiv.org/bibtex/2612.20433>`_
+
 .. grid:: 1 1 2 2
    :gutter: 2
 
