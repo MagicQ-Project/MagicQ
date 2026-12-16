@@ -1,8 +1,16 @@
 研究案例
 ========
 
-在 Colab 中打开任一案例，按顺序运行各单元。五个案例都能在 CPU 上完成，
+在 Colab 中打开案例，按顺序运行各单元。所有案例都能在 CPU 上完成，
 最后一个案例需要 PyTorch。先与图中的结果核对，再改变物理参数。
+
+.. tip::
+
+   **随机线路中的魔性传播**
+
+   从 8 到 1024 个量子比特，逐层查看稳定子 Rényi 熵与 Haar 参考值的差距。
+
+   `查看图 2 的交互复现 <../_static/haar.html?lang=zh>`__ · `在 Colab 运行 <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb>`__
 
 .. _zh-noise:
 
