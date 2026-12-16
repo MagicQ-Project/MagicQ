@@ -5,5 +5,8 @@
 #include "magic.hpp"
 #include "models.hpp"
 #include "parallel.hpp"
+#include "peps.hpp"
+#include "unit_cell.hpp"
+#include "full_update.hpp"
 #include "states.hpp"
 #include "tensor_networks.hpp"

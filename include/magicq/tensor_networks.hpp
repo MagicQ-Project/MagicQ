@@ -25,10 +25,10 @@ struct Sre2Estimate : Estimate {
     double lower_95, upper_95; // Distribution-free Hoeffding interval, in bits.
 };
 struct SampledWitness {
-    double log2_purity;          // exact MPO contraction
-    double log2_mean_pauli_sq;   // sampled mean of squared Pauli expectations, before clipping
-    double witness_bits;         // point estimate, constrained to the known physical bounds
-    double standard_error_bits;  // delta-method error of the logarithm
+    double log2_purity;                  // exact MPO contraction
+    double log2_mean_pauli_sq;           // sampled mean of squared Pauli expectations, before clipping
+    double witness_bits;                 // point estimate, constrained to the known physical bounds
+    double standard_error_bits;          // delta-method error of the logarithm
     double lower_95_bits, upper_95_bits; // finite-sample Hoeffding interval
     std::size_t samples;
 };
@@ -36,6 +36,7 @@ struct PauliSample {
     std::string word;               // site 0 comes first
     double log_squared_expectation; // natural logarithm
 };
+struct ChargeEvolution;
 class MPS {
   public:
     explicit MPS(std::vector<SiteTensor> tensors);
@@ -59,6 +60,7 @@ class MPS {
     Estimate bell_magic(std::size_t samples, std::uint64_t seed) const;
 
   private:
+    friend ChargeEvolution tebd_u1(const std::string &, double, unsigned, double, double, Truncation);
     std::vector<SiteTensor> sites_;
     std::size_t center_ = 0; // sites to its left/right are left/right isometries
 };
@@ -142,4 +144,50 @@ struct GroundState {
     bool sweep_converged;
 };
 GroundState dmrg(const OperatorMPO &hermitian, const MPS &initial, DmrgOptions options = {});
+
+// ---- Real-time evolution of an MPS, exp(-i H t) with hbar = 1 ---------------------------------
+// Result of a multi-step evolution. times and energies start with t = 0 and have steps + 1
+// entries; energies are <H> after each step (a conservation diagnostic, not an error bound).
+struct TimeEvolution {
+    MPS state;
+    std::vector<double> times;
+    std::vector<double> energies;
+    double discarded_weight_sum; // sum over local truncations, not a global error bound
+    std::size_t largest_bond;
+};
+// Second-order TEBD of the open XXZ chain H = (exchange/4) sum (XX + YY + delta ZZ). Each
+// step applies xxz_step(n, dt, delta, exchange) (even/odd/even Strang splitting) with
+// MPS::apply. Trotter error is O(dt^2) per unit time; consecutive half layers are not fused.
+TimeEvolution tebd_xxz(const MPS &initial, double dt, unsigned steps, double delta = 1.0,
+                       double exchange = 1.0, Truncation truncation = {64, 1e-12});
+struct TdvpOptions {
+    unsigned krylov_dimension = 24; // Lanczos basis size per local exponential
+    double tolerance = 1e-10;       // local Krylov error estimate per unit-norm exponential
+    Truncation truncation{64, 1e-12};
+};
+// Two-site projector-splitting TDVP (Haegeman et al., doi:10.1103/PhysRevB.94.165116) with a
+// symmetric left-right/right-left sweep per step: second order in dt. Two-site exponentials
+// are forward by dt/2, the one-site steps between them backward by dt/2. Uses the DMRG
+// environments and Lanczos basis; the operator MPO must be Hermitian and the chain must have
+// at least two sites. The bond grows only up to truncation.max_bond. Starting from an MPS
+// whose bonds are not full, the tangent-space projection adds an error that two-site
+// growth reduces but does not remove.
+TimeEvolution tdvp(const OperatorMPO &hermitian, const MPS &initial, double dt, unsigned steps,
+                   TdvpOptions options = {});
+
+// Charge-resolved second-order real-time XXZ evolution from a computational product state.
+// A bond charge counts the occupied sites to its left. Only the final MPS is expanded.
+struct ChargeEvolution {
+    MPS state;
+    double discarded_weight_sum;
+    std::size_t largest_bond, largest_sector, max_sectors;
+};
+ChargeEvolution tebd_u1(const std::string &bits, double dt, unsigned steps, double delta = 1.,
+                        double exchange = 1., Truncation truncation = {128, 1e-12});
+
+// Fixed-occupation open XXZ sweeps. The binary seed selects the charge sector.
+GroundState dmrg_u1(const std::string &bits, double delta = 1., double exchange = 1.,
+                    DmrgOptions options = {});
+TimeEvolution tdvp_u1(const std::string &bits, double dt, unsigned steps, double delta = 1.,
+                      double exchange = 1., TdvpOptions options = {});
 } // namespace magicq
