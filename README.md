@@ -73,7 +73,7 @@ an NVIDIA GPU. For differentiable input, pass a PyTorch tensor as
 explains truncation, precision and how to choose sites. Check more than
 one bond cap before interpreting a calculation.
 
-## Five reproducible experiments
+## Reproducible experiments
 
 Each link opens an executable notebook in Colab. The examples run on CPU.
 
@@ -83,6 +83,7 @@ Each link opens an executable notebook in Colab. The examples run on CPU.
 | [Magic Mpemba effect](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb) | Relaxation from different initial states in a finite system |
 | [Quantum criticality](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb) | Ground-state properties across an Ising field sweep |
 | [Spreading](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb) | Local measurements during spin-chain evolution |
+| [Magic spreading in random circuits](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb) | Track saturation in Haar-random circuits up to 1,024 qubits with [interactive data](https://magicq-project.github.io/MagicQ/en/gallery.html#en-haar) |
 | [Differentiable magic](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb) | Check the sensitivity of a quantum resource to a control parameter |
 
 [![Spin-chain criticality](https://raw.githubusercontent.com/MagicQ-Project/MagicQ/v0.7.0/docs/_static/gallery/criticality.png)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb)
