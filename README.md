@@ -1,4 +1,9 @@
-# MagicQ
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MagicQ-Project/MagicQ/main/docs/brand/magicq-dark.svg">
+    <img alt="MagicQ" width="300" src="https://raw.githubusercontent.com/MagicQ-Project/MagicQ/main/docs/brand/magicq.svg">
+  </picture>
+</h1>
 
 [![C++ verification](https://github.com/MagicQ-Project/MagicQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MagicQ-Project/MagicQ/actions/workflows/ci.yml)
 [![Python package](https://github.com/MagicQ-Project/MagicQ/actions/workflows/python.yml/badge.svg?branch=main)](https://github.com/MagicQ-Project/MagicQ/actions/workflows/python.yml)
