@@ -147,4 +147,6 @@ NB_MODULE(_core, m) {
     bind_states(m);
     bind_measures(m);
     bind_networks(m);
+    bind_unit_cell(m);
+    bind_full_update(m);
 }

@@ -37,6 +37,19 @@ struct PyGroundState {
     bool sweep_converged;
 };
 constexpr std::size_t replica_cap = 2000000;
+struct PyTimeEvolution {
+    PyMPS state;
+    std::vector<double> times;
+    std::vector<double> energies;
+    double discarded_weight_sum;
+    std::size_t largest_bond;
+};
+PyTimeEvolution wrap(TimeEvolution e) {
+    return PyTimeEvolution{PyMPS(std::move(e.state)), std::move(e.times), std::move(e.energies),
+                           e.discarded_weight_sum, e.largest_bond};
+}
+// PEPS site tensors cross the boundary as complex arrays of shape (up, left, down, right, 2).
+using PepsIn = nb::ndarray<const Complex, nb::ndim<5>, nb::c_contig, nb::device::cpu>;
 } // namespace
 
 void bind_networks(nb::module_ &m) {
@@ -305,5 +318,214 @@ void bind_networks(nb::module_ &m) {
         },
         "hamiltonian"_a, "initial"_a, "options"_a = DmrgOptions{},
         "Two-site DMRG ground state of a Hermitian operator MPO.");
+
+    // ---- Real-time evolution ------------------------------------------------------------------
+    const TdvpOptions tdvp_defaults;
+    nb::class_<TdvpOptions>(m, "TdvpOptions")
+        .def(
+            "__init__",
+            [](TdvpOptions *o, unsigned krylov_dimension, double tolerance, Truncation truncation) {
+                new (o) TdvpOptions{krylov_dimension, tolerance, truncation};
+            },
+            "krylov_dimension"_a = tdvp_defaults.krylov_dimension,
+            "tolerance"_a = tdvp_defaults.tolerance, "truncation"_a = tdvp_defaults.truncation)
+        .def_rw("krylov_dimension", &TdvpOptions::krylov_dimension)
+        .def_rw("tolerance", &TdvpOptions::tolerance,
+                "Local Krylov error estimate per unit-norm exponential.")
+        .def_rw("truncation", &TdvpOptions::truncation);
+    nb::class_<PyTimeEvolution>(m, "TimeEvolution",
+                                "Result of tebd_xxz or tdvp. times and energies start at t = 0.")
+        .def_ro("state", &PyTimeEvolution::state, nb::rv_policy::reference_internal,
+                "The evolved MPS.")
+        .def_ro("times", &PyTimeEvolution::times)
+        .def_ro("energies", &PyTimeEvolution::energies,
+                "<H> after each step: a conservation diagnostic, not an error bound.")
+        .def_ro("discarded_weight_sum", &PyTimeEvolution::discarded_weight_sum,
+                "Sum over local truncations, not a global error bound.")
+        .def_ro("largest_bond", &PyTimeEvolution::largest_bond);
+    m.def(
+        "tebd_xxz",
+        [](const PyMPS &initial, double dt, unsigned steps, double delta, double exchange,
+           Truncation truncation) {
+            return wrap(read(initial, [&](const MPS &v) {
+                return tebd_xxz(v, dt, steps, delta, exchange, truncation);
+            }));
+        },
+        "initial"_a, "dt"_a, "steps"_a, "delta"_a = 1.0, "exchange"_a = 1.0,
+        "truncation"_a = Truncation{64, 1e-12},
+        "Second-order TEBD of the open XXZ chain: `steps` applications of xxz_step(n, dt). "
+        "The input MPS is not modified.");
+    m.def(
+        "tdvp",
+        [](const OperatorMPO &hamiltonian, const PyMPS &initial, double dt, unsigned steps,
+           TdvpOptions options) {
+            return wrap(read(initial, [&](const MPS &v) {
+                return tdvp(hamiltonian, v, dt, steps, options);
+            }));
+        },
+        "hamiltonian"_a, "initial"_a, "dt"_a, "steps"_a, "options"_a = TdvpOptions{},
+        "Two-site projector-splitting TDVP, second order in dt, of a Hermitian operator MPO. "
+        "The input MPS is not modified.");
+
+    // ---- PEPS -----------------------------------------------------------------------------------
+    // PEPS has no mutating method, so it needs no guard.
+    nb::class_<BoundaryEstimate>(m, "BoundaryEstimate")
+        .def_ro("value", &BoundaryEstimate::value)
+        .def_ro("discarded_weight_sum", &BoundaryEstimate::discarded_weight_sum)
+        .def_ro("largest_bond", &BoundaryEstimate::largest_bond);
+    nb::class_<PEPS>(m, "PEPS",
+                     "Finite open-boundary qubit PEPS on a rows x cols grid with exact boundary "
+                     "contraction for small grids. Site (r, c) is index r * cols + c. Tensors "
+                     "have shape (up, left, down, right, 2). Contractions raise ValueError "
+                     "before allocating if a tensor would exceed max_elements entries.")
+        .def(
+            "__init__",
+            [](PEPS *p, unsigned rows, unsigned cols, const std::vector<PepsIn> &tensors) {
+                std::vector<PepsTensor> sites;
+                sites.reserve(tensors.size());
+                for (const auto &a : tensors) {
+                    PepsTensor t{a.shape(0), a.shape(1), a.shape(2), a.shape(3), a.shape(4), {}};
+                    t.data = copy_elements(a.data(), a.size());
+                    sites.push_back(std::move(t));
+                }
+                new (p) PEPS(without_gil([&] { return PEPS(rows, cols, std::move(sites)); }));
+            },
+            "rows"_a, "cols"_a, "tensors"_a, "Copy row-major site tensors into a new PEPS.")
+        .def_static("product", &PEPS::product, "rows"_a, "cols"_a, "bits"_a,
+                    "Computational product state; character r * cols + c is site (r, c).")
+        .def("rows", &PEPS::rows)
+        .def("cols", &PEPS::cols)
+        .def("qubits", &PEPS::qubits)
+        .def(
+            "tensors",
+            [](const PEPS &p) {
+                std::vector<nb::ndarray<nb::numpy, Complex>> out;
+                for (const auto &t : p.tensors()) {
+                    const std::vector<std::size_t> shape{t.up, t.left, t.down, t.right, t.physical};
+                    out.push_back(numpy_array(t.data, shape));
+                }
+                return out;
+            },
+            "NumPy copies of the site tensors.")
+        .def(
+            "reduced",
+            [](const PEPS &p, const std::vector<unsigned> &keep, std::size_t limit) {
+                return PyDensity(without_gil([&] { return p.reduced(keep, limit); }));
+            },
+            "keep"_a, "max_elements"_a = PEPS::default_workspace,
+            "Exact density of one to four sites in the given order. The first site is the low bit.")
+        .def("boundary_u1", &PEPS::boundary_u1, "word"_a, "down"_a, "right"_a,
+             "max_entries"_a = 100000, nb::call_guard<nb::gil_scoped_release>(),
+             "Exact sparse I/Z contraction. Supply integer charges for each outgoing leg.")
+        .def("boundary_pauli", &PEPS::boundary_pauli, "word"_a, "max_bond"_a, "cutoff"_a = 1e-12,
+             "max_elements"_a = PEPS::default_workspace, nb::call_guard<nb::gil_scoped_release>(),
+             "Approximate Pauli expectation. Compare multiple bond caps to check convergence.")
+        .def("workspace", &PEPS::workspace, "double_layer"_a = true,
+             "Largest tensor (complex entries) of a norm/expectation (double layer) or "
+             "amplitude (single layer) contraction.")
+        .def("amplitude", &PEPS::amplitude, "bits"_a, "max_elements"_a = PEPS::default_workspace,
+             nb::call_guard<nb::gil_scoped_release>(), "Unnormalized amplitude <bits|psi>.")
+        .def("norm_squared", &PEPS::norm_squared, "max_elements"_a = PEPS::default_workspace,
+             nb::call_guard<nb::gil_scoped_release>())
+        .def(
+            "expectation",
+            [](const PEPS &p, const std::vector<unsigned> &sites,
+               const std::vector<MatrixIn> &operators, std::size_t max_elements) {
+                std::vector<Amplitudes> ops;
+                ops.reserve(operators.size());
+                for (const auto &o : operators)
+                    ops.push_back(copy_square(o, "one-qubit operator"));
+                return without_gil([&] { return p.expectation(sites, ops, max_elements); });
+            },
+            "sites"_a, "operators"_a, "max_elements"_a = PEPS::default_workspace,
+            "Normalized <prod_k O_k> for 2 x 2 operators on distinct sites.")
+        .def("pauli_expectation", &PEPS::pauli_expectation, "word"_a,
+             "max_elements"_a = PEPS::default_workspace, nb::call_guard<nb::gil_scoped_release>(),
+             "Normalized expectation of a Pauli word, one letter per site.")
+        .def(
+            "state",
+            [](const PEPS &p, std::size_t max_elements) {
+                return PyState(without_gil([&] { return p.state(max_elements); }));
+            },
+            "max_elements"_a = PEPS::default_workspace, "Normalized dense state (at most 16 qubits).")
+        .def("__repr__", [](const PEPS &p) {
+            return "<magicq.PEPS rows=" + std::to_string(p.rows()) +
+                   " cols=" + std::to_string(p.cols()) + ">";
+        });
+    m.def(
+        "dmrg_u1",
+        [](const std::string &bits, double delta, double exchange, DmrgOptions o) {
+            auto g = without_gil([&] { return dmrg_u1(bits, delta, exchange, o); });
+            return PyGroundState{PyMPS(std::move(g.state)), std::move(g.sweep_energies),
+                                 g.max_local_residual, g.last_discarded_weight_sum, g.sweep_converged};
+        },
+        "bits"_a, "delta"_a = 1., "exchange"_a = 1., "options"_a = DmrgOptions{},
+        "Two-site XXZ DMRG in the fixed occupation sector selected by the product seed.");
+    m.def(
+        "tdvp_u1",
+        [](const std::string &bits, double dt, unsigned steps, double delta, double exchange,
+           TdvpOptions o) {
+            return wrap(without_gil([&] { return tdvp_u1(bits, dt, steps, delta, exchange, o); }));
+        },
+        "bits"_a, "dt"_a, "steps"_a, "delta"_a = 1., "exchange"_a = 1., "options"_a = TdvpOptions{},
+        "Charge-projected two-site TDVP for open XXZ chains.");
+    struct Result {
+        PyMPS state;
+        double loss;
+        size_t peak, sector, parts;
+    };
+    nb::class_<Result>(m, "ChargeEvolution", "Charge-resolved evolution diagnostics and final MPS.")
+        .def_ro("state", &Result::state, nb::rv_policy::reference_internal,
+                "Final MPS in the ordinary dense representation.")
+        .def_ro("largest_bond", &Result::peak, "Maximum total bond dimension during evolution.")
+        .def_ro("largest_sector", &Result::sector,
+                "Largest retained dimension of a single charge block.")
+        .def_ro("max_sectors", &Result::parts, "Maximum number of sectors on one bond.")
+        .def_ro("discarded_weight_sum", &Result::loss,
+                "Sum of discarded fractions over all gate updates.");
+    m.def(
+        "tebd_u1",
+        [](const std::string &bits, double dt, unsigned steps, double delta, double exchange,
+           Truncation tr) {
+            auto r = without_gil([&] { return tebd_u1(bits, dt, steps, delta, exchange, tr); });
+            return Result{PyMPS(std::move(r.state)), r.discarded_weight_sum, r.largest_bond,
+                          r.largest_sector, r.max_sectors};
+        },
+        "bits"_a, "dt"_a, "steps"_a, "delta"_a = 1., "exchange"_a = 1.,
+        "truncation"_a = Truncation{128, 1e-12},
+        "Charge-blocked XXZ evolution from a binary product state, with a global bond cap.");
+    nb::class_<CornerResult>(m, "CornerResult",
+                             "Infinite-lattice local observables and convergence diagnostics.")
+        .def_ro("x", &CornerResult::x, "Local Pauli X expectation.")
+        .def_ro("z", &CornerResult::z, "Local Pauli Z expectation.")
+        .def_ro("iterations", &CornerResult::iterations, "Number of growth steps performed.")
+        .def_ro("residual", &CornerResult::residual,
+                "Maximum change across the normalized corner spectrum and the two observables.")
+        .def_ro("kept", &CornerResult::kept, "Final environment dimension after rank truncation.")
+        .def_ro("converged", &CornerResult::converged,
+                "Whether the residual met the requested tolerance after at least three steps.");
+    nb::class_<IPEPS>(m, "IPEPS", "One real C4v-symmetric tensor on an infinite square lattice.")
+        .def(
+            "__init__",
+            [](IPEPS *p, const PepsIn &a) {
+                new (p) IPEPS(PepsTensor{a.shape(0), a.shape(1), a.shape(2), a.shape(3), a.shape(4),
+                                         copy_elements(a.data(), a.size())});
+            },
+            "tensor"_a)
+        .def_static("ising", &IPEPS::ising, "coupling"_a, "field"_a = 0.,
+                    "Coherent square-root Ising weights, with dimensionless coupling and field.")
+        .def("ctmrg", &IPEPS::ctmrg, "chi"_a = 32, "iterations"_a = 100, "tolerance"_a = 1e-9,
+             nb::call_guard<nb::gil_scoped_release>(),
+             "Estimate local X and Z with a symmetric corner environment.");
+    nb::class_<GridEvolution>(m, "GridEvolution", "Finite PEPS after local bond truncation.")
+        .def_ro("state", &GridEvolution::state, nb::rv_policy::reference_internal,
+                "Finite PEPS after the final layer.")
+        .def_ro("largest_bond", &GridEvolution::largest_bond,
+                "Largest PEPS bond encountered, including the input.")
+        .def_ro("discarded_weight_sum", &GridEvolution::discarded_weight_sum,
+                "Gauge-dependent sum of local discarded fractions. This does not bound global error.");
+    m.def("tebd_2d", &tebd_2d, "initial"_a, "dt"_a, "steps"_a, "max_bond"_a = 4, "delta"_a = 1.,
+          "cutoff"_a = 1e-12, nb::call_guard<nb::gil_scoped_release>(),
+          "Real-time XXZ on a finite square lattice with local QR/SVD bond updates.");
 }
 } // namespace magicq::python
