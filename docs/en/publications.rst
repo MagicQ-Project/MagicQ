@@ -4,7 +4,7 @@ Publications
 Cite the paper below and record the software tag or commit. For
 numerical work include the backend, precision and truncation settings.
 The :doc:`physics` guide reproduces the applications. The
-:doc:`gallery` contains five interactive examples.
+:doc:`gallery` contains six interactive examples.
 
 **MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states**
 

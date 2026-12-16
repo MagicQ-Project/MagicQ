@@ -1,86 +1,98 @@
-Notebook gallery
+Research gallery
 ================
 
-Open a notebook in Colab and run the cells in order. Each example
-works on a CPU. The last one uses PyTorch. Compare your results with
-the plots before changing a physical parameter.
+Run any of the six notebooks on a CPU in Colab. Start with the supplied parameters, then change a noise strength, a field or a circuit depth. The final example uses PyTorch.
 
 .. _en-noise:
 
-Magic under noise
------------------
+Magic under depolarization
+--------------------------
 
-Depolarize a T state. Compare the logarithm of robustness with the second-order witness. Between about 0.157 and 0.293, a nonpositive witness is inconclusive even though robustness still detects magic.
+Sweep the noise strength of a depolarized T state and compare exact log-robustness with a second-order magic witness. At 20% noise, log-robustness still detects magic while the witness has already dropped below zero.
 
 .. container:: mq-pair
 
-   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb>`__ · `View notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb>`__
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb>`__
 
-.. image:: /_static/gallery/noise.png
-   :alt: Magic under noise
+.. image:: /_static/gallery/noise.svg
+   :alt: Magic under depolarization
    :class: mq-gallery
    :width: 100%
 
 .. _en-mpemba:
 
-Magic Mpemba effect
--------------------
+The magic Mpemba effect
+-----------------------
 
-Follow six localized spins over 96 disorder realizations. A state with almost no initial magic overtakes one with more magic. Compare the ordering of the relaxation curves with `Fig. 1(c) of the study <https://arxiv.org/abs/2610.08769>`_. The comparison is qualitative.
+Average over 96 disorder realizations for six spins with different initial tilts. Follow the relaxation curves as the state with less initial magic overtakes the other state. Compare the crossing qualitatively with the series in the `original study <https://arxiv.org/abs/2610.08769>`__.
 
 .. container:: mq-pair
 
-   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb>`__ · `View notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb>`__
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb>`__
 
-.. image:: /_static/gallery/mpemba.png
-   :alt: Magic Mpemba effect
+.. image:: /_static/gallery/mpemba.svg
+   :alt: The magic Mpemba effect
    :class: mq-gallery
    :width: 100%
 
 .. _en-criticality:
 
-Finite Ising chains
--------------------
+Magic near the Ising transition
+-------------------------------
 
-Locate peaks of the stabilizer Rényi entropy density on open chains of 6, 8 and 10 spins. Check the DMRG energies against the free-fermion solution before interpreting the finite-size peaks.
+Solve open Ising chains of 6, 8 and 10 spins. Check DMRG ground-state energies against the free-fermion solution, then sweep the transverse field to track the peak in stabilizer Rényi entropy per spin.
 
 .. container:: mq-pair
 
-   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb>`__ · `View notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb>`__
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb>`__
 
-.. image:: /_static/gallery/criticality.png
-   :alt: Finite Ising chains
+.. image:: /_static/gallery/criticality.svg
+   :alt: Magic near the Ising transition
    :class: mq-gallery
    :width: 100%
 
 .. _en-spreading:
 
-Magic propagation
------------------
+Local magic in an XX chain
+--------------------------
 
-Rotate the central spin of an XX chain. Map the one-site robustness in space and time. Compare TEBD and TDVP with an exact calculation in the vacuum and one-excitation sectors.
+Rotate the central spin of an XX chain and track single-site robustness as the disturbance spreads. Compare TEBD and TDVP with the exact evolution in the vacuum and single-excitation sectors.
 
 .. container:: mq-pair
 
-   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb>`__ · `View notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb>`__
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb>`__
 
-.. image:: /_static/gallery/spreading.png
-   :alt: Magic propagation
+.. image:: /_static/gallery/spreading.svg
+   :alt: Local magic in an XX chain
    :class: mq-gallery
    :width: 100%
 
-.. _en-gradients:
+.. _en-haar:
 
-Differentiable circuits
------------------------
+Magic spreading in random circuits
+----------------------------------
 
-Tune a rotation angle by differentiating the stabilizer Rényi entropy through a controlled gate in PyTorch. Check the optimum against the full angle scan.
+Apply layers of Haar-random two-qubit gates to adjacent qubits, starting from the all-zero state. Track the second-order stabilizer Rényi entropy as it approaches the Haar value. For large chains up to 1,024 qubits, the gap per qubit follows nearly the same exponential decay.
 
 .. container:: mq-pair
 
-   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb>`__ · `View notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb>`__
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb>`__  `Methods <https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.md>`__  `Paper <https://doi.org/10.1038/s41467-025-57704-x>`__
 
-.. image:: /_static/gallery/gradients.png
-   :alt: Differentiable circuits
+.. raw:: html
+   :file: ../_templates/haar.html
+
+.. _en-gradients:
+
+Optimizing circuit magic
+------------------------
+
+Use PyTorch to differentiate the stabilizer Rényi entropy with respect to a rotation angle. Optimize the circuit by gradient ascent and check the final angle against a fine parameter scan.
+
+.. container:: mq-pair
+
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb>`__
+
+.. image:: /_static/gallery/gradients.svg
+   :alt: Optimizing circuit magic
    :class: mq-gallery
    :width: 100%
