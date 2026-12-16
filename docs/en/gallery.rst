@@ -5,6 +5,14 @@ Open a notebook in Colab and run the cells in order. Each example
 works on a CPU. The last one uses PyTorch. Compare your results with
 the plots before changing a physical parameter.
 
+.. tip::
+
+   **Magic spreading in random circuits**
+
+   Track the gap to the Haar value in random circuits from 8 to 1,024 qubits.
+
+   `Explore Figure 2 <../_static/haar.html>`__ · `Run in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb>`__
+
 .. _en-noise:
 
 Magic under noise
