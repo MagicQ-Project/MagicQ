@@ -58,8 +58,7 @@ void bind_measures(nb::module_ &m) {
         [](const PyState &s, unsigned threads) {
             return read(s, [&](const State &v) { return fourth_moment(v, threads); });
         },
-        "state"_a, "threads"_a = 1,
-        "Scalar 2^-N sum_P tr(rho P)^4, without the weight spectrum.");
+        "state"_a, "threads"_a = 1, "Scalar 2^-N sum_P tr(rho P)^4, without the weight spectrum.");
     m.def(
         "fourth_moment",
         [](const PyDensity &r, unsigned threads) {
@@ -79,7 +78,9 @@ void bind_measures(nb::module_ &m) {
         "state"_a, "Pauli-by-Pauli reference of moments(), for checks on small registers.");
     m.def(
         "reference_moments",
-        [](const PyDensity &r) { return read(r, [](const Density &v) { return reference_moments(v); }); },
+        [](const PyDensity &r) {
+            return read(r, [](const Density &v) { return reference_moments(v); });
+        },
         "state"_a);
     m.def(
         "pauli_expectation",
@@ -114,7 +115,8 @@ void bind_measures(nb::module_ &m) {
         [](const PyState &s, std::size_t draws, std::uint64_t seed) {
             return read(s, [&](const State &v) { return sample_fourth_blocks(v, draws, seed); });
         },
-        "state"_a, "draws"_a, "seed"_a);
+        "state"_a, "draws"_a, "seed"_a,
+        "Estimate the fourth Pauli moment by sampling blocks with a reproducible seed.");
 
     // ---- Mixed-state measures -----------------------------------------------------------------
     m.def(
@@ -136,13 +138,15 @@ void bind_measures(nb::module_ &m) {
         [](const PyDensity &r, std::size_t max_paulis) {
             return read(r, [&](const Density &v) { return mixed_bell_magic(v, max_paulis); });
         },
-        "state"_a, "max_paulis"_a = bell_cap);
+        "state"_a, "max_paulis"_a = bell_cap,
+        "Evaluate the purity-corrected Bell diagnostic for a mixed state.");
     m.def(
         "mixed_bell_magic",
         [](const PyPauliDensity &r, std::size_t max_paulis) {
             return read(r, [&](const PauliDensity &v) { return mixed_bell_magic(v, max_paulis); });
         },
-        "state"_a, "max_paulis"_a = bell_cap);
+        "state"_a, "max_paulis"_a = bell_cap,
+        "Evaluate the purity-corrected Bell diagnostic for a mixed state.");
     m.def(
         "robustness",
         [](const PyDensity &r) { return read(r, [](const Density &v) { return robustness(v); }); },
@@ -150,8 +154,10 @@ void bind_measures(nb::module_ &m) {
         "Exact robustness of magic for one to three qubits; larger registers raise ValueError.");
     m.def(
         "charge_asymmetry",
-        [](const PyDensity &r) { return read(r, [](const Density &v) { return charge_asymmetry(v); }); },
-        "subsystem"_a);
+        [](const PyDensity &r) {
+            return read(r, [](const Density &v) { return charge_asymmetry(v); });
+        },
+        "subsystem"_a, "Compute the change in second Renyi entropy under charge dephasing in nats.");
     m.def(
         "mana_qutrit",
         [](const MatrixIn &matrix) {
@@ -174,12 +180,14 @@ void bind_measures(nb::module_ &m) {
         [](const PyState &s, std::vector<unsigned> candidates, unsigned rounds) {
             return read(s, [&](const State &v) { return tune_threads(v, candidates, rounds); });
         },
-        "state"_a, "candidates"_a, "rounds"_a = 5);
+        "state"_a, "candidates"_a, "rounds"_a = 5,
+        "Benchmark candidate worker counts on this input and return their median times.");
     m.def(
         "tune_threads",
         [](const PyDensity &r, std::vector<unsigned> candidates, unsigned rounds) {
             return read(r, [&](const Density &v) { return tune_threads(v, candidates, rounds); });
         },
-        "state"_a, "candidates"_a, "rounds"_a = 5);
+        "state"_a, "candidates"_a, "rounds"_a = 5,
+        "Benchmark candidate worker counts on this input and return their median times.");
 }
 } // namespace magicq::python

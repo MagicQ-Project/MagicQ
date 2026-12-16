@@ -64,24 +64,33 @@ void bind_networks(nb::module_ &m) {
                new (p) PyMPS(without_gil([&] { return MPS(std::move(sites)); }));
            },
            "tensors"_a, "Copy site tensors into a new MPS.")
-        .def_static("product", [](const std::string &bits) { return PyMPS(MPS::product(bits)); },
-                    "bits"_a, "Computational product state; the first character is site 0.")
+        .def_static(
+            "product", [](const std::string &bits) { return PyMPS(MPS::product(bits)); }, "bits"_a,
+            "Computational product state; the first character is site 0.")
         .def_static(
             "from_state",
             [](const PyState &psi, Truncation truncation) {
                 return read(psi, [&](const State &v) { return PyMPS(MPS::from_state(v, truncation)); });
             },
-            "psi"_a, "truncation"_a = Truncation{0, 0})
-        .def("qubits", [](const PyMPS &p) {
-            Reading<PyMPS> access(p); // the site count is the size of the vector apply() replaces
-            return p.value.qubits();
-        })
-        .def("tensors", [](const PyMPS &p) {
-            Reading<PyMPS> access(p);
-            return tensor_arrays(p.value.tensors());
-        }, "NumPy copies of the site tensors.")
-        .def("state", [](const PyMPS &p) { return read(p, [](const MPS &v) { return PyState(v.state()); }); },
-             "The dense state vector.")
+            "psi"_a, "truncation"_a = Truncation{0, 0}, "Factor a dense pure state into an open chain.")
+        .def(
+            "qubits",
+            [](const PyMPS &p) {
+                Reading<PyMPS> access(p); // the site count is the size of the vector apply() replaces
+                return p.value.qubits();
+            },
+            "Return the number of qubits.")
+        .def(
+            "tensors",
+            [](const PyMPS &p) {
+                Reading<PyMPS> access(p);
+                return tensor_arrays(p.value.tensors());
+            },
+            "NumPy copies of the site tensors.")
+        .def(
+            "state",
+            [](const PyMPS &p) { return read(p, [](const MPS &v) { return PyState(v.state()); }); },
+            "The dense state vector.")
         .def(
             "reduced",
             [](const PyMPS &p, const std::vector<unsigned> &keep) {
@@ -93,7 +102,7 @@ void bind_networks(nb::module_ &m) {
             [](const PyMPS &p, unsigned prefix) {
                 return read(p, [&](const MPS &v) { return v.schmidt_probabilities(prefix); });
             },
-            "prefix"_a)
+            "prefix"_a, "Return squared Schmidt coefficients across the chosen cut.")
         .def(
             "entanglement_entropy",
             [](const PyMPS &p, unsigned prefix) {
@@ -108,19 +117,21 @@ void bind_networks(nb::module_ &m) {
                 nb::gil_scoped_release unlocked;
                 return p.value.apply(circuit.value, truncation);
             },
-            "circuit"_a, "truncation"_a = Truncation{})
+            "circuit"_a, "truncation"_a = Truncation{},
+            "Apply a circuit in place and return bond truncation diagnostics.")
         .def(
             "sample_paulis",
             [](const PyMPS &p, std::size_t samples, std::uint64_t seed) {
                 return read(p, [&](const MPS &v) { return v.sample_paulis(samples, seed); });
             },
-            "samples"_a, "seed"_a)
+            "samples"_a, "seed"_a,
+            "Sample Pauli words with probabilities proportional to squared expectations.")
         .def(
             "sample_sre1",
             [](const PyMPS &p, std::size_t samples, std::uint64_t seed) {
                 return read(p, [&](const MPS &v) { return v.sample_sre1(samples, seed); });
             },
-            "samples"_a, "seed"_a)
+            "samples"_a, "seed"_a, "Estimate the order-one stabilizer entropy by Pauli sampling.")
         .def(
             "sample_sre2",
             [](const PyMPS &p, std::size_t samples, std::uint64_t seed) {
@@ -132,14 +143,15 @@ void bind_networks(nb::module_ &m) {
             [](const PyMPS &p, std::size_t samples, std::uint64_t seed) {
                 return read(p, [&](const MPS &v) { return v.bell_magic(samples, seed); });
             },
-            "samples"_a, "seed"_a)
+            "samples"_a, "seed"_a, "Estimate Bell magic by sampling the chain.")
         .def("__repr__", [](const PyMPS &p) {
             Reading<PyMPS> access(p);
             return "<magicq.MPS qubits=" + std::to_string(p.value.qubits()) + ">";
         });
     auto copy_mps = [](const PyMPS &p) { return read(p, [](const MPS &v) { return PyMPS(v); }); };
-    mps.def("copy", copy_mps).def("__copy__", copy_mps).def(
-        "__deepcopy__", [copy_mps](const PyMPS &p, nb::handle) { return copy_mps(p); }, "memo"_a);
+    mps.def("copy", copy_mps, "Return an independent copy of the tensors.")
+        .def("__copy__", copy_mps)
+        .def("__deepcopy__", [copy_mps](const PyMPS &p, nb::handle) { return copy_mps(p); }, "memo"_a);
 
     // ---- MPO ----------------------------------------------------------------------------------
     nb::class_<PyMPO> mpo(m, "MPO",
@@ -159,9 +171,12 @@ void bind_networks(nb::module_ &m) {
                 return PyMPO(without_gil([&] { return MPO::from_verified_tensors(std::move(sites)); }));
             },
             "tensors"_a, "Copy site tensors whose positivity the caller certifies.")
-        .def_static("pure", [](const PyMPS &psi) {
-            return read(psi, [](const MPS &v) { return PyMPO(MPO::pure(v)); });
-        }, "psi"_a)
+        .def_static(
+            "pure",
+            [](const PyMPS &psi) {
+                return read(psi, [](const MPS &v) { return PyMPO(MPO::pure(v)); });
+            },
+            "psi"_a, "Form the rank-one projector of a pure state.")
         .def_static(
             "mixture",
             [](const std::vector<double> &probabilities, nb::typed<nb::sequence, PyMPS> states) {
@@ -169,7 +184,7 @@ void bind_networks(nb::module_ &m) {
                 nb::gil_scoped_release unlocked;
                 return PyMPO(MPO::mixture(probabilities, copies));
             },
-            "probabilities"_a, "states"_a)
+            "probabilities"_a, "states"_a, "Construct a statistical mixture with the supplied weights.")
         .def_static(
             "product",
             [](nb::typed<nb::sequence, PyDensity> sites) {
@@ -181,39 +196,56 @@ void bind_networks(nb::module_ &m) {
         .def_static(
             "from_density",
             [](const PyDensity &rho, Truncation truncation) {
-                return read(rho, [&](const Density &v) { return PyMPO(MPO::from_density(v, truncation)); });
+                return read(rho,
+                            [&](const Density &v) { return PyMPO(MPO::from_density(v, truncation)); });
             },
-            "rho"_a, "truncation"_a = Truncation{0, 0})
-        .def("qubits", [](const PyMPO &p) {
-            Reading<PyMPO> access(p); // the site count is the size of the vector apply() replaces
-            return p.value.qubits();
-        })
-        .def("tensors", [](const PyMPO &p) {
-            Reading<PyMPO> access(p);
-            return tensor_arrays(p.value.tensors());
-        }, "NumPy copies of the site tensors.")
+            "rho"_a, "truncation"_a = Truncation{0, 0},
+            "Factor a dense density matrix into an open chain.")
+        .def(
+            "qubits",
+            [](const PyMPO &p) {
+                Reading<PyMPO> access(p); // the site count is the size of the vector apply() replaces
+                return p.value.qubits();
+            },
+            "Return the number of qubits.")
+        .def(
+            "tensors",
+            [](const PyMPO &p) {
+                Reading<PyMPO> access(p);
+                return tensor_arrays(p.value.tensors());
+            },
+            "NumPy copies of the site tensors.")
         .def(
             "reduced",
             [](const PyMPO &p, const std::vector<unsigned> &keep) {
                 return read(p, [&](const MPO &v) { return PyDensity(v.reduced(keep)); });
             },
             "keep"_a, "Dense reduced density matrix of the listed sites.")
-        .def("depolarize", [](PyMPO &p, unsigned site, double probability) {
-            write(p, [&](MPO &v) { v.depolarize(site, probability); });
-        }, "site"_a, "probability"_a)
-        .def("dephase", [](PyMPO &p, unsigned site, double probability) {
-            write(p, [&](MPO &v) { v.dephase(site, probability); });
-        }, "site"_a, "probability"_a)
-        .def("amplitude_damp", [](PyMPO &p, unsigned site, double probability) {
-            write(p, [&](MPO &v) { v.amplitude_damp(site, probability); });
-        }, "site"_a, "probability"_a)
+        .def(
+            "depolarize",
+            [](PyMPO &p, unsigned site, double probability) {
+                write(p, [&](MPO &v) { v.depolarize(site, probability); });
+            },
+            "site"_a, "probability"_a, "Apply a local depolarizing channel in place.")
+        .def(
+            "dephase",
+            [](PyMPO &p, unsigned site, double probability) {
+                write(p, [&](MPO &v) { v.dephase(site, probability); });
+            },
+            "site"_a, "probability"_a, "Apply local dephasing in the computational basis in place.")
+        .def(
+            "amplitude_damp",
+            [](PyMPO &p, unsigned site, double probability) {
+                write(p, [&](MPO &v) { v.amplitude_damp(site, probability); });
+            },
+            "site"_a, "probability"_a, "Apply the amplitude damping channel to one site in place.")
         .def(
             "apply_kraus",
             [](PyMPO &p, unsigned site, const std::vector<MatrixIn> &operators) {
                 auto ops = copy_operators(operators);
                 write(p, [&](MPO &v) { v.apply_kraus(site, ops); });
             },
-            "site"_a, "operators"_a)
+            "site"_a, "operators"_a, "Apply a list of local Kraus operators in place.")
         .def(
             "apply",
             [](PyMPO &p, const PyCircuit &circuit, Truncation truncation) {
@@ -222,7 +254,8 @@ void bind_networks(nb::module_ &m) {
                 nb::gil_scoped_release unlocked;
                 return p.value.apply(circuit.value, truncation);
             },
-            "circuit"_a, "truncation"_a = Truncation{0, 0})
+            "circuit"_a, "truncation"_a = Truncation{0, 0},
+            "Apply a circuit in place and return bond truncation diagnostics.")
         .def(
             "replica_moments",
             [](const PyMPO &p, std::size_t max_elements) {
@@ -247,16 +280,19 @@ void bind_networks(nb::module_ &m) {
         .def(
             "prefix_charge_asymmetry",
             [](const PyMPO &p, unsigned count, std::size_t max_elements) {
-                return read(p, [&](const MPO &v) { return v.prefix_charge_asymmetry(count, max_elements); });
+                return read(
+                    p, [&](const MPO &v) { return v.prefix_charge_asymmetry(count, max_elements); });
             },
-            "count"_a = 0, "max_elements"_a = replica_cap)
+            "count"_a = 0, "max_elements"_a = replica_cap,
+            "Compute charge asymmetry for successive left blocks.")
         .def("__repr__", [](const PyMPO &p) {
             Reading<PyMPO> access(p);
             return "<magicq.MPO qubits=" + std::to_string(p.value.qubits()) + ">";
         });
     auto copy_mpo = [](const PyMPO &p) { return read(p, [](const MPO &v) { return PyMPO(v); }); };
-    mpo.def("copy", copy_mpo).def("__copy__", copy_mpo).def(
-        "__deepcopy__", [copy_mpo](const PyMPO &p, nb::handle) { return copy_mpo(p); }, "memo"_a);
+    mpo.def("copy", copy_mpo, "Return an independent copy of the tensors.")
+        .def("__copy__", copy_mpo)
+        .def("__deepcopy__", [copy_mpo](const PyMPO &p, nb::handle) { return copy_mpo(p); }, "memo"_a);
 
     // ---- Hamiltonians and DMRG ----------------------------------------------------------------
     // OperatorMPO has no mutating method, so it needs no guard.
@@ -269,7 +305,8 @@ void bind_networks(nb::module_ &m) {
                 new (o) OperatorMPO(copy_tensors(tensors));
             },
             "tensors"_a)
-        .def_static("xxz", &OperatorMPO::xxz, "n"_a, "delta"_a = 1.0, "exchange"_a = 1.0)
+        .def_static("xxz", &OperatorMPO::xxz, "n"_a, "delta"_a = 1.0, "exchange"_a = 1.0,
+                    "Build a spin-chain XXZ Hamiltonian.")
         .def_static(
             "ising",
             [](unsigned sites, double field, double exchange, bool periodic,
@@ -291,37 +328,41 @@ void bind_networks(nb::module_ &m) {
                 return OperatorMPO::pauli_sum(list);
             },
             "terms"_a, "Terms as (coefficient, word) pairs, site 0 first in each word.")
-        .def("qubits", &OperatorMPO::qubits)
-        .def("tensors", [](const OperatorMPO &o) { return tensor_arrays(o.tensors()); })
+        .def("qubits", &OperatorMPO::qubits, "Return the number of qubits.")
+        .def(
+            "tensors", [](const OperatorMPO &o) { return tensor_arrays(o.tensors()); },
+            "Return copies of the local operator tensors.")
         .def(
             "expectation",
             [](const OperatorMPO &o, const PyMPS &psi) {
                 return read(psi, [&](const MPS &v) { return o.expectation(v); });
             },
-            "state"_a);
+            "state"_a, "Contract the operator with the supplied matrix product state.");
 
-    nb::class_<PyGroundState>(m, "GroundState")
+    nb::class_<PyGroundState>(m, "GroundState", "Optimized MPS and convergence history from DMRG.")
         .def_ro("state", &PyGroundState::state, nb::rv_policy::reference_internal,
                 "The ground-state MPS.")
-        .def_ro("sweep_energies", &PyGroundState::sweep_energies)
-        .def_ro("max_local_residual", &PyGroundState::max_local_residual)
-        .def_ro("last_discarded_weight_sum", &PyGroundState::last_discarded_weight_sum)
-        .def_ro("sweep_converged", &PyGroundState::sweep_converged);
+        .def_ro("sweep_energies", &PyGroundState::sweep_energies, "Energy history in sweep order.")
+        .def_ro("max_local_residual", &PyGroundState::max_local_residual,
+                "Maximum recorded local eigensolver residual.")
+        .def_ro("last_discarded_weight_sum", &PyGroundState::last_discarded_weight_sum,
+                "Sum of local discarded weights in the final sweep.")
+        .def_ro("sweep_converged", &PyGroundState::sweep_converged,
+                "Whether the sweep stopping criterion was met.");
     m.def(
         "dmrg",
         [](const OperatorMPO &hamiltonian, const PyMPS &initial, DmrgOptions options) {
             // `options` is a by-value snapshot taken while the GIL is held.
             GroundState g = read(initial, [&](const MPS &v) { return dmrg(hamiltonian, v, options); });
             return PyGroundState{PyMPS(std::move(g.state)), std::move(g.sweep_energies),
-                                 g.max_local_residual, g.last_discarded_weight_sum,
-                                 g.sweep_converged};
+                                 g.max_local_residual, g.last_discarded_weight_sum, g.sweep_converged};
         },
         "hamiltonian"_a, "initial"_a, "options"_a = DmrgOptions{},
         "Two-site DMRG ground state of a Hermitian operator MPO.");
 
     // ---- Real-time evolution ------------------------------------------------------------------
     const TdvpOptions tdvp_defaults;
-    nb::class_<TdvpOptions>(m, "TdvpOptions")
+    nb::class_<TdvpOptions>(m, "TdvpOptions", "Krylov and bond controls for two-site time evolution.")
         .def(
             "__init__",
             [](TdvpOptions *o, unsigned krylov_dimension, double tolerance, Truncation truncation) {
@@ -329,20 +370,23 @@ void bind_networks(nb::module_ &m) {
             },
             "krylov_dimension"_a = tdvp_defaults.krylov_dimension,
             "tolerance"_a = tdvp_defaults.tolerance, "truncation"_a = tdvp_defaults.truncation)
-        .def_rw("krylov_dimension", &TdvpOptions::krylov_dimension)
+        .def_rw("krylov_dimension", &TdvpOptions::krylov_dimension,
+                "Maximum size of the local Krylov subspace.")
         .def_rw("tolerance", &TdvpOptions::tolerance,
                 "Local Krylov error estimate per unit-norm exponential.")
-        .def_rw("truncation", &TdvpOptions::truncation);
+        .def_rw("truncation", &TdvpOptions::truncation,
+                "Bond dimension and discarded-weight controls.");
     nb::class_<PyTimeEvolution>(m, "TimeEvolution",
                                 "Result of tebd_xxz or tdvp. times and energies start at t = 0.")
-        .def_ro("state", &PyTimeEvolution::state, nb::rv_policy::reference_internal,
-                "The evolved MPS.")
-        .def_ro("times", &PyTimeEvolution::times)
+        .def_ro("state", &PyTimeEvolution::state, nb::rv_policy::reference_internal, "The evolved MPS.")
+        .def_ro("times", &PyTimeEvolution::times,
+                "Sample times corresponding to the recorded evolution.")
         .def_ro("energies", &PyTimeEvolution::energies,
                 "<H> after each step: a conservation diagnostic, not an error bound.")
         .def_ro("discarded_weight_sum", &PyTimeEvolution::discarded_weight_sum,
                 "Sum over local truncations, not a global error bound.")
-        .def_ro("largest_bond", &PyTimeEvolution::largest_bond);
+        .def_ro("largest_bond", &PyTimeEvolution::largest_bond,
+                "Largest bond dimension reported by the contraction or evolution.");
     m.def(
         "tebd_xxz",
         [](const PyMPS &initial, double dt, unsigned steps, double delta, double exchange,
@@ -359,9 +403,8 @@ void bind_networks(nb::module_ &m) {
         "tdvp",
         [](const OperatorMPO &hamiltonian, const PyMPS &initial, double dt, unsigned steps,
            TdvpOptions options) {
-            return wrap(read(initial, [&](const MPS &v) {
-                return tdvp(hamiltonian, v, dt, steps, options);
-            }));
+            return wrap(
+                read(initial, [&](const MPS &v) { return tdvp(hamiltonian, v, dt, steps, options); }));
         },
         "hamiltonian"_a, "initial"_a, "dt"_a, "steps"_a, "options"_a = TdvpOptions{},
         "Two-site projector-splitting TDVP, second order in dt, of a Hermitian operator MPO. "
@@ -369,10 +412,13 @@ void bind_networks(nb::module_ &m) {
 
     // ---- PEPS -----------------------------------------------------------------------------------
     // PEPS has no mutating method, so it needs no guard.
-    nb::class_<BoundaryEstimate>(m, "BoundaryEstimate")
-        .def_ro("value", &BoundaryEstimate::value)
-        .def_ro("discarded_weight_sum", &BoundaryEstimate::discarded_weight_sum)
-        .def_ro("largest_bond", &BoundaryEstimate::largest_bond);
+    nb::class_<BoundaryEstimate>(m, "BoundaryEstimate",
+                                 "Compressed PEPS boundary result and truncation diagnostics.")
+        .def_ro("value", &BoundaryEstimate::value, "Estimate obtained from the compressed boundary.")
+        .def_ro("discarded_weight_sum", &BoundaryEstimate::discarded_weight_sum,
+                "Sum of local discarded weights, which need not bound the observable error.")
+        .def_ro("largest_bond", &BoundaryEstimate::largest_bond,
+                "Largest bond dimension reported by the contraction or evolution.");
     nb::class_<PEPS>(m, "PEPS",
                      "Finite open-boundary qubit PEPS on a rows x cols grid with exact boundary "
                      "contraction for small grids. Site (r, c) is index r * cols + c. Tensors "
@@ -393,9 +439,9 @@ void bind_networks(nb::module_ &m) {
             "rows"_a, "cols"_a, "tensors"_a, "Copy row-major site tensors into a new PEPS.")
         .def_static("product", &PEPS::product, "rows"_a, "cols"_a, "bits"_a,
                     "Computational product state; character r * cols + c is site (r, c).")
-        .def("rows", &PEPS::rows)
-        .def("cols", &PEPS::cols)
-        .def("qubits", &PEPS::qubits)
+        .def("rows", &PEPS::rows, "Number of lattice rows.")
+        .def("cols", &PEPS::cols, "Number of lattice columns.")
+        .def("qubits", &PEPS::qubits, "Return the number of qubits.")
         .def(
             "tensors",
             [](const PEPS &p) {
@@ -414,8 +460,8 @@ void bind_networks(nb::module_ &m) {
             },
             "keep"_a, "max_elements"_a = PEPS::default_workspace,
             "Exact density of one to four sites in the given order. The first site is the low bit.")
-        .def("boundary_u1", &PEPS::boundary_u1, "word"_a, "down"_a, "right"_a,
-             "max_entries"_a = 100000, nb::call_guard<nb::gil_scoped_release>(),
+        .def("boundary_u1", &PEPS::boundary_u1, "word"_a, "down"_a, "right"_a, "max_entries"_a = 100000,
+             nb::call_guard<nb::gil_scoped_release>(),
              "Exact sparse I/Z contraction. Supply integer charges for each outgoing leg.")
         .def("boundary_pauli", &PEPS::boundary_pauli, "word"_a, "max_bond"_a, "cutoff"_a = 1e-12,
              "max_elements"_a = PEPS::default_workspace, nb::call_guard<nb::gil_scoped_release>(),
@@ -426,7 +472,8 @@ void bind_networks(nb::module_ &m) {
         .def("amplitude", &PEPS::amplitude, "bits"_a, "max_elements"_a = PEPS::default_workspace,
              nb::call_guard<nb::gil_scoped_release>(), "Unnormalized amplitude <bits|psi>.")
         .def("norm_squared", &PEPS::norm_squared, "max_elements"_a = PEPS::default_workspace,
-             nb::call_guard<nb::gil_scoped_release>())
+             nb::call_guard<nb::gil_scoped_release>(),
+             "Contract the squared norm within the workspace limit.")
         .def(
             "expectation",
             [](const PEPS &p, const std::vector<unsigned> &sites,
