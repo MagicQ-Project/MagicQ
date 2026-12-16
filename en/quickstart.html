@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Tutorials" href="tutorials/index.html"><link rel="prev" title="Installation" href="install.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Quickstart - MagicQ 0.1.1</title>
+        <title>Quickstart - MagicQ 0.2.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.1.1</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">MagicQ 0.1.1</span>
+  <span class="sidebar-brand-text">MagicQ 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -557,7 +557,7 @@ strided view: TypeError
 </section>
 <section id="chain-dynamics">
 <h2>Chain dynamics<a class="headerlink" href="#chain-dynamics" title="Link to this heading">¶</a></h2>
-<p>Use a source build of this preview. Both methods start from the same Néel state. Compare the central pair at fixed final time while halving the step and doubling the step count. Increase the bond cap separately. Energy conservation alone cannot establish accuracy.</p>
+<p>These examples require MagicQ 0.2.0 or later. Both methods start from the same Néel state. Compare the central pair at fixed final time while halving the step and doubling the step count. Increase the bond cap separately. Energy conservation alone cannot establish accuracy.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
 
 <span class="n">psi</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">MPS</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="s2">"01"</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span>
@@ -691,7 +691,7 @@ post-gate Z changes by about 0.00013.</p>
 </section>
 <section id="a-qubit-and-a-qutrit">
 <h2>A qubit and a qutrit<a class="headerlink" href="#a-qubit-and-a-qutrit" title="Link to this heading">¶</a></h2>
-<p>Build from source for this example. The shared bond can retain two Schmidt values. The middle qutrit level stays empty, so the expected populations are 0.5, 0 and 0.5. For a general cell, inspect the smallest eigenvalue and repeat with a larger chi. The returned density matrix is Hermitian with unit trace. Negative eigenvalues are not clipped.</p>
+<p>Use MagicQ 0.2.0 or later. The shared bond can retain two Schmidt values. The middle qutrit level stays empty, so the expected populations are 0.5, 0 and 0.5. For a general cell, inspect the smallest eigenvalue and repeat with a larger chi. The returned density matrix is Hermitian with unit trace. Negative eigenvalues are not clipped.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
@@ -802,7 +802,7 @@ results, with quick seeded runs and the full settings.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=48654df3"></script>
+</div><script src="../_static/documentation_options.js?v=1be0d999"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

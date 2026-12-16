@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="教程" href="tutorials/index.html"><link rel="prev" title="安装" href="install.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>快速入门 - MagicQ 0.1.1</title>
+        <title>快速入门 - MagicQ 0.2.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.1.1</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">MagicQ 0.1.1</span>
+  <span class="sidebar-brand-text">MagicQ 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -544,7 +544,7 @@ strided view: TypeError
 </section>
 <section id="id4">
 <h2>自旋链演化<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>请从当前开发版源码安装。两种算法都从同一个 Néel 态出发。将步长减半、步数翻倍，在相同终点比较中心两格的见证量。再单独增大键维上限检查收敛。仅凭能量守恒无法判断结果是否准确。</p>
+<p>以下示例需要 MagicQ 0.2.0 或更高版本。两种算法都从同一个 Néel 态出发。将步长减半、步数翻倍，在相同终点比较中心两格的见证量。再单独增大键维上限检查收敛。仅凭能量守恒无法判断结果是否准确。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
 
 <span class="n">psi</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">MPS</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="s2">"01"</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span>
@@ -664,7 +664,7 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
 </section>
 <section id="id8">
 <h2>不同局域维数的晶胞<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
-<p>此示例需要从源码安装。共享键能容纳两个施密特值。三能级粒子的中间能级始终为空，预期布居依次为 0.5、0、0.5。对于一般晶胞，请检查最小本征值，并增大环境维数复算。返回的密度矩阵已厄米化且迹为一，负本征值原样保留。</p>
+<p>此示例需要 MagicQ 0.2.0 或更高版本。共享键能容纳两个施密特值。三能级粒子的中间能级始终为空，预期布居依次为 0.5、0、0.5。对于一般晶胞，请检查最小本征值，并增大环境维数复算。返回的密度矩阵已厄米化且迹为一，负本征值原样保留。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
@@ -773,7 +773,7 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=48654df3"></script>
+</div><script src="../_static/documentation_options.js?v=1be0d999"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
