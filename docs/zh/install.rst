@@ -6,7 +6,7 @@ MagicQ 运行于 CPU。持续集成在 Linux（GCC 与 Clang）和 macOS（Apple
 Windows 上构建并测试 Python 模块。C++ 构建需要 C++17 编译器和 CMake 3.15 或更高版本；
 Eigen 5.0.1 已随源码附在 ``third_party/eigen`` 中，因此 C++ 构建没有其他依赖，可以离线完成。
 
-当前版本是 MagicQ 0.1.1（标签 ``v0.1.1``，发布于 2026-12-10）。MagicQ 0.1.0（标签 ``v0.1.0``，发布于
+当前版本是 MagicQ 0.2.0（标签 ``v0.2.0``，发布于 2026-12-16）。MagicQ 0.1.0（标签 ``v0.1.0``，发布于
 2026-12-08）是首个在 `PyPI <https://pypi.org/project/magicq/>`_ 上发布的版本，也是首个包含 Python
 模块的版本。较早的 ``v0`` 标签只包含 C++ 库。
 
@@ -18,7 +18,7 @@ Python 包
    python -m pip install magicq
    python -c "import magicq; print(magicq.__version__)"
 
-0.1.1 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：
+0.2.0 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：
 
 * glibc 2.17 或更高版本的 Linux x86-64 与 aarch64（manylinux2014）；
 * musl 1.2 或更高版本的 Linux x86-64 与 aarch64，例如 Alpine（musllinux_1_2）；

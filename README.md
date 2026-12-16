@@ -27,7 +27,7 @@ MagicQ measures nonstabilizerness in pure and mixed many-body states. Start with
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/python/examples/noisy_magic.ipynb)
 
 ```bash
-python -m pip install magicq
+python -m pip install --upgrade magicq
 ```
 
 ```python
@@ -56,11 +56,11 @@ The witness has gone negative, yet the noisy qubit still has magic. Robustness a
 |---|---|---|
 | Does noise erase magic? | [Mixed-state witnesses and robustness](python/examples/noisy_t_state.py) | PyPI |
 | How much magic is in a ground state? | [Ising chain](python/examples/ising_chain.py) | PyPI |
-| How does a subsystem evolve? | [TEBD and TDVP](python/examples/tensor_dynamics.py) | Source |
-| Can I stay in one charge sector? | [U(1) DMRG and TDVP](python/examples/sector_cell.py) | Source |
-| Can I simulate a finite grid? | [PEPS dynamics](python/examples/charge_grid.py) | Source |
-| How do I measure an infinite lattice? | [Complex multi-site CTMRG](python/examples/infinite.py) | Source |
-| Can neighbouring sites have different dimensions? | [Qubit–qutrit Full Update](python/examples/qudit.py) | Source |
+| How does a subsystem evolve? | [TEBD and TDVP](python/examples/tensor_dynamics.py) | PyPI ≥ 0.2.0 |
+| Can I stay in one charge sector? | [U(1) DMRG and TDVP](python/examples/sector_cell.py) | PyPI ≥ 0.2.0 |
+| Can I simulate a finite grid? | [PEPS dynamics](python/examples/charge_grid.py) | PyPI ≥ 0.2.0 |
+| How do I measure an infinite lattice? | [Complex multi-site CTMRG](python/examples/infinite.py) | PyPI ≥ 0.2.0 |
+| Can neighbouring sites have different dimensions? | [Qubit–qutrit Full Update](python/examples/qudit.py) | PyPI ≥ 0.2.0 |
 
 **Dense calculations.** The XOR–FWHT kernel pairs Hermitian entries and streams Pauli moments. You can compute a fourth moment without storing the full Pauli spectrum. The exact calculation still grows exponentially with qubit count. Reuse a validated `Density` for repeated measurements.
 
@@ -68,10 +68,10 @@ The witness has gone negative, yet the noisy qubit still has magic. Robustness a
 
 ## Build from source
 
-The [PyPI release](https://pypi.org/project/magicq/) and the development branch have different feature sets. To use the source examples, run these commands in a fresh environment with a C++17 compiler.
+[MagicQ 0.2.0](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.2.0) includes all the examples above. To build the same version locally, use a fresh environment with a C++17 compiler.
 
 ```bash
-git clone https://github.com/MagicQ-Project/MagicQ.git
+git clone --branch v0.2.0 https://github.com/MagicQ-Project/MagicQ.git
 cd MagicQ
 python -m pip install .
 python python/examples/qudit.py

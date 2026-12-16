@@ -121,7 +121,7 @@ Inputs: copied or borrowed
 Chain dynamics
 ------------------
 
-Use a source build of this preview. Both methods start from the same Néel state. Compare the central pair at fixed final time while halving the step and doubling the step count. Increase the bond cap separately. Energy conservation alone cannot establish accuracy.
+These examples require MagicQ 0.2.0 or later. Both methods start from the same Néel state. Compare the central pair at fixed final time while halving the step and doubling the step count. Increase the bond cap separately. Energy conservation alone cannot establish accuracy.
 
 .. code-block:: python
 
@@ -268,7 +268,7 @@ post-gate Z changes by about 0.00013.
 A qubit and a qutrit
 --------------------------------
 
-Build from source for this example. The shared bond can retain two Schmidt values. The middle qutrit level stays empty, so the expected populations are 0.5, 0 and 0.5. For a general cell, inspect the smallest eigenvalue and repeat with a larger chi. The returned density matrix is Hermitian with unit trace. Negative eigenvalues are not clipped.
+Use MagicQ 0.2.0 or later. The shared bond can retain two Schmidt values. The middle qutrit level stays empty, so the expected populations are 0.5, 0 and 0.5. For a general cell, inspect the smallest eigenvalue and repeat with a larger chi. The returned density matrix is Hermitian with unit trace. Negative eigenvalues are not clipped.
 
 .. literalinclude:: ../../python/examples/qudit.py
    :language: python

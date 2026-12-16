@@ -4,8 +4,8 @@
 // below for project(VERSION) and the package version file, pyproject.toml reads them
 // for the wheel metadata, and the Python module reports MAGICQ_VERSION_STRING.
 #define MAGICQ_VERSION_MAJOR 0
-#define MAGICQ_VERSION_MINOR 1
-#define MAGICQ_VERSION_PATCH 1
+#define MAGICQ_VERSION_MINOR 2
+#define MAGICQ_VERSION_PATCH 0
 
 #define MAGICQ_VERSION_STRINGIFY_(value) #value
 #define MAGICQ_VERSION_STRINGIFY(value) MAGICQ_VERSION_STRINGIFY_(value)

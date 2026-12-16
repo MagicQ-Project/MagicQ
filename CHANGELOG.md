@@ -7,8 +7,11 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Added
 
+- A noisy-state notebook, bilingual tensor examples and built-in Python help for every public name.
 - Mixed local dimensions in periodic cells, one-site CTM density matrices and complex two-site gates via `full_update_gate`. See the [qubit–qutrit example](python/examples/qudit.py).
 
 - Directional CTMRG for complex periodic cells, shared cell measurements and CTM-based Full Update with independent environment and local fit diagnostics.
@@ -182,7 +185,8 @@ First public release, published as the
   consumer.
 - MIT license and `CITATION.cff`.
 
-[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0...v0.1.0
 [v0]: https://github.com/MagicQ-Project/MagicQ/releases/tag/v0
