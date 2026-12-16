@@ -53,7 +53,11 @@
       </figure>
     </section>
     <section class="mq-showcase">
-      <div class="mq-label">Research examples <a href="{{ pathto('en/gallery') }}">All five notebooks →</a></div>
+      <div class="mq-label">Research examples <a href="{{ pathto('en/gallery') }}">Notebook gallery →</a></div>
+      <a href="{{ pathto('_static/haar.html', 1) }}" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.5rem;padding:1.1rem 1.35rem;margin:0 0 1.7rem;background:var(--tint);border-radius:.75rem">
+        <span><strong>Magic spreading in random circuits</strong><br><span style="color:var(--secondary);font-weight:400">Follow the growth of magic in up to 1,024 qubits over 20 layers.</span></span>
+        <span>Explore Fig. 2 →</span>
+      </a>
       <div class="mq-studies">
         {% for plot, name, caption in [
             ('mpemba', 'Magic Mpemba effect', 'See two relaxation curves reverse order.'),
