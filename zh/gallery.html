@@ -5,42 +5,36 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="教程" href="tutorials/index.html"><link rel="prev" title="Python 自旋链计算" href="frontend.html">
         <link rel="canonical" href="https://magicq-project.github.io/MagicQ/zh/gallery.html">
-        <link rel="prefetch" href="../_static/magicq.svg" as="image">
+        <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>研究案例 - MagicQ 0.7.0</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=0e0caaed" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
     
     
 
 
 <style>
   body {
-    --color-code-background: #f8f8f8;
-  --color-code-foreground: black;
-  --color-brand-primary: #244b98;
-  --color-brand-content: #2553a5;
+    --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
   
   }
   @media not print {
     body[data-theme="dark"] {
-      --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  --color-brand-primary: #a7b9ff;
-  --color-brand-content: #a7c1ff;
+      --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
-        --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  --color-brand-primary: #a7b9ff;
-  --color-brand-content: #a7c1ff;
+        --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
   
       }
     }
@@ -200,7 +194,7 @@
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
-    <img class="sidebar-logo only-light" src="../_static/magicq.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-light" src="../_static/magicq-dark.svg" alt="Light Logo"/>
     <img class="sidebar-logo only-dark" src="../_static/magicq-dark.svg" alt="Dark Logo"/>
   </div>
   
@@ -217,7 +211,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../en/install.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../en/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../en/frontend.html">Spin chains in Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../en/gallery.html">Notebook gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../en/gallery.html">Research gallery</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../en/tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../en/tutorials/first.html">First calculation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../en/tutorials/states.html">State vectors and bit order</a></li>
@@ -345,51 +339,533 @@
         <article role="main" id="furo-main-content">
           <section id="id1">
 <h1>研究案例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
-<p>在 Colab 中打开任一案例，按顺序运行各单元。五个案例都能在 CPU 上完成，
-最后一个案例需要 PyTorch。先与图中的结果核对，再改变物理参数。</p>
+<p>六个案例都可以在 Colab 中用 CPU 运行。先按默认参数运行，再改变噪声、横场或线路深度，观察曲线的变化。最后一个案例使用 PyTorch。</p>
 <section id="zh-noise">
-<span id="id2"></span><h2>噪声下的魔性<a class="headerlink" href="#zh-noise" title="Link to this heading">¶</a></h2>
-<p>给 T 态加入退极化噪声，比较对数鲁棒性与二阶见证量。当噪声强度介于约 0.157 和 0.293 之间时，见证量不再给出肯定结论，鲁棒性却仍能检出魔性。</p>
+<span id="id2"></span><h2>退极化噪声下的魔性<a class="headerlink" href="#zh-noise" title="Link to this heading">¶</a></h2>
+<p>逐步增加 T 态的退极化噪声，对比精确的对数鲁棒性与二阶魔性见证量。噪声达到 20% 时，见证量已降至零以下，对数鲁棒性仍能检出魔性。</p>
 <div class="mq-pair docutils container">
-<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb">在 Colab 中运行</a> · <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb">查看笔记本</a></p>
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb">查看笔记本</a></p>
 </div>
-<a class="mq-gallery reference internal image-reference" href="../_images/noise.png"><img alt="噪声下的魔性" class="mq-gallery" src="../_images/noise.png" style="width: 100%;" />
+<a class="mq-gallery reference internal image-reference" href="../_images/noise.svg"><img alt="退极化噪声下的魔性" class="mq-gallery" src="../_images/noise.svg" style="width: 100%;" />
 </a>
 </section>
 <section id="zh-mpemba">
-<span id="id3"></span><h2>魔性姆潘巴效应<a class="headerlink" href="#zh-mpemba" title="Link to this heading">¶</a></h2>
-<p>对六个局域自旋取 96 组无序实现并求平均。初始魔性很小的态在演化中超过了起初魔性更大的态。将弛豫曲线与 <a class="reference external" href="https://arxiv.org/abs/2610.08769">原文图 1(c)</a> 做定性比较。</p>
+<span id="id3"></span><h2>无序自旋链中的魔性姆潘巴效应<a class="headerlink" href="#zh-mpemba" title="Link to this heading">¶</a></h2>
+<p>对六自旋体系的 96 组无序样本取平均，追踪不同初态的魔性变化。改变初态倾角，观察初始魔性较低的态如何在弛豫中反超，并与 <a class="reference external" href="https://arxiv.org/abs/2610.08769">原文</a> 的交叉行为做定性比较。</p>
 <div class="mq-pair docutils container">
-<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb">在 Colab 中运行</a> · <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb">查看笔记本</a></p>
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb">查看笔记本</a></p>
 </div>
-<a class="mq-gallery reference internal image-reference" href="../_images/mpemba.png"><img alt="魔性姆潘巴效应" class="mq-gallery" src="../_images/mpemba.png" style="width: 100%;" />
+<a class="mq-gallery reference internal image-reference" href="../_images/mpemba.svg"><img alt="无序自旋链中的魔性姆潘巴效应" class="mq-gallery" src="../_images/mpemba.svg" style="width: 100%;" />
 </a>
 </section>
 <section id="zh-criticality">
-<span id="id4"></span><h2>有限伊辛链<a class="headerlink" href="#zh-criticality" title="Link to this heading">¶</a></h2>
-<p>研究 6、8、10 个自旋的开放边界伊辛链。先用自由费米子解核对 DMRG 能量，再观察稳定子 Rényi 熵密度峰值随链长的变化。</p>
+<span id="id4"></span><h2>伊辛临界区的魔性密度峰<a class="headerlink" href="#zh-criticality" title="Link to this heading">¶</a></h2>
+<p>求解含 6、8、10 个自旋的开边界伊辛链，将 DMRG 基态能与自由费米子解析解逐点核对。扫描横场穿过临界区，观察稳定子 Rényi 熵密度峰随链长的变化。</p>
 <div class="mq-pair docutils container">
-<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb">在 Colab 中运行</a> · <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb">查看笔记本</a></p>
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb">查看笔记本</a></p>
 </div>
-<a class="mq-gallery reference internal image-reference" href="../_images/criticality.png"><img alt="有限伊辛链" class="mq-gallery" src="../_images/criticality.png" style="width: 100%;" />
+<a class="mq-gallery reference internal image-reference" href="../_images/criticality.svg"><img alt="伊辛临界区的魔性密度峰" class="mq-gallery" src="../_images/criticality.svg" style="width: 100%;" />
 </a>
 </section>
-<section id="zh-spreading">
-<span id="id5"></span><h2>魔性传播<a class="headerlink" href="#zh-spreading" title="Link to this heading">¶</a></h2>
-<p>旋转 XX 链的中心自旋，跟踪单格点鲁棒性的时空变化。用真空和单激发子空间内的精确解检验 TEBD 和 TDVP。</p>
+<section id="xx">
+<span id="zh-spreading"></span><h2>XX 链中的局域魔性传播<a class="headerlink" href="#xx" title="Link to this heading">¶</a></h2>
+<p>对 XX 链的中心自旋施加局域旋转，观察单格点魔性鲁棒性向两侧传播的光锥结构。用真空和单激发子空间中的精确解核对 TEBD 与 TDVP 的演化轨迹。</p>
 <div class="mq-pair docutils container">
-<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb">在 Colab 中运行</a> · <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb">查看笔记本</a></p>
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb">查看笔记本</a></p>
 </div>
-<a class="mq-gallery reference internal image-reference" href="../_images/spreading.png"><img alt="魔性传播" class="mq-gallery" src="../_images/spreading.png" style="width: 100%;" />
+<a class="mq-gallery reference internal image-reference" href="../_images/spreading.svg"><img alt="XX 链中的局域魔性传播" class="mq-gallery" src="../_images/spreading.svg" style="width: 100%;" />
 </a>
+</section>
+<section id="zh-haar">
+<span id="id5"></span><h2>随机量子线路中的魔性传播<a class="headerlink" href="#zh-haar" title="Link to this heading">¶</a></h2>
+<p>从全零态出发，逐层对相邻比特施加 Haar 随机双比特门，跟踪二阶稳定子 Rényi 熵如何趋近 Haar 参考值。将差距除以比特数后，不同长链的曲线近乎重合，呈指数衰减。张量网络计算覆盖至 1024 个量子比特。</p>
+<div class="mq-pair docutils container">
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb">查看笔记本</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.md">计算方法</a>  <a class="reference external" href="https://doi.org/10.1038/s41467-025-57704-x">原文</a></p>
+</div>
+<div class="mq-interactive"><noscript><img src="../_static/gallery/haar.svg" alt="ΔM₂ vs. t"></noscript></div>
+<template>
+<style>
+:host { display:block; container-type:inline-size; margin:1.3rem 0 2rem; color-scheme:dark;
+ --ink:#e6edf3; --secondary:#a7b2c1; --teal:#38bdf8; --ed:#ffbd66; --curve:#38bdf8;
+ --card:#000; --line:#26313c; --tint:#0b1016; color:var(--ink); font-size:15px; line-height:1.55 }
+* {box-sizing:border-box}
+#study[lang=zh] [lang=en],#study[lang=en] [lang=zh]{display:none}
+.controls,.legend,.probe,.probe label{display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap}
+.controls {justify-content:space-between;margin:0 0 1.1rem;font-size:.93em}
+label,select,input,summary,a {cursor:pointer}
+select {background:var(--tint);border:1px solid #354451;border-radius:7px;padding:.35rem .5rem;color:inherit;font:inherit}
+input {vertical-align:middle;accent-color:var(--teal);margin:0 .3rem 0 0}
+#ed {accent-color:var(--ed)}
+a {color:var(--teal);text-underline-offset:4px}
+a:hover {color:white}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.plots,.details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45rem}
+figure,section {min-width:0;margin:0}
+h2 {font-size:.97rem;font-weight:580;margin:0 0 .5rem}
+svg {display:block;width:100%;overflow:visible;font-size:12px;touch-action:pan-y}
+svg text{fill:var(--secondary);font-family:inherit;font-variant-numeric:tabular-nums}
+svg .axis{stroke:var(--line);stroke-width:1}
+svg .guide{stroke:var(--secondary);stroke-dasharray:3 5;opacity:.65}
+svg .curve{fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+svg .dot{fill:var(--card);stroke:var(--ed);stroke-width:1.4}
+#a,#b {cursor:crosshair}
+.probe {margin:1.2rem 0 .6rem;border:1px solid var(--line);border-radius:9px;padding:.85rem 1rem;background:var(--tint);justify-content:space-between;font-variant-numeric:tabular-nums;font-size:14px}
+#value {white-space:pre-wrap;word-break:normal;color:var(--ink)}
+#layer {color:var(--teal);min-width:1.3em}
+p {color:#b5c1cd;margin:.65rem 0 1rem}
+.note{font-size:.9em}
+details{border-top:1px solid var(--line);padding-block:.8rem}
+details[open]>summary {margin-bottom:1.2rem}
+summary {font-weight:560}
+summary::marker {color:var(--teal)}
+.details {margin-top:1rem}
+.scroll {overflow:auto;max-height:23rem}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:.38rem .55rem;border-bottom:1px solid var(--line)}
+th{background:var(--tint);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+code{font-size:.9em;overflow-wrap:anywhere}
+@container(max-width:570px){
+ .plots,.details{grid-template-columns:100%}
+ .controls,.legend,.probe {gap:.65rem .85rem}
+ .probe label{width:100%} #depth{flex:1;min-width:0}
+}
+</style>
+<div id="study">
+<div class="controls">
+<div class="legend">
+<label style="color:var(--teal)"><input id="tn" type="checkbox" checked>━ <span lang="en">Tensor network</span><span lang="zh">张量网络</span></label>
+<label style="color:var(--ed)"><input id="ed" type="checkbox" checked>○ <span lang="en">State vector</span><span lang="zh">态矢量</span></label>
+<label><input id="limit" type="checkbox" checked>┄ Haar</label>
+</div>
+<label><span lang="en">Chain</span><span lang="zh">链长</span> <select id="size"><option value="0">All sizes</option></select></label>
+<a id="download" download="magicq-spreading.csv"><span lang="en">Download CSV</span><span lang="zh">下载 CSV</span></a>
+</div>
+<div class="plots">
+<figure><h2><span lang="en">Entropy growth</span><span lang="zh">熵的增长</span> &nbsp; M₂</h2><svg id="a" role="img" aria-label="M2"></svg></figure>
+<figure><h2><span lang="en">Gap to Haar</span><span lang="zh">与 Haar 值的差距</span> &nbsp; ΔM₂</h2><svg id="b" role="img" aria-label="Delta M2"></svg></figure>
+</div>
+<div class="probe">
+<label><span lang="en">Layer</span><span lang="zh">层数</span> <input id="depth" type="range" min="1" max="20" value="20"><output for="depth" id="layer"></output></label>
+<output id="value" aria-live="polite"></output>
+</div>
+<p class="note" lang="en">Select a chain to inspect both averages at the same size. Circles are circuit averages through N = 16. For N ≥ 20 only tensor-network data are available. The table below includes standard errors.</p>
+<p class="note" lang="zh">选择链长可对照同一尺寸下的两种平均。圆点代表独立线路的平均值，最大为 N = 16。N ≥ 20 时只有张量网络结果。下表给出采样标准误。</p>
+<details id="scaling"><summary><span lang="en">Scaling and computation</span><span lang="zh">标度与计算方法</span></summary>
+<div class="plots">
+<figure><h2><span lang="en">Gap per qubit</span><span lang="zh">每个量子比特的差距</span> &nbsp; ΔM₂ / N</h2><svg id="c" role="img" aria-label="Delta M2 per qubit"></svg></figure>
+<section>
+<h2><span lang="en">One decay rate across four sizes</span><span lang="zh">四个尺寸下的共同衰减率</span></h2>
+<div lang="en"><p>Dividing the gap by the number of qubits brings the curves for N = 128, 256, 512 and 1,024 together. A straight line on this logarithmic scale indicates exponential decay.</p>
+<p>The dashed line fits ln(ΔM₂/N) over layers 8–18. All 44 points have equal weight. We find <strong>α = 0.4335</strong>, close to the paper’s 0.43(3). Changing the window to 6–16 or 10–20 gives 0.4197 or 0.4407.</p></div>
+<div lang="zh"><p>把差距除以量子比特数后，N = 128、256、512 和 1024 的曲线近乎重合。纵轴取对数后，曲线接近直线，说明差距近似指数衰减。</p>
+<p>虚线为第 8 至 18 层内 ln(ΔM₂/N) 的线性拟合。44 个点等权，得到 <strong>α = 0.4335</strong>，与原文的 0.43(3) 相符。改用第 6 至 16 层或第 10 至 20 层，分别得到 0.4197 和 0.4407。</p></div>
+</section>
+</div>
+<div class="details">
+<section>
+<h2><span lang="en">Two averages of one moment</span><span lang="zh">同一四阶矩的两种平均</span></h2>
+<div lang="en"><p>Every qubit starts in |0⟩. Apply independent Haar U(4) gates on pairs (1, 2), (3, 4), … and shift by one site on the next layer. The ends stay open. One step is one layer.</p>
+<p>For each circuit compute ζ = 2<sup>−N</sup> Σ<sub>P</sub> |⟨P⟩|⁴ over all Pauli strings. Circles show the quenched mean E[−ln ζ]. Lines show the annealed result −ln E[ζ]. Their difference comes from the order of averaging. We subtract each from ln[(2<sup>N</sup> + 3)/4] to get ΔM₂.</p></div>
+<div lang="zh"><p>所有量子比特都从 |0⟩ 出发。第一层对 (1, 2)、(3, 4) 等相邻格点施加独立的 Haar 随机 U(4) 门，下一层向右平移一个格点，交替进行。边界开放，一步计一层。</p>
+<p>对所有 Pauli 串求和得到 ζ = 2<sup>−N</sup> Σ<sub>P</sub> |⟨P⟩|⁴。圆点先取对数再平均，给出淬火平均 E[−ln ζ]。实线先平均再取对数，给出退火平均 −ln E[ζ]。用 ln[(2<sup>N</sup> + 3)/4] 减去各自的结果得到 ΔM₂。</p></div>
+</section>
+<section>
+<h2><span lang="en">Paired XOR–FWHT</span><span lang="zh">配对 XOR–FWHT</span></h2>
+<div lang="en"><p>MagicQ’s C++ <code>fourth_moment</code> groups Pauli strings by bit flips. A paired XOR–FWHT evaluates a whole group together. At N = 8 a single thread took <strong>0.110 ms</strong> for the moment, compared with 40.53 ms for a direct C++ parity sum on the same states.</p>
+<p>For larger chains we integrate the gates analytically. The example uses MagicQ’s local operators and a four-replica NumPy/SciPy contraction. A 14-dimensional basis, 16 symmetry sectors and reuse of identical tensors make the 1,024-site calculation practical.</p></div>
+<div lang="zh"><p>MagicQ 的 C++ 函数 <code>fourth_moment</code> 按比特翻转模式给 Pauli 串分组，再通过配对 XOR–FWHT 一次计算一整组。N = 8 时，单线程计算四阶矩耗时 <strong>0.110 毫秒</strong>，同一批态用 C++ 直接求和耗时 40.53 毫秒。</p>
+<p>大系统先解析地对随机门做平均。示例从 MagicQ 提取局域算符，再用 NumPy 和 SciPy 做四副本张量收缩。把局域基压缩到 14 维、按 16 个对称扇区分块并复用相同张量，使 1024 格点的计算可行。</p></div>
+</section>
+</div>
+</details>
+<details><summary><span lang="en">Numerical checks and limits</span><span lang="zh">数值核验与局限</span></summary>
+<div lang="en">
+<p>We recomputed the curves independently. Across 190 tensor markers read from the gap curves in the journal PDF, the median absolute relative difference is 0.24%. The largest is 10.7% at N = 20, t = 20, an absolute difference of 0.00027. For N = 1,024 at t = 20 we obtain 0.23344 against approximately 0.25195 read from the figure. This 7.35% gap remains unresolved. For the entropy the median absolute difference over 95 tensor markers is 0.00064. We compared each panel separately, since their N = 64 markers at layers 2 and 3 give inconsistent gaps.</p>
+<p>At N = 8 and 10 we use the untruncated permutation transfer. Truncation can change the sign of a very small gap at late times. Larger sizes use a nominal bond dimension of 300, reaching 305 when keeping degenerate values together. At N = 1,024 and t = 20, χ = 192 gives 0.23351 and a separate rotated contraction at χ = 320 gives 0.23343. These checks measure sensitivity to truncation without establishing a rigorous error bound.</p>
+<p id="samplesEn"></p>
+<p>Timings are medians of 15 pairs on an Apple M4 under varying load. Each of three runs included a warm-up and five measured pairs per size. They exclude state preparation and cover only the fourth moment. The largest absolute discrepancy across all 45 pairs is below 4 × 10⁻¹⁶.</p></div>
+<div lang="zh">
+<p>所有曲线都由独立计算得到。对照从期刊 PDF 熵差曲线中读出的 190 个张量网络标记点，相对偏差绝对值的中位数为 0.24%。最大值为 10.7%，出现在 N = 20、t = 20，绝对差为 0.00027。N = 1024、t = 20 时，本次计算为 0.23344，图中约为 0.25195，仍有 7.35% 的偏差，原因尚未确定。熵增长曲线的 95 个张量网络点，绝对偏差中位数为 0.00064。两组曲线对 N = 64 第 2、3 层的读数不完全一致，因此分别核对。</p>
+<p>N = 8 和 10 采用无截断的置换转移计算，避免截断使极小的晚时差值变号。更大尺寸的目标键维为 300，保留简并组后最高达到 305。N = 1024、t = 20 时，χ = 192 得到 0.23351，另一种旋转收缩方法在 χ = 320 时得到 0.23343。这些检查用于观察截断的影响，无法给出严格误差界。</p>
+<p id="samplesZh"></p>
+<p>计时采用 Apple M4 单线程，不同时段的负载有变化。每个尺寸分三轮运行，每轮预热一次，取全部 15 组配对测量的中位数。只计四阶矩计算，排除制备态的时间。全部 45 组配对结果的最大绝对差小于 4 × 10⁻¹⁶。</p></div>
+</details>
+<details><summary><span lang="en">Data by chain length</span><span lang="zh">按链长查看数据</span></summary>
+<p><label>N &nbsp;<select id="tabSize"></select></label></p>
+<div class="scroll"><table><thead><tr><th>t</th><th>M₂ (TN)</th><th>ΔM₂ (TN)</th><th>M₂ (SV)</th><th>SEM</th><th>ΔM₂ (SV)</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<script type="text/plain" id="grid">
+N,t,M2,delta,Haar,method,chi192_delta,chi300_delta,ED,SEM,samples
+8,1,2.2384631517416906,1.932070548837956,4.170533700579647,exact,1.9320705488379533,1.9320705488379533,2.270768104122694,0.00099485883922518,65536
+8,2,2.9200792760183094,1.2504544245613372,4.170533700579647,exact,1.2504195306353072,1.2504544245613336,2.9579292426190325,0.0010276745481980361,65536
+8,3,3.353273120956619,0.8172605796230274,4.170533700579647,exact,0.8177775331553438,0.8172234326268875,3.3790770548156663,0.0008590312643192257,65536
+8,4,3.6410247087087413,0.5295089918709053,4.170533700579647,exact,0.5293084681809099,0.5294923906054771,3.65766627879651,0.0006912423738008171,65536
+8,5,3.8407831980730522,0.3297505025065943,4.170533700579647,exact,0.3295076917487867,0.32974958703077784,3.8507593696041913,0.0005280555049214915,65536
+8,6,3.9695094955378996,0.201024205041747,4.170533700579647,exact,0.20063287113010508,0.20086511270466723,3.974486655530031,0.0003838685882161353,65536
+8,7,4.052325831718505,0.11820786886114121,4.170533700579647,exact,0.11795709240446506,0.11819187017239052,4.055052940780589,0.0002666736123925106,65536
+8,8,4.101553737842769,0.06897996273687745,4.170533700579647,exact,0.06873261310179757,0.06890543753094658,4.102822005792802,0.00018107569000866308,65536
+8,9,4.131302403124856,0.03923129745479059,4.170533700579647,exact,0.03902563329628084,0.03918861311608879,4.131862417439926,0.00012104395059805455,65536
+8,10,4.148132669417223,0.0224010311624232,4.170533700579647,exact,0.022232571223883113,0.022337209117054613,4.148286213306458,8.373996208686674e-05,65536
+8,11,4.157997715707271,0.012535984872375394,4.170533700579647,exact,0.012334338692808089,0.012473071781411882,4.158125785815686,6.02580358979375e-05,65536
+8,12,4.163447277961357,0.007086422618289845,4.170533700579647,exact,0.006942390909710383,0.007019683192418746,4.163549099989829,4.751084409080405e-05,65536
+8,13,4.166599323784484,0.0039343767951622866,4.170533700579647,exact,0.0037343981637887325,0.0038597037929735123,4.1666245194153815,4.13394394145274e-05,65536
+8,14,4.168320556505001,0.0022131440746457898,4.170533700579647,exact,0.002081966526846557,0.0021411287222381503,4.168314040423434,3.836261932093485e-05,65536
+8,15,4.169310119547143,0.001223581032503418,4.170533700579647,exact,0.0010257192622642464,0.0011425526694175403,4.169361124478294,3.7223757994187713e-05,65536
+8,16,4.1698472257571835,0.0006864748224630901,4.170533700579647,exact,0.0005628417895513493,0.0006120166065759491,4.169905371233397,3.640048869881909e-05,65536
+8,17,4.170155082266342,0.0003786183133049903,4.170533700579647,exact,0.0001828065374871457,0.0002943493361904359,4.170140348456121,3.626872945574141e-05,65536
+8,18,4.170321603451619,0.00021209712802772174,4.170533700579647,exact,9.296271048953031e-05,0.00013638435472174137,4.170325665686185,3.616860931486353e-05,65536
+8,19,4.170416890432241,0.00011681014740538842,4.170533700579647,exact,-7.747653272272004e-05,3.081192230780516e-05,4.170473010578085,3.591148820855907e-05,65536
+8,20,4.170468325106142,6.537547350493611e-05,4.170533700579647,exact,-5.11042183068966e-05,-1.100377159701793e-05,4.170446143794894,3.6206470223419235e-05,65536
+10,1,2.7980789396771093,2.7500239091315577,5.548102848808667,exact,2.75002390913155,2.75002390913155,2.8441435302675813,0.0031246282964436734,8192
+10,2,3.701334064565716,1.846768784242951,5.548102848808667,exact,1.8467146101953134,1.846768784242946,3.7464781419288475,0.003311845085184904,8192
+10,3,4.28754040184982,1.260562446958847,5.548102848808667,exact,1.2612748993194325,1.26048380457682,4.3228779909895865,0.0028371665382512716,8192
+10,4,4.692345443754425,0.8557574050542422,5.548102848808667,exact,0.8555568367754907,0.8558171857045016,4.716828120267641,0.0023428215031155684,8192
+10,5,4.983576898897497,0.5645259499111699,5.548102848808667,exact,0.5642557614016388,0.5644409226896387,4.996302219379182,0.0018756849232753415,8192
+10,6,5.183374474829893,0.36472837397877367,5.548102848808667,exact,0.3643567975787514,0.36456295960047225,5.19023009921901,0.0014099759997403033,8192
+10,7,5.319532297843026,0.2285705509656406,5.548102848808667,exact,0.22840555667390472,0.22852263064923317,5.322021244215988,0.001030080163605109,8192
+10,8,5.406983888819846,0.1411189599888214,5.548102848808667,exact,0.14095115269314906,0.14104817172311002,5.40810970135899,0.0007074930916256473,8192
+10,9,5.462835805976709,0.0852670428319584,5.548102848808667,exact,0.08516310027118568,0.0852476824531303,5.463859440086684,0.00046694425589257645,8192
+10,10,5.496840444488516,0.051262404320151056,5.548102848808667,exact,0.05115755383465537,0.05123670716827178,5.497050027925459,0.0003094147487744498,8192
+10,11,5.517719096537795,0.030383752270871867,5.548102848808667,exact,0.030318970635026865,0.030372948462147775,5.517788041100167,0.00019864971619003462,8192
+10,12,5.5300700471371576,0.018032801671509446,5.548102848808667,exact,0.017963742680141337,0.01802737537798027,5.5299826917935455,0.00013043523498819628,8192
+10,13,5.53751316747539,0.010589681333277312,5.548102848808667,exact,0.010535661322621515,0.010583925458695909,5.537461966126507,8.498894445318411e-05,8192
+10,14,5.541856040098619,0.006246808710048235,5.548102848808667,exact,0.006188525453364235,0.006250096793888105,5.541819216895508,5.800345698994264e-05,8192
+10,15,5.544451330064701,0.0036515187439656316,5.548102848808667,exact,0.0036013115290591813,0.00364834807871528,5.544416007660542,4.122371139038726e-05,8192
+10,16,5.545955439304189,0.002147409504478226,5.548102848808667,exact,0.0020920767689451836,0.0021545799485656048,5.545970030608386,3.3250680074951264e-05,8192
+10,17,5.546850739221504,0.0012521095871633747,5.548102848808667,exact,0.001203514409526818,0.0012503062205952986,5.546823856909799,2.922024412097307e-05,8192
+10,18,5.547367749535061,0.0007350992736059325,5.548102848808667,exact,0.0006803943968201054,0.0007441190600632197,5.547403391684242,2.7658627937330834e-05,8192
+10,19,5.547674862458558,0.00042798635010932173,5.548102848808667,exact,0.0003801813282473532,0.0004269712579310081,5.547695248126084,2.7307488552368416e-05,8192
+10,20,5.547851839028174,0.00025100978049330536,5.548102848808667,exact,0.0001963245335039332,0.0002609807457094604,5.54789390140334,2.6125748732111685e-05,8192
+14,1,3.9173105155479635,4.400638739878369,8.317949255426333,chi300,4.400638739878369,4.400638739878369,3.9175158233539378,0.045157513180023416,64
+14,2,5.263843648857935,3.054105606568398,8.317949255426333,chi300,3.0540128755845064,3.054105606568398,5.364459458201982,0.047563224939556496,64
+14,3,6.156224954334482,2.1617243010918514,8.317949255426333,chi300,2.1629769363564355,2.1617243010918514,6.175160913393471,0.04568364691700619,64
+14,4,6.7950424491800545,1.5229068062462785,8.317949255426333,chi300,1.5225310884913394,1.5229068062462785,6.8271814319448145,0.033693692178439316,64
+14,5,7.2688296635005525,1.0491195919257805,8.317949255426333,chi300,1.048880524938367,1.0491195919257805,7.294318491913668,0.028033014326957314,64
+14,6,7.608618697450634,0.709330557975699,8.317949255426333,chi300,0.7091643387439328,0.709330557975699,7.636183915052089,0.02169654861653667,64
+14,7,7.849935854004722,0.46801340142161063,8.317949255426333,chi300,0.4680062704056791,0.46801340142161063,7.854557305313059,0.017536097800779256,64
+14,8,8.014463983137315,0.3034852722890182,8.317949255426333,chi300,0.3035407755564261,0.3034852722890182,8.020301240995925,0.011312879833965686,64
+14,9,8.124820512234171,0.19312874319216178,8.317949255426333,chi300,0.19317605362159185,0.19312874319216178,8.126701230229529,0.007889980825763051,64
+14,10,8.19628322765755,0.12166602776878221,8.317949255426333,chi300,0.12169703630105921,0.12166602776878221,8.197279879356662,0.005521292876496226,64
+14,11,8.242194170386348,0.07575508503998485,8.317949255426333,chi300,0.07576417220141529,0.07575508503998485,8.24423841888901,0.0037093542822429207,64
+14,12,8.270963179571154,0.046986075855178555,8.317949255426333,chi300,0.04699956025448415,0.046986075855178555,8.271167201247275,0.002608725289143337,64
+14,13,8.289008941415315,0.028940314011018486,8.317949255426333,chi300,0.028937454307401467,0.028940314011018486,8.289183451314344,0.0016648847313429555,64
+14,14,8.300129231091177,0.017820024335156504,8.317949255426333,chi300,0.01782366090752774,0.017820024335156504,8.300285563762033,0.001068839481582806,64
+14,15,8.307028749814386,0.010920505611947462,8.317949255426333,chi300,0.010915724525339954,0.010920505611947462,8.307153598049341,0.0006530361460493211,64
+14,16,8.311245292872579,0.006703962553753939,8.317949255426333,chi300,0.006703728341038939,0.006703962553753939,8.311279359524624,0.0004463626679979799,64
+14,17,8.31385052848615,0.004098726940183539,8.317949255426333,chi300,0.004094494383872771,0.004098726940183539,8.313991573801923,0.0002527041800909502,64
+14,18,8.315433818994709,0.0025154364316239963,8.317949255426333,chi300,0.002513005975627536,0.0025154364316239963,8.315447263874637,0.00016267522688953966,64
+14,19,8.316412893113318,0.0015363623130149051,8.317949255426333,chi300,0.001533767507048367,0.0015363623130149051,8.316443521550694,0.00010061192665316696,64
+14,20,8.317003792825968,0.000945462600364877,8.317949255426333,chi300,0.0009420095338601442,0.000945462600364877,8.316995740652619,6.949634099708998e-05,64
+16,1,4.476926303483387,5.227179999675329,9.704106303158715,chi300,5.227179999675329,5.227179999675329,4.366666708511915,0.12269346610087113,8
+16,2,6.045098440993412,3.6590078621653035,9.704106303158715,chi300,3.6588958527068165,3.6590078621653035,6.099444834068821,0.07971944813252181,8
+16,3,7.090527676163369,2.6135786269953467,9.704106303158715,chi300,2.6150622761181586,2.6135786269953467,7.320694087896968,0.07293958301053119,8
+16,4,7.846424527561593,1.857681775597122,9.704106303158715,chi300,1.8572485667531575,1.857681775597122,8.12276402317086,0.06303163150609606,8
+16,5,8.411457132311082,1.2926491708476338,9.704106303158715,chi300,1.2923893190617886,1.2926491708476338,8.55569775914822,0.04968553643473876,8
+16,6,8.821144769219014,0.8829615339397012,9.704106303158715,chi300,0.8827821011922694,0.8829615339397012,8.890839335349678,0.05864865243834248,8
+16,7,9.114901226559294,0.5892050765994217,9.704106303158715,chi300,0.5892184610910061,0.5892050765994217,9.210685023843753,0.04208444035088308,8
+16,8,9.317739999852346,0.3863663033063691,9.704106303158715,chi300,0.3864645529726971,0.3863663033063691,9.38401387991108,0.03820472161329232,8
+16,9,9.455330643758021,0.24877565940069424,9.704106303158715,chi300,0.24888058475282726,0.24877565940069424,9.51168633659416,0.028650682290069087,8
+16,10,9.545638395013968,0.15846790814474687,9.704106303158715,chi300,0.1585584973996621,0.15846790814474687,9.585603778690247,0.016711324965502723,8
+16,11,9.604290776321301,0.09981552683741413,9.704106303158715,chi300,0.0998697381591942,0.09981552683741413,9.618479524231454,0.013672737948592516,8
+16,12,9.641532168481032,0.0625741346776838,9.704106303158715,chi300,0.06262278761541928,0.0625741346776838,9.65364368688789,0.008407451884053943,8
+16,13,9.665129437521426,0.03897686563728975,9.704106303158715,chi300,0.038998501384464035,0.03897686563728975,9.67261089698175,0.005311241382285621,8
+16,14,9.679855908470195,0.024250394688520416,9.704106303158715,chi300,0.024274342638928914,0.024250394688520416,9.684875872845337,0.003580569864292562,8
+16,15,9.689077518208688,0.015028784950027685,9.704106303158715,chi300,0.015039751679701396,0.015028784950027685,9.692332879169422,0.0019435096101260525,8
+16,16,9.694786547769393,0.009319755389322282,9.704106303158715,chi300,0.009334994573562128,0.009319755389322282,9.697110270379364,0.0011522310842424178,8
+16,17,9.698342770069942,0.005763533088773087,9.704106303158715,chi300,0.005773945262943059,0.005763533088773087,9.699496938752333,0.0008220801411048011,8
+16,18,9.700535996247936,0.0035703069107793084,9.704106303158715,chi300,0.00358210637957157,0.0035703069107793084,9.701436869596172,0.0004917949651553981,8
+16,19,9.70189928893004,0.002207014228675419,9.704106303158715,chi300,0.002218574412699681,0.002207014228675419,9.702500269719923,0.00027055277867621126,8
+16,20,9.70273833674117,0.0013679664175452189,9.704106303158715,chi300,0.0013783853177411487,0.0013679664175452189,9.703175753743574,0.00017693189668219512,8
+20,1,5.596157879354234,6.880494231743638,12.476652111097872,chi300,6.880494231743638,6.880494231743638,,,
+20,2,7.6076080252643665,4.869044085833505,12.476652111097872,chi300,4.868893519425829,4.869044085833505,,,
+20,3,8.959133116411577,3.517518994686295,12.476652111097872,chi300,3.5194646686917643,3.517518994686295,,,
+20,4,9.949188489098926,2.5274636219989457,12.476652111097872,chi300,2.5269153920115937,2.5274636219989457,,,
+20,5,10.69671128740514,1.7799408236927317,12.476652111097872,chi300,1.7796396327919748,1.7799408236927317,,,
+20,6,11.24620712681979,1.2304449842780816,12.476652111097872,chi300,1.2302439308428514,1.2304449842780816,,,
+20,7,11.644850541635588,0.831801569462284,12.476652111097872,chi300,0.8318578123099378,0.831801569462284,,,
+20,8,11.92430343394329,0.5523486771545816,12.476652111097872,chi300,0.552520450560424,0.5523486771545816,,,
+20,9,12.116272672349734,0.36037943874813827,12.476652111097872,chi300,0.36054906030004297,0.36037943874813827,,,
+20,10,12.24420745332632,0.232444657771552,12.476652111097872,chi300,0.2326002088905348,0.232444657771552,,,
+20,11,12.328343308755038,0.14830880234283406,12.476652111097872,chi300,0.14839157506019518,0.14830880234283406,,,
+20,12,12.382541503344743,0.0941106077531284,12.476652111097872,chi300,0.09417037452553956,0.0941106077531284,,,
+20,13,12.417286634237321,0.059365476860550714,12.476652111097872,chi300,0.05939550797172721,0.059365476860550714,,,
+20,14,12.43927514069858,0.037376970399291665,12.476652111097872,chi300,0.03740651880256074,0.037376970399291665,,,
+20,15,12.453196997781241,0.02345511331663097,12.476652111097872,chi300,0.023463018668394398,0.02345511331663097,,,
+20,16,12.461934385878543,0.014717725219329125,12.476652111097872,chi300,0.01473041495764349,0.014717725219329125,,,
+20,17,12.467436040995409,0.009216070102462837,12.476652111097872,chi300,0.009214927205155377,0.009216070102462837,,,
+20,18,12.47087656397526,0.005775547122611968,12.476652111097872,chi300,0.005780556442656959,0.005775547122611968,,,
+20,19,12.473038228422478,0.0036138826753937536,12.476652111097872,chi300,0.0036113004776847646,0.0036138826753937536,,,
+20,20,12.474387763013443,0.002264348084429102,12.476652111097872,chi300,0.0022665647477300155,0.002264348084429102,,,
+32,1,8.953852606966773,11.840562810530077,20.79441541749685,chi300,11.840562810530077,11.840562810530077,,,
+32,2,12.295136778077225,8.499278639419625,20.79441541749685,chi300,8.499012402164379,8.499278639419625,,,
+32,3,14.56494943707108,6.22946598042577,20.79441541749685,chi300,6.232797729602694,6.22946598042577,,,
+32,4,16.25748041524427,4.53693500225258,20.79441541749685,chi300,4.536041727576411,4.53693500225258,,,
+32,5,17.552473291405864,3.2419421260909864,20.79441541749685,chi300,3.2415169088543934,3.2419421260909864,,,
+32,6,18.521394573451285,2.273020844045565,20.79441541749685,chi300,2.2727569420493374,2.273020844045565,,,
+32,7,19.23470833128348,1.559707086213372,20.79441541749685,chi300,1.5598983120693006,1.559707086213372,,,
+32,8,19.744016562681683,1.0503988548151675,20.79441541749685,chi300,1.0508099927100432,1.0503988548151675,,,
+32,9,20.099099911216737,0.6953155062801137,20.79441541749685,chi300,0.695683102202107,0.6953155062801137,,,
+32,10,20.33988875473746,0.4545266627593918,20.79441541749685,chi300,0.4548381465583837,0.4545266627593918,,,
+32,11,20.50043639201301,0.29397902548383925,20.79441541749685,chi300,0.29412804479251875,0.29397902548383925,,,
+32,12,20.605494043547544,0.18892137394930586,20.79441541749685,chi300,0.18903437326992645,0.18892137394930586,,,
+32,13,20.673683192811193,0.12073222468565703,20.79441541749685,chi300,0.12077991761171347,0.12073222468565703,,,
+32,14,20.717466731722148,0.0769486857747026,20.79441541749685,chi300,0.07698496747916295,0.0769486857747026,,,
+32,15,20.7455054054319,0.04891001206495105,20.79441541749685,chi300,0.04892110683052309,0.04891001206495105,,,
+32,16,20.76335085838458,0.031064559112270018,20.79441541749685,chi300,0.031079164598331488,0.031064559112270018,,,
+32,17,20.774712948348416,0.01970246914843443,20.79441541749685,chi300,0.019703291300182002,0.01970246914843443,,,
+32,18,20.78191830172258,0.012497115774269929,20.79441541749685,chi300,0.012503985838467457,0.012497115774269929,,,
+32,19,20.786495279318476,0.007920138178374003,20.79441541749685,chi300,0.007919298765962424,0.007920138178374003,,,
+32,20,20.78939341719011,0.005022000306741603,20.79441541749685,chi300,0.005025439058407244,0.005022000306741603,,,
+64,1,17.90770521393354,25.06741998078307,42.97512519471661,chi300,25.06741998078307,25.06741998078307,,,
+64,2,24.795213452244855,18.179911742471756,42.97512519471661,chi300,18.17933704962299,18.179911742471756,,,
+64,3,29.513792958828816,13.461332235887795,42.97512519471661,chi300,13.468360185521561,13.461332235887795,,,
+64,4,33.079592217956915,9.895532976759696,42.97512519471661,chi300,9.893719582724351,9.895532976759696,,,
+64,5,35.83450530690346,7.140619887813152,42.97512519471661,chi300,7.139863931777704,7.140619887813152,,,
+64,6,37.921894372664156,5.0532308220524556,42.97512519471661,chi300,5.052799258222059,5.0532308220524556,,,
+64,7,39.474328990871655,3.5007962038449563,42.97512519471661,chi300,3.501347302286973,3.5007962038449563,,,
+64,8,40.5965851955,2.3785399992166134,42.97512519471661,chi300,2.3795892953508684,2.3785399992166134,,,
+64,9,41.38664086391266,1.5884843308039507,42.97512519471661,chi300,1.5893810775920585,1.5884843308039507,,,
+64,10,41.92837485233784,1.0467503423787718,42.97512519471661,chi300,1.0474823846979433,1.0467503423787718,,,
+64,11,42.29268406455952,0.6824411301570876,42.97512519471661,chi300,0.6827668520784442,0.6824411301570876,,,
+64,12,42.533370722798715,0.4417544719178963,42.97512519471661,chi300,0.44198990583636544,0.4417544719178963,,,
+64,13,42.690735540311046,0.2843896544055653,42.97512519471661,chi300,0.284484180018417,0.2843896544055653,,,
+64,14,42.79263341272643,0.1824917819901799,42.97512519471661,chi300,0.18254201870010434,0.1824917819901799,,,
+64,15,42.858317294877715,0.11680789983889639,42.97512519471661,chi300,0.11682370354789384,0.11680789983889639,,,
+64,16,42.90045055777302,0.07467463694359111,42.97512519471661,chi300,0.0746918081011998,0.07467463694359111,,,
+64,17,42.927441496626145,0.047683698090466464,42.97512519471661,chi300,0.047687167761338856,0.047683698090466464,,,
+64,18,42.944687089128266,0.030438105588345366,42.97512519471661,chi300,0.030448331182014954,0.030438105588345366,,,
+64,19,42.955706031135755,0.01941916358085649,42.97512519471661,chi300,0.019421240450924415,0.01941916358085649,,,
+64,20,42.96273491538557,0.01239027933104353,42.97512519471661,chi300,0.012396028205401421,0.01239027933104353,,,
+128,1,35.81541042786703,51.52113432268607,87.3365447505531,chi300,51.52113432268607,51.52113432268607,,,
+128,2,49.79536680058019,37.54117794997291,87.3365447505531,chi300,37.5399863459371,37.54117794997291,,,
+128,3,59.41148000234438,27.92506474820872,87.3365447505531,chi300,27.939485098756364,27.92506474820872,,,
+128,4,66.72381582338222,20.612728927170878,87.3365447505531,chi300,20.609075294417124,20.612728927170878,,,
+128,5,72.39856933789864,14.937975412654467,87.3365447505531,chi300,14.936557979021103,14.937975412654467,,,
+128,6,76.7228939710891,10.613650779463995,87.3365447505531,chi300,10.61288389196443,10.613650779463995,,,
+128,7,79.9535703100545,7.3829744404986,87.3365447505531,chi300,7.384245284119146,7.3829744404986,,,
+128,8,82.30172246117625,5.034822289376848,87.3365447505531,chi300,5.037147902032913,5.034822289376848,,,
+128,9,83.96172276923846,3.374821981314639,87.3365447505531,chi300,3.3767770297616124,3.374821981314639,,,
+128,10,85.1053470476072,2.231197702945906,87.3365447505531,chi300,2.2327708625880973,2.231197702945906,,,
+128,11,85.87717940989538,1.459365340657726,87.3365447505531,chi300,1.460044469805183,1.459365340657726,,,
+128,12,86.38912408080301,0.9474206697500875,87.3365447505531,chi300,0.9479009736010937,0.9474206697500875,,,
+128,13,86.72484023628505,0.6117045142680553,87.3365447505531,chi300,0.6118927077384058,0.6117045142680553,,,
+128,14,86.94296677671737,0.39357797383573256,87.3365447505531,chi300,0.3936561228271813,0.39357797383573256,,,
+128,15,87.08394107604848,0.25260367450462695,87.3365447505531,chi300,0.2526288983584948,0.25260367450462695,,,
+128,16,87.17464995870264,0.1618947918504574,87.3365447505531,chi300,0.1619170948433748,0.1618947918504574,,,
+128,17,87.23289859566157,0.1036461548915355,87.3365447505531,chi300,0.10365491981774255,0.1036461548915355,,,
+128,18,87.27022466567617,0.06632008487693497,87.3365447505531,chi300,0.06633701991161445,0.06632008487693497,,,
+128,19,87.29412753602863,0.042417214524476776,87.3365447505531,chi300,0.04242512178940672,0.042417214524476776,,,
+128,20,87.30941791109005,0.027126839463051056,87.3365447505531,chi300,0.02713720419602339,0.027126839463051056,,,
+256,1,71.63082085573411,104.42856300649198,176.0593838622261,chi300,104.42856300649198,104.42856300649198,,,
+256,2,99.79567349725059,76.26371036497551,176.0593838622261,chi300,76.26128493856591,76.26371036497551,,,
+256,3,119.20685408937514,56.85252977285096,176.0593838622261,chi300,56.8817349252256,56.85252977285096,,,
+256,4,134.01226303423238,42.04712082799372,176.0593838622261,chi300,42.03978671780308,42.04712082799372,,,
+256,5,145.52669739988934,30.532686462336756,176.0593838622261,chi300,30.529946073508484,30.532686462336756,,,
+256,6,154.3248931679392,21.734490694286904,176.0593838622261,chi300,21.733053159449128,21.734490694286904,,,
+256,7,160.91205294842024,15.14733091380586,176.0593838622261,chi300,15.150041247783491,15.14733091380586,,,
+256,8,165.71199699252833,10.347386869697772,176.0593838622261,chi300,10.352265115396335,10.347386869697772,,,
+256,9,169.11188657989047,6.9474972823356325,176.0593838622261,chi300,6.951568934101061,6.9474972823356325,,,
+256,10,171.45929143814564,4.600092424080458,176.0593838622261,chi300,4.603347818367865,4.600092424080458,,,
+256,11,173.04617010056717,3.013213761658932,176.0593838622261,chi300,3.0145997052583198,3.013213761658932,,,
+256,12,174.10063079681206,1.9587530654140437,176.0593838622261,chi300,1.9597231091308345,1.9587530654140437,,,
+256,13,174.7930496282333,1.2663342339928079,176.0593838622261,chi300,1.2667097631779995,1.2663342339928079,,,
+256,14,175.24363350469955,0.8157503575265537,176.0593838622261,chi300,0.8158843310810653,0.8157503575265537,,,
+256,15,175.5351886383899,0.5241952238361876,176.0593838622261,chi300,0.5242392879792988,0.5241952238361876,,,
+256,16,175.72304876056148,0.33633510166461633,176.0593838622261,chi300,0.336367668328279,0.33633510166461633,,,
+256,17,175.84381279373207,0.21557106849402885,176.0593838622261,chi300,0.21559042393067784,0.21557106849402885,,,
+256,18,175.92129981877193,0.13808404345417102,176.0593838622261,chi300,0.13811439737114029,0.13808404345417102,,,
+256,19,175.970970545814,0.08841331641210104,176.0593838622261,chi300,0.08843288446638553,0.08841331641210104,,,
+256,20,176.00278390249912,0.05659995972698084,176.0593838622261,chi300,0.05661955617767944,0.05659995972698084,,,
+512,1,143.26164171146897,210.24342037410312,353.5050620855721,chi300,210.24342037410312,210.24342037410312,,,
+512,2,199.79628689059248,153.7087751949796,353.5050620855721,chi300,153.70388212382403,153.7087751949796,,,
+512,3,238.79760226343657,114.70745982213552,353.5050620855721,chi300,114.76623457816567,114.70745982213552,,,
+512,4,268.589157455934,84.91590462963808,353.5050620855721,chi300,84.90120956457503,84.91590462963808,,,
+512,5,291.78295352386993,61.72210856170216,353.5050620855721,chi300,61.716722262483074,61.72210856170216,,,
+512,6,309.52889156163974,43.97617052393235,353.5050620855721,chi300,43.97339169441972,43.97617052393235,,,
+512,7,322.8290182251542,30.676043860417906,353.5050620855721,chi300,30.681633175113348,30.676043860417906,,,
+512,8,332.5325460552318,20.972516030340273,353.5050620855721,chi300,20.98249954212497,20.972516030340273,,,
+512,9,339.41221420119507,14.092847884377022,353.5050620855721,chi300,14.101152742778197,14.092847884377022,,,
+512,10,344.1671802192241,9.33788186634797,353.5050620855721,chi300,9.344501729927117,9.33788186634797,,,
+512,11,347.38415148191007,6.1209106036620256,353.5050620855721,chi300,6.123710176166469,6.1209106036620256,,,
+512,12,349.5236442288275,3.9814178567445992,353.5050620855721,chi300,3.9833673801886107,3.9814178567445992,,,
+512,13,350.9294684121303,2.5755936734418015,353.5050620855721,chi300,2.5763438740578977,2.5755936734418015,,,
+512,14,351.84496696066213,1.660095124909958,353.5050620855721,chi300,1.6603407475907375,1.660095124909958,,,
+512,15,352.4376837630747,1.0673783224974045,353.5050620855721,chi300,1.0674600672181782,1.0673783224974045,,,
+512,16,352.819846364278,0.685215721294071,353.5050620855721,chi300,0.6852688152963538,0.685215721294071,,,
+512,17,353.06564118987296,0.43942089569912923,353.5050620855721,chi300,0.4394614321564063,0.43942089569912923,,,
+512,18,353.2234501249635,0.2816119606085863,353.5050620855721,chi300,0.28166915228899825,0.2816119606085863,,,
+512,19,353.32465656538733,0.1804055201847632,353.5050620855721,chi300,0.1804484098201442,0.1804055201847632,,,
+512,20,353.38951588531677,0.11554620025532358,353.5050620855721,chi300,0.11558426013976941,0.11554620025532358,,,
+1024,1,286.52328342294027,421.8731351093238,708.3964185322641,chi300,421.8731351093238,421.8731351093238,,,
+1024,2,399.79751367727727,308.5989048549868,708.3964185322641,chi300,308.5890764943299,308.5989048549868,,,
+1024,3,477.9790986115594,230.4173199207047,708.3964185322641,chi300,230.53523388404608,230.4173199207047,,,
+1024,4,537.7429462993248,170.6534722329393,708.3964185322641,chi300,170.62405525811755,170.6534722329393,,,
+1024,5,584.2954657718252,124.10095276043887,708.3964185322641,chi300,124.09027464042094,124.10095276043887,,,
+1024,6,619.9368883490406,88.45953018322348,708.3964185322641,chi300,88.45406876436107,88.45953018322348,,,
+1024,7,646.6629487786207,61.73346975364336,708.3964185322641,chi300,61.74481702977312,61.73346975364336,,,
+1024,8,666.1736441806364,42.22277435162766,708.3964185322641,chi300,42.24296839558599,42.22277435162766,,,
+1024,9,680.0128694438072,28.383549088456903,708.3964185322641,chi300,28.400320360128717,28.383549088456903,,,
+1024,10,689.5829577813704,18.813460750893682,708.3964185322641,chi300,18.826809553056705,18.813460750893682,,,
+1024,11,696.0601142445922,12.336304287671851,708.3964185322641,chi300,12.34193111797174,12.336304287671851,,,
+1024,12,700.3696710928662,8.026747439397923,708.3964185322641,chi300,8.030655922300411,8.026747439397923,,,
+1024,13,703.202305979921,5.1941125523430856,708.3964185322641,chi300,5.195612095813885,5.1941125523430856,,,
+1024,14,705.0476338725837,3.3487846596804047,708.3964185322641,chi300,3.3492535806134356,3.3487846596804047,,,
+1024,15,706.2426740124326,2.1537445198314344,708.3964185322641,chi300,2.153901625707249,2.1537445198314344,,,
+1024,16,707.0134415717112,1.3829769605529236,708.3964185322641,chi300,1.3830711092255115,1.3829769605529236,,,
+1024,17,707.5092979821701,0.8871205500939823,708.3964185322641,chi300,0.8872034486080338,0.8871205500939823,,,
+1024,18,707.8277507373538,0.5686677949103114,708.3964185322641,chi300,0.5687786621170972,0.5686677949103114,,,
+1024,19,708.0320286045334,0.36438992773071277,708.3964185322641,chi300,0.3644794605201014,0.36438992773071277,,,
+1024,20,708.1629798509557,0.2334386813083711,708.3964185322641,chi300,0.23351366806366514,0.2334386813083711,,,
+</script>
+</div>
+</template>
+<script>
+(() => {
+"use strict";
+const template = document.currentScript.previousElementSibling;
+const host = template.previousElementSibling;
+const root = host.attachShadow({mode:"open"});
+root.append(template.content.cloneNode(true));
+const $ = id => root.getElementById(id);
+const zh = location.pathname.includes("/zh/") || document.documentElement.lang.startsWith("zh");
+$("study").lang=zh?"zh":"en";
+const txt = (en,cn) => zh?cn:en;
+if (zh) $("size").options[0].text="全部尺寸";
+$("depth").setAttribute("aria-label",txt("Layer","层数"));
+const csv = $("grid").textContent.trim();
+$("download").href=URL.createObjectURL(new Blob([csv+"\n"],{type:"text/csv"}));
+const chains = new Map();
+for (const line of csv.split("\n").slice(1)) {
+  const [n,t,m,d,h,,,,ed,se,count]=line.split(",");
+  if (!chains.has(+n)) chains.set(+n,[]);
+  chains.get(+n).push({n:+n,t:+t,m:+m,d:+d,h:+h,ed:ed?+ed:null,se:+se,count:+count});
+}
+const sizes=[...chains.keys()], sampled=sizes.filter(n=>chains.get(n)[0].count);
+const counts=sampled.map(n=>"N = "+n+" ("+chains.get(n)[0].count.toLocaleString("en")+")").join(", ");
+$("samplesEn").textContent="Independent circuits by size — "+counts+". Each circuit contributes all 20 layers. The standard error (SEM) measures circuit sampling only. Treat the small N = 16 ensemble as exploratory.";
+$("samplesZh").textContent="各尺寸的独立线路数为 "+counts+"。每条线路贡献全部 20 层。标准误（SEM）只反映线路采样波动。N = 16 的样本较少，结果仅供初步参考。";
+for (const n of sizes) {
+  $("size").add(new Option("N = "+n,n));
+  $("tabSize").add(new Option(n,n));
+}
+const fmt = x=>x.toPrecision(6);
+function table() {
+  $("rows").innerHTML=chains.get(+$("tabSize").value).map(r=>"<tr><td>"+r.t+"</td>"+
+    [r.m,r.d,r.ed,r.count?r.se:null,r.count?r.h-r.ed:null].map(v=>"<td>"+(v===null?"—":fmt(v))+"</td>").join("")+"</tr>").join("");
+}
+$("tabSize").onchange=table;
+table();
+const colors = ["#e0edf8","#b3b7fa","#9cceea","#97a7e5","#9fdde6","#ffcf8b","#95c4f4","#f7b17d","#66d5db","#699ff9","#38bdf8"];
+const linecolor=n=>colors[sizes.indexOf(n)];
+function graph(id,series) {
+  const a=id==="a", c=id==="c", node=$(id);
+  const picked=c?0:+$("size").value;
+  const all=picked?[picked]:series, tn=c||$("tn").checked, ed=!c&&$("ed").checked;
+  const ns=all.filter(n=>tn||(ed&&sampled.includes(n)));
+  const width=Math.max(220,node.getBoundingClientRect().width);
+  const height=c?216:256;
+  const x0=a?31:43, x1=width-(c||picked?14:44), top=14, bottom=height-43;
+  const x=t=>x0+(x1-x0)*(a?Math.log(t)/Math.log(20):(t-1)/19);
+  const val=(r,isED=false)=>a?(isED?r.ed:r.m):c?r.d/r.n:isED?r.h-r.ed:r.d;
+  const vals=ns.flatMap(n=>chains.get(n).flatMap(r=>[...(tn?[val(r)]:[]),...(ed&&r.count?[val(r,true)]:[])]));
+  const ymax=a?Math.max(1,...ns.map(n=>chains.get(n)[0].h))*1.065:Math.ceil(Math.log10(Math.max(...vals)));
+  const ymin=a?0:Math.floor(Math.log10(Math.min(...vals.filter(v=>v>0))));
+  const y=v=>bottom-(bottom-top)*((a?v:Math.log10(v))-ymin)/(ymax-ymin);
+  const label=(xx,yy,text,anchor="middle",style="")=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+anchor+'" style="'+style+'">'+text+'</text>';
+  const line=(x,y,xx,yy,cls)=>'<line class="'+cls+'" x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'"/>';
+  const path=(pts,col,attr="")=>'<polyline class="curve" points="'+pts.map(p=>p.join(",")).join(" ")+'" stroke="'+col+'" '+attr+'/>';
+  node.setAttribute("viewBox","0 0 "+width+" "+height);
+  node.setAttribute("aria-label",(a?"M₂":c?"ΔM₂/N":"ΔM₂")+txt(" versus layer. "," 随层数的变化。")+"N = "+ns.join(", "));
+  let s="";
+  if(a){
+    const step=[.5,1,2,5,10,20,50,100,200].find(v=>v>=ymax/6);
+    for(let k=0;k<ymax;k+=step) s+=line(x0,y(k),x1,y(k),"axis")+label(x0-6,y(k)+4,k,"end");
+  } else {
+    const superscript=k=>String(k).split("").map(z=>z==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[+z]).join("");
+    for(let k=ymin;k<=ymax;k++) s+=line(x0,y(10**k),x1,y(10**k),"axis")+label(x0-7,y(10**k)+4,"10"+superscript(k),"end");
+  }
+  for (const k of (a?[1,2,4,8,12,20]:[1,4,8,12,16,20])) s+=label(x(k),bottom+18,k);
+  s+=label((x0+x1)/2,height-3,txt("Circuit layer  t","线路层数  t"));
+  s+=line(x0,top,x0,bottom,"axis")+line(x0,bottom,x1,bottom,"axis");
+  if(!c) s+=line(x(+$("depth").value),top,x(+$("depth").value),bottom,"guide");
+  const tags=[];
+  if(!picked&&!c) s+=label(x1+12,10,"N","start","font-weight:650");
+  for(const n of ns){
+    const rows=chains.get(n), color=picked?"var(--curve)":linecolor(n);
+    if(a&&$("limit").checked) s+=line(x0,y(rows[0].h),x1,y(rows[0].h),"guide");
+    if(tn){
+      s+=path(rows.map(r=>[x(r.t),y(val(r))]),color,c?'stroke-dasharray="'+({128:"1 5",256:"4 4",512:"7 4",1024:"10 3"})[n]+'"':"");
+      if(!c) for(const r of rows) s+='<circle cx="'+x(r.t)+'" cy="'+y(val(r))+'" r="1.65" fill="'+color+'"/>';
+    }
+    if(ed&&sampled.includes(n)) for(const r of rows) {
+      const v=val(r,true);
+      if(v>0) s+='<circle class="dot" cx="'+x(r.t)+'" cy="'+y(v)+'" r="'+(picked?3.4:2.3)+'"/>';
+    }
+    if(!picked&&!c) tags.push([y(val(rows[19],!tn)),n,tn?color:"var(--ed)"]);
+  }
+  if(c){
+    s+=path([8,18].map(t=>[x(t),y(Math.exp(.30709392-.43353613*t))]),"var(--ink)",'stroke-dasharray="5 5"');
+    s+=label(x(19.5),top+19,"α = 0.4335","end","fill:var(--ink);font-weight:650");
+  }
+  tags.sort((p,q)=>p[0]-q[0]);
+  let last=bottom+15;
+  for(let j=tags.length-1;j>=0;j--){
+    const [yy,n,color]=tags[j];
+    const yy2=Math.min(yy,last-14);
+    last=yy2;
+    s+=line(x1+2,yy,x1+9,yy2,"axis")+label(x1+11,yy2+4,n,"start","font-weight:650;fill:"+color);
+  }
+  node.innerHTML=s;
+  if(!c) node.onpointerdown=ev=>{
+    const q=Math.min(1,Math.max(0,(ev.clientX-node.getBoundingClientRect().left-x0)/(x1-x0)));
+    $("depth").value=Math.round(a?20**q:1+19*q);
+    draw();
+  };
+}
+function draw() {
+  const picked=+$("size").value;
+  const showTN=$("tn").checked, n=picked||(showTN?1024:10);
+
+  const t=+$("depth").value, r=chains.get(n)[t-1];
+  $("layer").textContent=t;
+  $("value").textContent="N = "+n+"   ·   "+[
+    showTN?"TN   M₂ = "+fmt(r.m)+"   ΔM₂ = "+fmt(r.d):"",
+    $("ed").checked&&r.count?"SV   M₂ = "+fmt(r.ed)+" ± "+r.se.toPrecision(2):""
+  ].filter(Boolean).join("   ·   ");
+  graph("a",[10,16,20,32,64]);
+  graph("b",[8,10,14,20,32,64,128,256,512,1024]);
+  if ($("scaling").open) graph("c",[128,256,512,1024]);
+}
+let preferSV = true;
+function setSeries(ev){
+  const n=+$("size").value;
+  if (ev.target.id==="ed") preferSV=$("ed").checked;
+  $("ed").disabled=!!n&&!sampled.includes(n);
+  $("ed").checked=preferSV&&!$("ed").disabled;
+  if($("ed").disabled) $("tn").checked=true;
+  if(!$("ed").checked&&!$("tn").checked) $(ev.target.id==="ed"?"tn":"ed").checked=true;
+  if (!$("ed").disabled) preferSV=$("ed").checked;
+  if(n){$("tabSize").value=n;table();}
+  draw();
+}
+for(const id of ["tn","ed","limit","size"]) $(id).onchange=setSeries;
+$("depth").oninput=draw;
+$("scaling").addEventListener("toggle",draw);
+let width=0;
+new ResizeObserver(([entry])=>{
+  if(width!==entry.contentRect.width) {width=entry.contentRect.width;draw();}
+}).observe(host);
+setSeries({target:$("size")});
+})();
+</script>
 </section>
 <section id="zh-gradients">
-<span id="id6"></span><h2>可微分量子线路<a class="headerlink" href="#zh-gradients" title="Link to this heading">¶</a></h2>
-<p>使用 PyTorch 通过受控门对稳定子 Rényi 熵求导，优化旋转角度。将求得的最佳角度与完整扫描比较。</p>
+<span id="id6"></span><h2>量子线路的魔性优化<a class="headerlink" href="#zh-gradients" title="Link to this heading">¶</a></h2>
+<p>用 PyTorch 求稳定子 Rényi 熵对旋转角的梯度，沿梯度上升方向搜索最优角度。将收敛结果与密集的角度扫描对比，检验极值的位置。</p>
 <div class="mq-pair docutils container">
-<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb">在 Colab 中运行</a> · <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb">查看笔记本</a></p>
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb">查看笔记本</a></p>
 </div>
-<a class="mq-gallery reference internal image-reference" href="../_images/gradients.png"><img alt="可微分量子线路" class="mq-gallery" src="../_images/gradients.png" style="width: 100%;" />
+<a class="mq-gallery reference internal image-reference" href="../_images/gradients.svg"><img alt="量子线路的魔性优化" class="mq-gallery" src="../_images/gradients.svg" style="width: 100%;" />
 </a>
 </section>
 </section>
@@ -450,11 +926,12 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">研究案例</a><ul>
-<li><a class="reference internal" href="#zh-noise">噪声下的魔性</a></li>
-<li><a class="reference internal" href="#zh-mpemba">魔性姆潘巴效应</a></li>
-<li><a class="reference internal" href="#zh-criticality">有限伊辛链</a></li>
-<li><a class="reference internal" href="#zh-spreading">魔性传播</a></li>
-<li><a class="reference internal" href="#zh-gradients">可微分量子线路</a></li>
+<li><a class="reference internal" href="#zh-noise">退极化噪声下的魔性</a></li>
+<li><a class="reference internal" href="#zh-mpemba">无序自旋链中的魔性姆潘巴效应</a></li>
+<li><a class="reference internal" href="#zh-criticality">伊辛临界区的魔性密度峰</a></li>
+<li><a class="reference internal" href="#xx">XX 链中的局域魔性传播</a></li>
+<li><a class="reference internal" href="#zh-haar">随机量子线路中的魔性传播</a></li>
+<li><a class="reference internal" href="#zh-gradients">量子线路的魔性优化</a></li>
 </ul>
 </li>
 </ul>
