@@ -101,3 +101,6 @@ html_theme_options = {
     "source_branch": "main",
     "source_directory": "docs/",
 }
+
+# Every exported Python name must carry usable help in the installed wheel.
+magicq_python_require_docstrings = True
