@@ -1,0 +1,77 @@
+/* Shared wordmark colors. All assets are local, including the static home page. */
+.mq-home {
+  --ink: #172b4d; --secondary: #485c76; --accent: #3153ae; --teal: #11666e;
+  --paper: #fcfdff; --line: #d6dfed; --card: #fff; --tint: #edf5fa;
+  color: var(--ink); background: var(--paper);
+  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0; -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  .mq-home {
+    --ink: #eff4ff; --secondary: #bfd0ee; --accent: #b4c3ff; --teal: #77d9db;
+    --paper: #10182b; --line: #324463; --card: #18243c; --tint: #1c2b48;
+  }
+}
+.mq-home * { box-sizing: border-box }
+.mq-home a { color: var(--accent); text-decoration: none; font-weight: 550 }
+.mq-home a:hover { text-decoration: underline; text-underline-offset: .22em }
+.mq-home a:focus-visible { outline: solid 3px var(--teal); outline-offset: 4px }
+.mq-home .mq-skip { position: absolute; top: -10rem; left: 0; background: var(--card); padding: 1rem }
+.mq-home .mq-skip:focus { top: 0 }
+.mq-wrap { width: min(91%, 71rem); margin: auto }
+.mq-home header { border-bottom: 1px solid var(--line); background: var(--card) }
+.mq-header, .mq-home nav, .mq-home footer, .mq-label, .mq-tag, .mq-row { display: flex; align-items: center; flex-wrap: wrap }
+.mq-header { justify-content: space-between; min-height: 4.4rem; padding-block: .8rem; gap: .7rem }
+.mq-header a { color: var(--ink) }
+.mq-header nav { gap: .6rem clamp(.9rem, 2.4vw, 2rem); font-size: .94rem }
+.mq-header .mq-tag { color: var(--teal); gap: .65rem; font-size: .88rem; font-weight: 650 }
+.mq-hero { display: grid; grid-template-columns: .98fr 1fr; align-items: center; gap: 6%; padding-block: clamp(2.5rem, 6vw, 5.25rem) }
+.mq-word { display: block; width: min(18rem, 76%); height: auto; margin: 0 0 .65rem -.8rem }
+.mq-home h1 { font-size: clamp(2rem, 3.8vw, 3.35rem); line-height: 1.06; letter-spacing: -.048em; text-wrap: balance; margin: 0 }
+.mq-home p { color: var(--secondary); font-size: 1.1rem; margin: 1.2rem 0 1.7rem; font-weight: 400 }
+.mq-home .mq-button { border: 1px solid #3153ae; background: #3153ae; border-radius: 8px; padding: .7rem 1.25rem; color: white; font-size: .97rem }
+.mq-home .mq-button:hover { background: #204393; text-decoration: none; color: white }
+.mq-home .mq-outline { border-color: var(--line); color: var(--ink); background: var(--card) }
+.mq-row { gap: .7rem }
+.mq-home .mq-command { display: inline-block; padding: .6rem .8rem; background: var(--tint); color: var(--ink); border-radius: .45rem; margin-top: 1.1rem; font: .875rem/1.65 ui-monospace, monospace; overflow-wrap: anywhere }
+.mq-home figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 50px #1635670e; padding: 5% }
+.mq-label { font-weight: 720; color: var(--teal); text-transform: uppercase; letter-spacing: .11em; justify-content: space-between; gap: .5rem; font-size: .79rem; margin-bottom: 1.1rem }
+.mq-label span { font-variant-numeric: tabular-nums }
+.mq-label a { text-transform: none; letter-spacing: normal; font-size: .95rem }
+.mq-chart { display: block; width: 100%; aspect-ratio: 5/3; object-fit: contain; border-radius: .55rem; background: #fafcff }
+.mq-home figcaption { margin-top: 1rem; color: var(--secondary) }
+.mq-home strong { color: var(--ink) }
+.mq-home figcaption a { display: block; margin-top: .45rem }
+.mq-showcase, .mq-paths, .mq-home footer { border-top: 1px solid var(--line); padding-block: 2.25rem }
+.mq-studies, .mq-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem }
+.mq-studies img { border: 1px solid var(--line) }
+.mq-home h2 { font-size: 1.23rem; margin: .9rem 0 .22rem; letter-spacing: -.017em }
+.mq-studies p { margin: 0; font-size: .99rem }
+.mq-studies a:hover { text-decoration: none }
+.mq-studies a:hover h2 { text-decoration: underline; text-underline-offset: .23em }
+.mq-paths { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.mq-studies { gap: 2.5rem 6% }
+.mq-paths h2 { margin: 0 0 .45rem; font-size: 1.06rem }
+.mq-paths a { display: block; padding-block: .25rem; font-size: .95rem }
+.mq-home footer { gap: 1rem; color: var(--secondary); font-size: .9rem }
+.mq-home footer span { margin-right: auto }
+@media (max-width: 49rem) {
+  .mq-hero { grid-template-columns: 100%; gap: 2.25rem }
+  .mq-studies { grid-template-columns: 1fr }
+  .mq-paths { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .mq-header nav { font-size: .9rem }
+  .mq-word { margin-left: -.62rem }
+  .mq-header nav, .mq-header { justify-content: center }
+}
+@media (max-width: 26rem) {
+  .mq-home .mq-command { font-size: .785rem; padding-inline: .52rem }
+  .mq-home .mq-button { padding-inline: .92rem }
+  .mq-paths { gap: 1.1rem }
+  .mq-home footer { font-size: .82rem }
+}
+.mq-links { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: .3rem; padding: .8rem 0 0; font-size: .83rem; font-weight: 580 }
+.sidebar-brand .sidebar-logo-container { width: 11rem; max-width: 90%; margin: auto }
+.sidebar-container .sidebar-brand { padding-block: .55rem }
+article .sd-card { border-radius: .7rem }
+article .mq-gallery { border-radius: .65rem; border: 1px solid var(--color-background-border); margin-block: .5rem }
+article .mq-pair { font-weight: 550; margin-block: 1rem 2.5rem }

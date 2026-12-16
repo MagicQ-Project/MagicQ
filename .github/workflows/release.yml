@@ -154,6 +154,20 @@ jobs:
           cp dist/* source/* release/assets/
           (cd release/assets && sha256sum -- * > SHA256SUMS)
           {
+            echo "## Highlights"
+            echo
+            echo "Solve a spin chain from Python, follow a mixed-state magic witness, or differentiate a finite tensor-network calculation. The default installation runs on a CPU with NumPy."
+            echo
+            echo '~~~bash'
+            echo "python -m pip install magicq==$VERSION"
+            echo '~~~'
+            echo
+            echo "[Five runnable notebooks](https://magicq-project.github.io/MagicQ/en/gallery.html) · [中文指南](https://magicq-project.github.io/MagicQ/zh/) · [Benchmarks](https://github.com/$REPOSITORY/blob/v$VERSION/benchmarks/SWEEPS.md)"
+            echo
+            echo "See the [changelog](https://github.com/$REPOSITORY/blob/v$VERSION/CHANGELOG.md) for compatibility notes. C++ users upgrading from 0.2.0 should rebuild their applications."
+            echo
+            echo "## Downloads"
+            echo
             cat dists.md
             echo
             echo "- \`magicq-${VERSION}-source.tar.gz\`: \`git archive\` of the tagged commit."

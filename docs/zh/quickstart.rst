@@ -1,9 +1,14 @@
 快速入门
 ========
 
-两个简短的程序，各有 C++ 和 Python 版本，以及 MagicQ 对输入何时复制、何时借用的规则。C++ 代码直接
-取自教程各课，由 CTest 构建并运行。``docs/snippets`` 中的 Python 脚本在每次构建文档时运行，页面上的
-输出就是它们在该次构建中打印的结果。请先按 :doc:`install` 构建或安装 MagicQ。
+用 CPU 就能完成下面的计算。Python 用户先安装软件包，C++ 用户按
+:doc:`install` 构建示例。选择下方标签可切换编程语言。
+
+.. code-block:: bash
+
+   python -m pip install magicq==0.7.0
+
+浏览器中直接运行的案例见 :doc:`gallery`。Python 简洁求解接口见 :doc:`frontend`。
 
 含噪的 T 态
 -----------

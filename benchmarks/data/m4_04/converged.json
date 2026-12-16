@@ -1,0 +1,84 @@
+{
+  "backend": "numpy",
+  "seed": 42,
+  "numpy": "2.5.5",
+  "dtype": "complex128",
+  "yastn": "unknown version",
+  "peer_backend": "np",
+  "small": {
+    "max_abs_yastn_pauli": 0.0003242358808856344,
+    "max_imag_yastn_pauli": 1.0177280200447699e-16,
+    "yastn_over_candidate": 13.240808185379818,
+    "converged": false,
+    "min_relative_gap": 0.030750122104447497,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 2,
+    "chi": 8,
+    "sweeps": 4,
+    "largest_bond": 8,
+    "max_abs_pauli": 4.3298697960381105e-15,
+    "residual": 0.02451516769473624,
+    "cpp_residual": 0.024515167694736096,
+    "min_eigenvalue": 0.33925795670613124,
+    "hermiticity_error": 7.672575283025609e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        6.571582984179258,
+        6.293582962825894,
+        6.742666009813547
+      ],
+      "numpy": [
+        6.731499976012856,
+        6.361167004797608,
+        6.833874969743192
+      ],
+      "yastn": [
+        86.41300001181662,
+        89.13049998227507,
+        89.692790992558
+      ]
+    },
+    "cpp_over_candidate": 0.9762434832647332
+  },
+  "target": {
+    "max_abs_yastn_pauli": 7.611241351723058e-05,
+    "max_imag_yastn_pauli": 1.5646488159109625e-16,
+    "yastn_over_candidate": 5.264666674455544,
+    "converged": false,
+    "min_relative_gap": 0.011827173661169588,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 3,
+    "chi": 24,
+    "sweeps": 24,
+    "largest_bond": 24,
+    "max_abs_pauli": 1.9984014443252818e-15,
+    "residual": 4.333295996432245e-14,
+    "cpp_residual": 4.3688276294263895e-14,
+    "min_eigenvalue": 0.347664383157364,
+    "hermiticity_error": 9.90877855375958e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        4058.058583003003,
+        4580.603166017681,
+        5079.284417035524
+      ],
+      "numpy": [
+        1209.8814159980975,
+        1417.7730830269866,
+        1416.794833028689
+      ],
+      "yastn": [
+        7458.952541986946,
+        7683.990541030653,
+        6260.91783301672
+      ]
+    },
+    "cpp_over_candidate": 3.2330744432669225
+  }
+}

@@ -28,6 +28,8 @@ void bind_results(nb::module_ &m) {
                 "W2 = sre2 - 2 S2(rho) in bits. A positive value certifies magic.")
         .def_ro("weight_fourth", &Moments::weight_fourth,
                 "Normalized fourth-moment contributions by Pauli weight 0..N.")
+        .def_ro("weight_second", &Moments::weight_second,
+                "Normalized purity contributions by Pauli weight 0..N. Empty for MPO replicas.")
         .def("__repr__", [](const Moments &r) {
             return "Moments(purity=" + fmt(r.purity) + ", fourth_moment=" + fmt(r.fourth_moment) +
                    ", sre2=" + fmt(r.sre2) + ", witness2=" + fmt(r.witness2) + ")";

@@ -1,0 +1,84 @@
+{
+  "backend": "numpy",
+  "seed": 42,
+  "numpy": "2.5.5",
+  "dtype": "complex128",
+  "yastn": "unknown version",
+  "peer_backend": "np",
+  "small": {
+    "max_abs_yastn_pauli": 0.0003242358808856344,
+    "max_imag_yastn_pauli": 1.0177280200447699e-16,
+    "yastn_over_candidate": 13.494681559280922,
+    "converged": false,
+    "min_relative_gap": 0.030750122104447497,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 2,
+    "chi": 8,
+    "sweeps": 4,
+    "largest_bond": 8,
+    "max_abs_pauli": 4.3298697960381105e-15,
+    "residual": 0.02451516769473624,
+    "cpp_residual": 0.024515167694736096,
+    "min_eigenvalue": 0.33925795670613124,
+    "hermiticity_error": 7.672575283025609e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        6.638084014412016,
+        6.54087500879541,
+        7.423416944220662
+      ],
+      "numpy": [
+        6.687624962069094,
+        6.737750023603439,
+        6.959083024412394
+      ],
+      "yastn": [
+        90.92379099456593,
+        90.80412500770763,
+        91.07249998487532
+      ]
+    },
+    "cpp_over_candidate": 0.9852078202898182
+  },
+  "target": {
+    "max_abs_yastn_pauli": 4.8143651585924596e-05,
+    "max_imag_yastn_pauli": 1.8361452600908078e-16,
+    "yastn_over_candidate": 4.66304953099424,
+    "converged": false,
+    "min_relative_gap": 0.010766327415218213,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 3,
+    "chi": 48,
+    "sweeps": 3,
+    "largest_bond": 48,
+    "max_abs_pauli": 1.7208456881689926e-15,
+    "residual": 0.04993536306785296,
+    "cpp_residual": 0.04993536306785069,
+    "min_eigenvalue": 0.3479572051848198,
+    "hermiticity_error": 9.61954905442396e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        1199.1840000264347,
+        1181.2248339992948,
+        1180.3786659729667
+      ],
+      "numpy": [
+        313.404124986846,
+        321.047457982786,
+        277.1881250082515
+      ],
+      "yastn": [
+        1541.7729589971714,
+        1461.4189580315724,
+        1253.8765839999542
+      ]
+    },
+    "cpp_over_candidate": 3.769014954888907
+  }
+}

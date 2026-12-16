@@ -1,0 +1,33 @@
+OS                           : Linux-6.6.159+-x86_64-with-glibc2.39
+Python Version               : 3.13.18
+CuPy Version                 : 14.0.1
+CuPy Platform                : NVIDIA CUDA
+NumPy Version                : 2.5.5
+SciPy Version                : 1.18.1
+Cython Build Version         : 3.1.4
+Cython Runtime Version       : None
+CUDA Root                    : None
+NVCC PATH                    : None
+CUDA Build Version           : 12090
+CUDA Driver Version          : 13000
+CUDA Runtime Version         : 12090 (linked to CuPy) / 12090 (locally installed)
+CUDA Extra Include Dirs      : ['/content/cu12/lib/python3.13/site-packages/nvidia/cuda_runtime/include']
+cuBLAS Version               : (available)
+cuFFT Version                : 11401
+cuRAND Version               : 10310
+cuSOLVER Version             : (11, 7, 5)
+cuSPARSE Version             : (available)
+NVRTC Version                : (12, 9)
+Thrust Version               : 300102
+CUB Build Version            : 300102
+Jitify Build Version         : <unknown>
+NCCL Build Version           : 22501
+NCCL Runtime Version         : 22803
+cuTENSOR Version             : None
+cuSPARSELt Build Version     : None
+Device 0 Name                : NVIDIA L4
+Device 0 Compute Capability  : 89
+Device 0 PCI Bus ID          : 0000:00:03.0
+[5.00000000e+000 1.81443681e-016 4.10536659e-048 3.14018449e-079
+ 1.95346853e-111]
+Loaded ['/content/cu12/lib/python3.13/site-packages/nvidia/cublas/lib/libcublas.so.12', '/content/cu12/lib/python3.13/site-packages/nvidia/cuda_nvrtc/lib/libnvrtc.so.12', '/content/cu12/lib/python3.13/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12', '/content/cu12/lib/python3.13/site-packages/nvidia/cusolver/lib/libcusolver.so.11']

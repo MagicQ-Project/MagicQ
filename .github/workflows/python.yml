@@ -70,11 +70,23 @@ jobs:
           python -m venv "$RUNNER_TEMP/venv"
           wheel=$(ls dist/*.whl)
           "$RUNNER_TEMP/venv/bin/python" -m pip install "${wheel}[test]"
+      - name: Install optional CPU PyTorch for gradient checks
+        if: matrix.mypy
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pip install "torch>=2.10" --index-url https://download.pytorch.org/whl/cpu'
       # From the repository root, with the pytest settings of pyproject.toml. The sources in
       # python/magicq are not importable as magicq (and lack the compiled _core), so the
       # tests can only import the installed wheel.
       - name: Run tests/python against the installed wheel
         run: '"$RUNNER_TEMP/venv/bin/python" -m pytest'
+      - name: Run the research gallery on CPU
+        if: matrix.mypy
+        env:
+          MPLBACKEND: Agg
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -m pip install "matplotlib>=3.7"
+          "$RUNNER_TEMP/venv/bin/python" -I python/examples/gallery/verify.py
       # From an empty directory, so that -p magicq can only resolve to the installed package.
       - name: Type-check the installed package with mypy --strict
         if: matrix.mypy

@@ -1,0 +1,5 @@
+{"backend": "cuda", "rank": 1, "observed_bond": 1, "error": 0.4840799411938975, "peer_error": 0.22688198356257644, "spread": 0.6018522788698413}
+{"backend": "cuda", "rank": 2, "observed_bond": 2, "error": 0.3614717542139076, "peer_error": 0.13656085890260913, "spread": 0.27871413715898996}
+{"backend": "cuda", "rank": 4, "observed_bond": 4, "error": 6.38378239159465e-16, "peer_error": 5.001163980478147e-16, "spread": 7.408852935082955e-16}
+{"backend": "cuda", "rank": 8, "observed_bond": 4, "error": 6.38378239159465e-16, "peer_error": 5.001163980478147e-16, "spread": 7.408852935082955e-16}
+{"backend": "cuda", "rank": 16, "observed_bond": 4, "error": 6.38378239159465e-16, "peer_error": 5.001163980478147e-16, "spread": 7.408852935082955e-16}

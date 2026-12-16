@@ -1,0 +1,19 @@
+{"magicq": "0.4.0", "target": "cuda12", "cupy": "14.0.1", "runtime": 12090, "visible": 1, "gpus": ["NVIDIA L4"], "nvrtc": [12, 9], "loaded_runtime": 12090}
+........................................................................ [ 31%]
+..............................................................s..s..s.s. [ 62%]
+s.....s..................s.............................................. [ 93%]
+...........sss.                                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_tensor_dispatch.py:8: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/python/test_torch.py:12: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/python/test_torch_mps.py:11: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/python/test_gpu_sweeps.py:33: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:60: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:88: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:135: Requires a GPU-resident MPS
+SKIPPED [1] tests/python/test_gpu_sweeps.py:133: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:190: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_multi_gpu.py:89: Requires two physical CUDA devices
+SKIPPED [2] tests/python/test_workflows.py:121: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [1] tests/python/test_workflows.py:145: could not import 'tenpy': No module named 'tenpy'
+221 passed, 13 skipped in 13.49s

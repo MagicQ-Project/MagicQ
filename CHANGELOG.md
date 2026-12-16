@@ -7,6 +7,52 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
+The previous public release was 0.2.0. Intermediate development builds were
+used for validation. The 0.7.0 release brings their changes together.
+
+### Upgrading
+
+| Existing use | With 0.7.0 |
+|---|---|
+| Python CPU workflows | Upgrade with `python -m pip install -U magicq`. NumPy is the only required runtime dependency. |
+| `dmrg(h, initial, options)` | Retains the native `GroundState` result. Use `dmrg(h, chi=64)` for the new convenience methods. |
+| C++ applications linked to 0.2.0 | Rebuild against the 0.7.0 headers and library. The layout of `Moments` changed. |
+| NVIDIA or PyTorch | Select one matching CUDA extra, or install PyTorch for the desired device. |
+
+### Added
+
+- Spin models under `magicq.models`, a model-based DMRG interface with local measurements, and `magicq.diagnostics()`.
+- Five executable examples covering noise, relaxation, criticality, transport and derivatives. English and Chinese guides link each result to its notebook.
+
+- Automatic factorization of two-site spin operators in large DMRG sweeps and grouped transfers for Pauli strings.
+- Fused CUDA reorthogonalization for real double precision. The CPU solver retries an unconverged SVD on the transpose of a finite matrix.
+- Rank-2048 checks, precision-matched GPU spin-chain comparisons and physical-device validation for independent CUDA workers.
+
+- Real-gauge DMRG for exactly real inputs, bounded channel accumulation for large local solves and earlier Krylov checks for large vectors.
+- Optional segment replay for reduced density matrices and their magic witnesses. Large closed environments share an intermediate across both derivatives on CUDA.
+- Independent Schmidt-rank verification, live memory measurements and precision-matched comparisons of DMRG and tensor contractions.
+- Regression checks for real DMRG followed by complex TDVP and for cold-start nested PyTorch transforms.
+
+- First-order PyTorch gradients through two-site DMRG, TDVP and complex periodic CTMRG sweeps. TDVP and CTMRG support activation recomputation.
+- Portable XOR row shards with input fingerprints and checked host reduction across independent CUDA workers.
+- Reference checks for local gradients and solver comparisons against exact spin-chain and square-lattice densities.
+
+- Two-site DMRG and real-time TDVP with local Krylov solvers, plus directional CTMRG on complex periodic cells.
+- CUDA row partitioning for one state, sample partitioning for batches and device scheduling for independent CTMRG cells.
+- Differentiable PyTorch measurements, channels, gates and local MPS observables with Metal support.
+- Experimental ROCm paths and hardware-specific acceptance checks.
+
+- Optional CUDA kernels for exact Pauli moments, batched noisy dynamics and open-chain TEBD.
+- CPU batch measurements, portable device selection and scans of terminal local depolarization.
+- Versioned MPS checkpoints, restartable XXZ runs and a finite TeNPy import adapter.
+
+### Changed
+
+- Dense moments now return both second- and fourth-power weight spectra. Recompile C++ clients against the 0.7.0 ABI.
+- Improve shape and layout errors for borrowed buffers.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added
@@ -185,7 +231,8 @@ First public release, published as the
   consumer.
 - MIT license and `CITATION.cff`.
 
-[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/MagicQ-Project/MagicQ/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0.2.0...v0.7.0
 [0.2.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/MagicQ-Project/MagicQ/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/MagicQ-Project/MagicQ/compare/v0...v0.1.0

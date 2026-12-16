@@ -25,3 +25,72 @@ documentation build fails if any name in ``magicq.__all__`` is missing from this
    :no-members:
 
 .. magicq-python-api::
+
+Accelerated calculations
+------------------------
+
+For a first example see :doc:`../en/accelerated` or :doc:`../zh/accelerated`.
+The default package works without CuPy. Device arrays and scratch space
+belong to the active CUDA device. The CUDA transform uses complex128. PyTorch accepts single or double
+precision where available.
+
+.. autoclass:: magicq.measurements.NoiseScan
+   :members:
+
+.. automodule:: magicq.gpu
+   :members: DeviceMoments, moments, fourth_moment, sre2
+
+.. automodule:: magicq.gpu_evolution
+   :members: noisy_layers, GpuMPS
+
+Restartable calculations
+------------------------
+
+.. automodule:: magicq.workflows
+   :members: MPSCheckpoint, from_tenpy, save_mps, load_mps, run_xxz
+
+
+Chain solvers
+-------------
+
+.. automodule:: magicq.gpu_sweeps
+   :members: dmrg, tdvp, batch_dmrg, batch_tdvp, GroundState, TimeEvolution
+
+Periodic environments
+---------------------
+
+.. automodule:: magicq.gpu_ctm
+   :members: ctmrg, batch_ctmrg, CtmResult
+
+Distributed measurements
+------------------------
+
+.. automodule:: magicq.multi_gpu
+   :members: moments, fourth_moment, batch_moments, HostMoments, moment_shard, merge_shards, MomentShard
+
+Differentiable calculations
+---------------------------
+
+.. automodule:: magicq.torch
+   :members: TensorMoments, moments, fourth_moment, sre2, witness2, apply_gate, evolve, depolarize
+
+.. automodule:: magicq.torch_mps
+   :members: reduced, local_witness2, apply_gate
+
+.. automodule:: magicq.torch_sweeps
+   :members: xxz, dmrg, tdvp, GroundState, TimeEvolution
+
+.. automodule:: magicq.torch_ctm
+   :members: ctmrg, CtmResult
+
+Python ground states
+--------------------
+
+``magicq.dmrg`` supports both the original native signature documented
+above and the convenience interface below. See the
+:doc:`English guide <../en/frontend>` or :doc:`中文指南 <../zh/frontend>`.
+
+.. automodule:: magicq.models
+   :members: xxz, ising
+
+.. autofunction:: magicq.frontend.dmrg

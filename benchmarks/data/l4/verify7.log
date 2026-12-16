@@ -1,0 +1,7 @@
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+...................................sss.                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/python/test_workflows.py:121: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [1] tests/python/test_workflows.py:145: could not import 'tenpy': No module named 'tenpy'
+180 passed, 3 skipped in 11.51s

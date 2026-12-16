@@ -1,0 +1,4 @@
+..............................s                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_tensor_dispatch.py:16: No Metal GPU
+30 passed, 1 skipped in 4.82s

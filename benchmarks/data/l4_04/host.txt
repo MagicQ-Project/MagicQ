@@ -1,0 +1,4 @@
+CPU(s):                                  12
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+Cpus_allowed_list:	0-11
+max 100000

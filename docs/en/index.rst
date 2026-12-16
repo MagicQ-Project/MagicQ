@@ -1,25 +1,55 @@
 English documentation
 =====================
 
-MagicQ computes nonstabilizerness ("magic") of pure and mixed states on CPUs. Every
-algorithm runs in C++17; the Python module calls the same library with the same names.
-A few specialized C++ routines have no Python binding; :doc:`../api/python` lists them.
+MagicQ measures the quantum resource called magic in pure and mixed states.
+The Python package includes the C++17 CPU kernels. Optional backends support
+CUDA and differentiable calculations. Start with a noisy qubit or run
+a complete spin-chain simulation.
 
-* :doc:`install` builds the C++ library, its tests and programs, and the Python module.
-* :doc:`quickstart` shows the same calculations in C++ and Python side by side, and which
-  inputs MagicQ copies or borrows.
-* :doc:`tutorials/index` walks through the eighteen C++ lessons in ``examples/tutorials``.
-* :doc:`physics` reruns the many-body studies with the programs in ``applications``.
-* :doc:`performance` reruns the CPU measurements with the programs in ``benchmarks``.
-* :doc:`docs` builds this site and lists what the build checks.
-* The :doc:`../api/index` lists every public C++ declaration and Python name.
+.. code-block:: bash
+
+   python -m pip install magicq==0.7.0
+
+.. grid:: 1 1 2 2
+   :gutter: 2
+
+   .. grid-item-card:: First calculation
+      :link: quickstart
+      :link-type: doc
+
+      Compare a witness with exact robustness on a noisy T state.
+
+   .. grid-item-card:: Notebook gallery
+      :link: gallery
+      :link-type: doc
+
+      Run five physics examples in Colab. Start with a CPU.
+
+   .. grid-item-card:: Spin chains
+      :link: frontend
+      :link-type: doc
+
+      Get the ground-state energy, entanglement entropy and a local witness.
+
+   .. grid-item-card:: Hardware guide
+      :link: benchmarks
+      :link-type: doc
+
+      Compare measured errors, run times and memory use.
+
+The API is shared across both languages. :doc:`Python <../api/python>` · :doc:`C++ <../api/cpp/index>`
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    install
    quickstart
+   frontend
+   gallery
    tutorials/index
+   accelerated
+   benchmarks
    physics
    performance
+   publications
    docs

@@ -1,26 +1,50 @@
 Installation
 ============
 
-MagicQ runs on CPUs. Continuous integration builds and tests the C++ library on Linux
-(GCC and Clang) and macOS (Apple Clang), and the Python module on Linux x86-64 and aarch64
-(glibc and musl), macOS on Apple silicon and Intel, and 64-bit Windows. The C++ build needs
-a C++17 compiler and CMake 3.15 or later; Eigen 5.0.1 is vendored in ``third_party/eigen``,
-so the C++ build has no other dependency and works offline.
-
-The current release is MagicQ 0.2.0 (tag ``v0.2.0``, released 2026-12-16). MagicQ 0.1.0
-(tag ``v0.1.0``, released 2026-12-08) was the first release on
-`PyPI <https://pypi.org/project/magicq/>`_ and the first with the Python module. The
-earlier tag ``v0`` contains only the C++ library.
+For a CPU installation use the Python package from
+`PyPI <https://pypi.org/project/magicq/0.7.0/>`_ in a clean environment.
+The prebuilt wheel contains the C++17 kernels. You can run the
+:doc:`quickstart` with just the package and its NumPy dependency.
 
 Python package
 --------------
 
 .. code-block:: sh
 
-   python -m pip install magicq
+   python -m pip install magicq==0.7.0
    python -c "import magicq; print(magicq.__version__)"
 
-The prebuilt wheels for 0.2.0 target standard CPython 3.9 to 3.15 on:
+For NVIDIA hardware choose **one** CuPy build matching your driver and
+toolkit. For differentiation install PyTorch for your device. Python
+and hardware support for these optional packages varies by build.
+
+.. tab-set::
+
+   .. tab-item:: CUDA 12
+
+      .. code-block:: sh
+
+         python -m pip install "magicq[cuda12]==0.7.0"
+
+   .. tab-item:: CUDA 13
+
+      .. code-block:: sh
+
+         python -m pip install "magicq[cuda13]==0.7.0"
+
+   .. tab-item:: PyTorch
+
+      .. code-block:: sh
+
+         python -m pip install "magicq[torch]==0.7.0"
+
+Run ``python -c "import magicq as mq; print(mq.diagnostics())"`` to inspect
+the installation. See :doc:`benchmarks` for the scope of hardware testing.
+
+Wheel availability
+~~~~~~~~~~~~~~~~~~
+
+The prebuilt wheels for 0.7.0 target standard CPython 3.9 to 3.15 on:
 
 * Linux x86-64 and aarch64 with glibc 2.17 or later (manylinux2014);
 * Linux x86-64 and aarch64 with musl 1.2 or later, such as Alpine (musllinux_1_2);
@@ -58,9 +82,12 @@ version pip may compile NumPy from source:
 C++ library, tests and programs
 -------------------------------
 
+Use a C++17 compiler and CMake 3.15 or later. The checkout includes
+Eigen 5.0.1. The C++ library can be built offline after cloning.
+
 .. code-block:: sh
 
-   git clone https://github.com/MagicQ-Project/MagicQ.git
+   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
    cmake --build build --parallel 4
@@ -108,8 +135,8 @@ Install the library and link the exported target ``MagicQ::magicq``:
    :language: cmake
    :caption: tests/consumer/CMakeLists.txt
 
-``find_package(MagicQ 0.1 CONFIG REQUIRED)`` additionally requests a compatible version;
-the package accepts any 0.1.x. Added with ``add_subdirectory`` or ``FetchContent``, MagicQ
+``find_package(MagicQ 0.7 CONFIG REQUIRED)`` additionally requests a compatible version;
+the package accepts any 0.7.x. Added with ``add_subdirectory`` or ``FetchContent``, MagicQ
 builds only the library unless the options above are set.
 
 Python module from source
@@ -124,7 +151,7 @@ them, CMake stops with ``Could NOT find Python (missing: Development.Module)``.
 
 .. code-block:: sh
 
-   git clone https://github.com/MagicQ-Project/MagicQ.git
+   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    python -m pip install .
    python -c "import magicq; print(magicq.__version__)"

@@ -1,0 +1,13 @@
+  <nav class="mq-links" aria-label="Site">
+    {% if pagename.startswith('zh/') and hasdoc('en/' + pagename[3:]) %}
+      <a href="{{ pathto('en/' + pagename[3:]) }}" lang="en">English</a>
+    {% elif pagename.startswith('en/') and hasdoc('zh/' + pagename[3:]) %}
+      <a href="{{ pathto('zh/' + pagename[3:]) }}" lang="zh-Hans">中文</a>
+    {% else %}
+      <a href="{{ pathto('en/index') }}">EN</a>
+      <a href="{{ pathto('zh/index') }}" lang="zh-Hans">中文</a>
+    {% endif %}
+    <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
+    <a href="https://pypi.org/project/magicq/{{ release }}/">v{{ release }}</a>
+  </nav>
+{% include "!sidebar/brand.html" %}

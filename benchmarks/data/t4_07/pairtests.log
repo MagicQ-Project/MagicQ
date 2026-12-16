@@ -1,0 +1,12 @@
+...........................s..s..s.s.s......s.......s..s..s              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_gpu_sweeps.py:33: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:60: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:88: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:135: Requires a GPU-resident MPS
+SKIPPED [1] tests/python/test_gpu_sweeps.py:133: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:195: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:243: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:261: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:281: Requested GPU device unavailable
+50 passed, 9 skipped in 8.05s

@@ -34,8 +34,13 @@ void same(const Moments &a, const Moments &b) {
     near(a.witness2, b.witness2);
     if (!a.weight_fourth.empty() && !b.weight_fourth.empty()) {
         check(a.weight_fourth.size() == b.weight_fourth.size(), "weight dimensions");
-        for (std::size_t k = 0; k < a.weight_fourth.size(); ++k)
+        check(a.weight_second.size() == a.weight_fourth.size() &&
+                  b.weight_second.size() == b.weight_fourth.size(),
+              "purity weight dimensions");
+        for (std::size_t k = 0; k < a.weight_fourth.size(); ++k) {
             near(a.weight_fourth[k], b.weight_fourth[k]);
+            near(a.weight_second[k], b.weight_second[k]);
+        }
     }
 }
 template <class F> void rejects(F &&f) {
@@ -123,6 +128,7 @@ void pure() {
     for (unsigned threads : {0u, 1u, 2u, 3u, 7u})
         same(moments(a, threads), exact);
     same(moments(rho), exact);
+    near(std::accumulate(exact.weight_second.begin(), exact.weight_second.end(), 0.), exact.purity);
     near(std::accumulate(exact.weight_fourth.begin(), exact.weight_fourth.end(), 0.),
          exact.fourth_moment);
     pauli_blocks(a, [&](auto x, const auto &row) {
@@ -155,6 +161,15 @@ void mixed() {
     auto r = Density::mixture({.37, .63}, {fixture(3, 43), fixture(3, 56)});
     same(moments(r, 3), reference_moments(r));
     near(moments(r).purity, r.purity());
+    const auto baseline = moments(r);
+    for (double noise : {0., .03, .4, 1.}) {
+        auto depolarized = r;
+        for (unsigned site = 0; site < r.qubits(); ++site)
+            depolarized.depolarize(site, noise);
+        same(terminal_depolarization(baseline, noise), reference_moments(depolarized));
+    }
+    rejects([&] { terminal_depolarization(baseline, 1.01); });
+    rejects([&] { terminal_depolarization(Moments{}, .5); });
     pauli_blocks(r, [&](auto x, const auto &row) {
         for (std::size_t z = 0; z < row.size(); ++z)
             near(row[z], independent_pauli(r, x, z));

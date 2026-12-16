@@ -1,0 +1,1 @@
+tensorflow 2.21.0 explicit DLPack capsule via CuPy absolute error 1.7763568394002505e-15

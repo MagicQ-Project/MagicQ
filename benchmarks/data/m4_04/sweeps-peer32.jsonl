@@ -1,0 +1,18 @@
+{"sites": 32, "bond": 64, "sweeps": 5, "repeat": 3, "threads": 2, "backend": "numpy", "quimb": "1.16.0", "numpy": "2.5.5", "cutoff": 1e-12, "tolerance": 1e-10, "initial_jitter": 0, "krylov_dimension": 32, "dtype": "complex128", "model": "open Heisenberg S=1/2, J=1, Neel"}
+{"method": "quimb_cpu", "rep": 0, "warmup": true, "seconds": 4.56288299994776, "energy": -13.997315617984684, "energy_shift": 9.894307595459395e-13, "actual_sweeps": 5, "chi": 64}
+{"method": "magicq_cpp_cpu", "rep": 0, "warmup": true, "seconds": 4.042071082978509, "energy": -13.99731561798485, "energy_shift": 1.1031175972675555e-12, "actual_sweeps": 5, "chi": 64}
+{"method": "magicq_numpy", "rep": 0, "warmup": true, "seconds": 2.243938541971147, "energy": -13.99731561798469, "energy_shift": 1.0622613899613498e-12, "actual_sweeps": 5, "chi": 64}
+{"rep": 0, "spread": 1.652011860642233e-13, "matched": true}
+{"method": "magicq_numpy", "rep": 1, "warmup": false, "seconds": 2.3137980839819647, "energy": -13.99731561798469, "energy_shift": 1.0622613899613498e-12, "actual_sweeps": 5, "chi": 64}
+{"method": "magicq_cpp_cpu", "rep": 1, "warmup": false, "seconds": 4.457710166985635, "energy": -13.99731561798485, "energy_shift": 1.1031175972675555e-12, "actual_sweeps": 5, "chi": 64}
+{"method": "quimb_cpu", "rep": 1, "warmup": false, "seconds": 5.244520082953386, "energy": -13.997315617984684, "energy_shift": 9.894307595459395e-13, "actual_sweeps": 5, "chi": 64}
+{"rep": 1, "spread": 1.652011860642233e-13, "matched": true}
+{"method": "quimb_cpu", "rep": 2, "warmup": false, "seconds": 3.9982827919884585, "energy": -13.997315617984684, "energy_shift": 9.894307595459395e-13, "actual_sweeps": 5, "chi": 64}
+{"method": "magicq_cpp_cpu", "rep": 2, "warmup": false, "seconds": 3.6196615830413066, "energy": -13.99731561798485, "energy_shift": 1.1031175972675555e-12, "actual_sweeps": 5, "chi": 64}
+{"method": "magicq_numpy", "rep": 2, "warmup": false, "seconds": 1.616001749993302, "energy": -13.99731561798469, "energy_shift": 1.0622613899613498e-12, "actual_sweeps": 5, "chi": 64}
+{"rep": 2, "spread": 1.652011860642233e-13, "matched": true}
+{"method": "magicq_numpy", "rep": 3, "warmup": false, "seconds": 1.77972408401547, "energy": -13.99731561798469, "energy_shift": 1.0622613899613498e-12, "actual_sweeps": 5, "chi": 64}
+{"method": "magicq_cpp_cpu", "rep": 3, "warmup": false, "seconds": 3.6269592079916038, "energy": -13.99731561798485, "energy_shift": 1.1031175972675555e-12, "actual_sweeps": 5, "chi": 64}
+{"method": "quimb_cpu", "rep": 3, "warmup": false, "seconds": 3.198615666013211, "energy": -13.997315617984684, "energy_shift": 9.894307595459395e-13, "actual_sweeps": 5, "chi": 64}
+{"rep": 3, "spread": 1.652011860642233e-13, "matched": true}
+{"median_seconds": {"quimb_cpu": 3.9982827919884585, "magicq_cpp_cpu": 3.6269592079916038, "magicq_numpy": 1.77972408401547}}

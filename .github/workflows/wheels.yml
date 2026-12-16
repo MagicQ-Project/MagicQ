@@ -118,12 +118,16 @@ jobs:
         run: '"$RUNNER_TEMP/venv/bin/python" -m pytest'
 
   wheels:
-    name: Wheels ${{ matrix.platform }}
+    name: Wheels ${{ matrix.platform }} (${{ matrix.pythons }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
+        # Split slow release builds by interpreter. Pull requests still build
+        # one wheel per system. The final release job checks the full set.
+        platform: [windows-amd64, musllinux-x86_64, macos-arm64, macos-x86_64, musllinux-aarch64, linux-x86_64, linux-aarch64]
+        pythons: ${{ fromJSON(inputs.full && '["cp39 cp310", "cp311 cp312 cp313", "cp314 cp315"]' || '["cp313"]') }}
         include:
           - platform: linux-x86_64
             os: ubuntu-24.04
@@ -150,6 +154,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Select this group of Python versions
+        env:
+          PYTHONS: ${{ matrix.pythons }}
+          TARGET: ${{ matrix.build }}
+        run: |
+          selectors=()
+          for tag in $PYTHONS; do selectors+=("$tag-$TARGET"); done
+          echo "CIBW_BUILD=${selectors[*]}" >> "$GITHUB_ENV"
       - name: Build, repair and test the wheels
         uses: pypa/cibuildwheel@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5
         with:
@@ -157,7 +169,6 @@ jobs:
         env:
           # The manylinux2014 and musllinux_1_2 2026.10.26 images carry CPython 3.9-3.15;
           # manylinux2014 has GCC 10.
-          CIBW_BUILD: ${{ format(inputs.full && 'cp3*-{0}' || 'cp313-{0}', matrix.build) }}
           CIBW_SKIP: cp3*t-*
           CIBW_ARCHS: native
           CIBW_MANYLINUX_X86_64_IMAGE: manylinux2014
@@ -178,14 +189,14 @@ jobs:
           CIBW_TEST_ENVIRONMENT_LINUX: PIP_ONLY_BINARY=numpy
           CIBW_TEST_SKIP: cp314-manylinux_* cp315-manylinux_*
       - name: Set up CPython 3.14 and 3.15 for the remaining manylinux wheels
-        if: startsWith(matrix.platform, 'linux-') && inputs.full
+        if: startsWith(matrix.platform, 'linux-') && contains(matrix.pythons, 'cp314')
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: |
             3.14
             3.15
       - name: Test the CPython 3.14 and 3.15 manylinux wheels on the runner (glibc 2.39)
-        if: startsWith(matrix.platform, 'linux-') && inputs.full
+        if: startsWith(matrix.platform, 'linux-') && contains(matrix.pythons, 'cp314')
         run: |
           for version in 3.14 3.15; do
             tag="cp${version/./}"
@@ -203,7 +214,7 @@ jobs:
       - name: Check the wheels (one version, every CPython, release platform tags)
         env:
           PLATFORM: ${{ matrix.platform }}
-          PYTHONS: ${{ inputs.full && 'cp39 cp310 cp311 cp312 cp313 cp314 cp315' || 'cp313' }}
+          PYTHONS: ${{ matrix.pythons }}
         run: |
           # One --python argument per CPython tag in PYTHONS.
           # shellcheck disable=SC2086
@@ -211,6 +222,6 @@ jobs:
             --python $PYTHONS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: wheels-${{ matrix.platform }}
+          name: wheels-${{ matrix.platform }}-${{ strategy.job-index }}
           path: wheelhouse/*.whl
           if-no-files-found: error

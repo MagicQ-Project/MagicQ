@@ -1,11 +1,16 @@
 Quickstart
 ==========
 
-Two short programs, each in C++ and in Python, and the rules for which inputs MagicQ
-copies and which it borrows. The C++ code is included from the tutorial lessons, which
-CTest builds and runs. The Python scripts in ``docs/snippets`` run during every
-documentation build, and the output shown is what they printed in that build. Build or
-install MagicQ first, as described in :doc:`install`.
+Start with the Python package on any supported CPU. For C++, follow
+:doc:`install` to build the examples. Select a language below to run the
+same calculation in either interface.
+
+.. code-block:: bash
+
+   python -m pip install magicq==0.7.0
+
+For a browser session, open the :doc:`notebook gallery <gallery>`.
+For the short Python solver interface, see :doc:`frontend`.
 
 A noisy T state
 ---------------

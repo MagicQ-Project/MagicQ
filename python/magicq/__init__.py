@@ -1,4 +1,4 @@
-"""Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs.
+"""Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs and optional CUDA devices.
 
 The Python names follow the C++ library::
 
@@ -59,9 +59,10 @@ from ._core import (
     ThreadTuning,
     Truncation,
     __version__,
+    batch_moments,
+    terminal_depolarization,
     bell_magic,
     charge_asymmetry,
-    dmrg,
     evolve_exact,
     fourth_moment,
     gibbs,
@@ -105,7 +106,17 @@ from ._core import (
     xxz_step,
 )
 
+from . import models as models
+from .frontend import DMRGResult, diagnostics, dmrg
+from .measurements import measure, noise_scan
+
 __all__ = [
+    "DMRGResult",
+    "diagnostics",
+    "measure",
+    "noise_scan",
+    "batch_moments",
+    "terminal_depolarization",
     "BellMagic",
     "BlockMoment",
     "ChargeAsymmetry",

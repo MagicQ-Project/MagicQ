@@ -1,0 +1,46 @@
+{"magicq": "0.7.0", "target": "metal", "torch": "2.15.0", "hip": null, "torch_cuda": null}
+.sssssssss......................s..ss................................... [ 17%]
+....................................s..ss.s.s.s....s...s.s.s.s..ss.ss.ss [ 35%]
+.ss.sss..ss.ss......ss.ss.ss...........ssss.s........................... [ 53%]
+..........ssssss..........................s..............ss.s........... [ 71%]
+........................................................................ [ 89%]
+............s....s.....ssss..........sss.                                [100%]
+=========================== short test summary info ============================
+SKIPPED [6] tests/python/test_acceleration.py:40: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_acceleration.py:80: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_acceleration.py:90: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_acceleration.py:111: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_chain_interacting.py:32: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [2] tests/python/test_chain_peer.py:75: could not import 'quimb.tensor': No module named 'quimb'
+SKIPPED [1] tests/python/test_gpu_ctm.py:27: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_ctm.py:47: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_ctm.py:71: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_ctm.py:87: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_ctm.py:102: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_ctm.py:162: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_evolution.py:24: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_evolution.py:36: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_evolution.py:54: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_evolution.py:70: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_evolution.py:96: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:33: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:60: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:88: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_gpu_sweeps.py:135: Requires a GPU-resident MPS
+SKIPPED [2] tests/python/test_gpu_sweeps.py:133: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:159: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:195: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:243: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:261: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_gpu_sweeps.py:281: could not import 'cupy': No module named 'cupy'
+SKIPPED [5] tests/python/test_multi_gpu.py:35: could not import 'cupy': No module named 'cupy'
+SKIPPED [6] tests/python/test_pair_action.py:22: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_rank_benchmark.py:61: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_sweep_precision.py:13: could not import 'cupy': No module named 'cupy'
+SKIPPED [1] tests/python/test_tensor_dispatch.py:14: No NVIDIA or AMD GPU
+SKIPPED [1] tests/python/test_torch_sweeps.py:39: No CUDA or HIP device
+SKIPPED [1] tests/python/test_torch_sweeps.py:138: No CUDA or HIP device
+SKIPPED [4] tests/python/test_transfer.py:33: could not import 'cupy': No module named 'cupy'
+SKIPPED [2] tests/python/test_workflows.py:121: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [1] tests/python/test_workflows.py:145: could not import 'tenpy': No module named 'tenpy'
+333 passed, 68 skipped in 6.65s

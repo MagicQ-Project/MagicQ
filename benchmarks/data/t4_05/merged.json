@@ -1,0 +1,1 @@
+{"gpus": ["NVIDIA L4", "Tesla T4"], "qubits": 18, "interval_overlap_s": 0.0, "errors": {"purity": 0.0, "fourth_moment": 1.6940658945086007e-21, "sre2": 0.0, "witness2": 0.0, "weight_second": 0.0, "weight_fourth": 3.1763735522036263e-21}, "sre2": 16.000016340729317}

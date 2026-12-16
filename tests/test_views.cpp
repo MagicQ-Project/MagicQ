@@ -31,7 +31,8 @@ Amplitudes random_state(unsigned n, std::mt19937_64 &rng) {
 }
 bool same(const Moments &a, const Moments &b) {
     return a.purity == b.purity && a.fourth_moment == b.fourth_moment && a.sre2 == b.sre2 &&
-           a.witness2 == b.witness2 && a.weight_fourth == b.weight_fourth;
+           a.witness2 == b.witness2 && a.weight_fourth == b.weight_fourth &&
+           a.weight_second == b.weight_second;
 }
 template <class Call> std::string message(Call &&call) {
     try {

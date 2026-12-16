@@ -1,6 +1,8 @@
 // Magic measures of dense states, including the borrowed NumPy path.
 #include "common.hpp"
 #include "core/views.hpp"
+#include "parallel/workers.hpp"
+#include <nanobind/stl/string.h>
 #include <nanobind/stl/optional.h>
 #include <nanobind/stl/vector.h>
 
@@ -15,15 +17,77 @@ namespace {
 // One binding takes both shapes, so the type stub has a single array signature: a type
 // checker cannot tell two NDArray[complex128] overloads apart by their number of dimensions.
 using ArrayIn = nb::ndarray<const Complex, nb::c_contig, nb::device::cpu>;
-template <class F> auto borrowed(const ArrayIn &a, F &&f) {
-    if (a.ndim() != 1 && a.ndim() != 2)
-        throw nb::type_error("a borrowed array must be a state vector (1-D) or a density matrix (2-D)");
+// Keep the strict type stub, but diagnose layout and dtype errors before entering a kernel.
+using ArrayArg = nb::typed<nb::handle, ArrayIn>;
+ArrayIn checked_array(ArrayArg input) {
+    ArrayIn a;
+    if (!nb::try_cast(input, a, false)) {
+        auto attr = [&](const char *key) {
+            return nb::cast<std::string>(nb::str(nb::getattr(input, key, nb::str("unknown"))));
+        };
+        const auto msg = "expected a C-contiguous complex128 CPU array, received shape " +
+                         attr("shape") + ", dtype " + attr("dtype") + ", strides " +
+                         attr("strides") + ". For NumPy use np.require(a, dtype=np.complex128, "
+                         "requirements=['C', 'A']) to allow a copy.";
+        throw nb::type_error(msg.c_str());
+    }
     require_aligned(a.data());
+    return a;
+}
+template <class F> auto borrowed(ArrayArg input, F &&f) {
+    const auto a = checked_array(input);
+    if (a.ndim() != 1 && a.ndim() != 2)
+        throw nb::type_error("expected a state vector (D,) or density matrix (D, D). "
+                             "Use batch_moments(array, kind='density') for a stack of matrices.");
+    if (a.ndim() == 2 && a.shape(0) != a.shape(1))
+        throw std::invalid_argument("density matrix must be square, got shape (" +
+                                    std::to_string(a.shape(0)) + ", " + std::to_string(a.shape(1)) +
+                                    "). Use batch_moments(array, kind='state') for rows of states.");
     const Complex *data = a.data();
     const bool matrix = a.ndim() == 2;
     const std::size_t rows = a.shape(0), cols = matrix ? a.shape(1) : 0;
     nb::gil_scoped_release unlocked;
     return matrix ? f(detail::borrow_density(data, rows, cols)) : f(detail::borrow_state(data, rows));
+}
+std::vector<Moments> batch_moments(ArrayArg input, const std::string &kind, unsigned threads) {
+    const bool density = kind == "density";
+    detail::require(density || kind == "state", "kind must be 'state' or 'density'");
+    const auto a = checked_array(input);
+    if (density)
+        detail::require(a.ndim() == 3 && a.shape(1) == a.shape(2),
+                        "kind='density' needs shape (batch, D, D)");
+    else
+        detail::require(a.ndim() == 2, "kind='state' needs shape (batch, D)");
+    const std::size_t rows = a.shape(0), d = a.shape(1);
+    detail::logdim(d);
+    if (!rows)
+        return {};
+    const auto stride = density ? detail::mul(d, d) : d;
+    detail::mul(rows, stride);
+    const Complex *data = a.data();
+    nb::gil_scoped_release unlocked;
+    // Use one team across independent inputs. A single input keeps mask-level parallelism.
+    // The dense workload grows quadratically in d, so B inputs cost about sqrt(B)*d
+    // in the dimension-based automatic thread heuristic.
+    const auto budget = threads ? threads : detail::automatic_threads(
+        detail::mul(d, static_cast<std::size_t>(std::sqrt(rows))));
+    const auto workers = std::min<std::size_t>(rows, budget);
+    const unsigned inner = rows == 1 ? budget : 1;
+    std::vector<Moments> out(rows);
+    detail::run_workers(workers, [&](std::size_t t, const std::atomic<bool> &cancelled) {
+        const auto size = rows / workers, extra = rows % workers;
+        const auto begin = t * size + std::min(t, extra), end = begin + size + (t < extra);
+        for (auto i = begin; i < end && !cancelled.load(std::memory_order_relaxed); ++i) {
+            const auto *row = data + i * stride;
+            try {
+                out[i] = density ? detail::moments(detail::borrow_density(row, d, d), inner)
+                                 : detail::moments(detail::borrow_state(row, d), inner);
+            } catch (const std::invalid_argument &e) {
+                throw std::invalid_argument("batch entry " + std::to_string(i) + ": " + e.what());
+            }
+        }
+    });
+    return out;
 }
 const char *borrow_note = "A NumPy array is read in place without a copy: a vector is a pure state "
                           "and a square matrix a density matrix. It must be complex128, C-contiguous "
@@ -48,7 +112,7 @@ void bind_measures(nb::module_ &m) {
         "state"_a, "threads"_a = 1);
     m.def(
         "moments",
-        [](const ArrayIn &a, unsigned threads) {
+        [](ArrayArg a, unsigned threads) {
             return borrowed(a, [&](const auto &v) { return detail::moments(v, threads); });
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
@@ -67,10 +131,19 @@ void bind_measures(nb::module_ &m) {
         "state"_a, "threads"_a = 1);
     m.def(
         "fourth_moment",
-        [](const ArrayIn &a, unsigned threads) {
+        [](ArrayArg a, unsigned threads) {
             return borrowed(a, [&](const auto &v) { return detail::fourth_moment(v, threads); });
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
+
+    m.def("batch_moments", &batch_moments, "array"_a.noconvert(), "kind"_a = "state",
+          "threads"_a = 0,
+          "Exact moments in input order. Use kind='state' for (batch, D) and kind='density' "
+          "for (batch, D, D). The aligned, C-contiguous complex128 array is borrowed without "
+          "copies. Do not modify it until the call returns. Threads limit total worker count.");
+    m.def("terminal_depolarization", &terminal_depolarization, "moments"_a, "p"_a,
+          "Rescale both Pauli spectra after independent, equal-strength local depolarization "
+          "on all qubits at the end of a circuit. Use dense moments as input.");
 
     m.def(
         "reference_moments",

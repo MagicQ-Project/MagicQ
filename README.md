@@ -13,18 +13,23 @@
 [![PyPI version](https://img.shields.io/pypi/v/magicq.svg)](https://pypi.org/project/magicq/)
 [![arXiv paper](https://img.shields.io/badge/arXiv-2612.20433-b31b1b.svg)](https://arxiv.org/abs/2612.20433)
 
-<p align="center"><strong>Quantum magic on your CPU</strong><br>
-<a href="https://magicq-project.github.io/MagicQ/en/quickstart.html">Quickstart</a> ·
-<a href="https://magicq-project.github.io/MagicQ/zh/index.html">中文文档</a> ·
-<a href="https://magicq-project.github.io/MagicQ/api/python.html">Python API</a> ·
-<a href="https://magicq-project.github.io/MagicQ/api/cpp/index.html">C++ API</a> ·
-<a href="#citation">Cite</a></p>
+<p align="center">
+  <strong>Quantum magic, from a single qubit to many-body systems</strong><br>
+  <a href="https://magicq-project.github.io/MagicQ/en/quickstart.html">Quickstart</a> ·
+  <a href="https://magicq-project.github.io/MagicQ/en/gallery.html">Gallery</a> ·
+  <a href="https://magicq-project.github.io/MagicQ/en/benchmarks.html">Benchmarks</a> ·
+  <a href="https://magicq-project.github.io/MagicQ/api/python.html">Python API</a> ·
+  <a href="https://magicq-project.github.io/MagicQ/api/cpp/index.html">C++ API</a> ·
+  <a href="https://magicq-project.github.io/MagicQ/zh/">中文文档</a>
+</p>
 
-MagicQ measures nonstabilizerness in pure and mixed many-body states. Start with a noisy qubit in Python, then follow the same resource through a spin chain or a two-dimensional lattice. The calculations run in C++17. No GPU is required.
+**MagicQ** measures nonstabilizerness in pure and mixed quantum states. Build
+a noisy circuit, prepare a spin chain or follow a subsystem through a quench.
+The default Python package runs on a **CPU** with a C++17 core and NumPy.
+Optional CUDA kernels handle large contractions. PyTorch tracks derivatives
+through measurements and finite tensor-network calculations.
 
-## Try a noisy T state
-
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/python/examples/noisy_magic.ipynb)
+## Start on a CPU
 
 ```bash
 python -m pip install --upgrade magicq
@@ -37,41 +42,90 @@ psi = mq.State.plus(1)
 mq.Circuit(1).t(0).apply(psi)
 rho = mq.Density.pure(psi)
 rho.depolarize(0, 0.2)
-print(f"Pure-state M2    {mq.moments(psi).sre2:.6f}")
-print(f"Noisy witness    {mq.moments(rho).witness2:.6f}")
-print(f"Noisy robustness {mq.robustness(rho):.6f}")
+print(mq.moments(psi).sre2)    #  0.415037...
+print(mq.moments(rho).witness2)  # -0.127706...
+print(mq.robustness(rho))      #  1.131371...
 ```
 
-```text
-Pure-state M2    0.415037
-Noisy witness    -0.127706
-Noisy robustness 1.131371
+The noisy qubit still has magic. Its robustness exceeds one even though
+the witness is negative. A positive witness certifies magic, while a
+nonpositive result leaves the question open.
+
+[![Open the noise experiment in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb)
+
+[![Magic diagnostics along a depolarizing noise path](https://raw.githubusercontent.com/MagicQ-Project/MagicQ/v0.7.0/docs/_static/gallery/noise.png)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb)
+
+## From a Hamiltonian to a local measurement
+
+```python
+import magicq as mq
+
+model = mq.models.xxz(8, delta=1.0)
+run = mq.dmrg(model, chi=16, device="auto")
+print(round(run.energy, 6))         # -3.374933
+print(round(run.entanglement(), 6)) #  0.659277 bits across the central cut
+print(round(run.magic(), 6))        # -2.336517 for the middle pair
 ```
 
-The witness has gone negative, yet the noisy qubit still has magic. Robustness above one certifies it. [Sweep the noise strength](https://github.com/MagicQ-Project/MagicQ/blob/main/python/examples/noisy_t_state.py) to see where the two diagnostics part ways.
+Here `auto` uses native C++ on the CPU. Use `device="cuda"` to request
+an NVIDIA GPU. For differentiable input, pass a PyTorch tensor as
+`delta` and `auto` follows the tensor. The [model guide](https://magicq-project.github.io/MagicQ/en/frontend.html)
+explains truncation, precision and how to choose sites. Check more than
+one bond cap before interpreting a calculation.
+
+## Five reproducible experiments
+
+Each link opens an executable notebook in Colab. The examples run on CPU.
+
+| Experiment | What to look for |
+|---|---|
+| [Noisy magic](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb) | Where a mixed-state witness stops detecting magic |
+| [Magic Mpemba effect](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb) | Relaxation from different initial states in a finite system |
+| [Quantum criticality](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb) | Ground-state properties across an Ising field sweep |
+| [Spreading](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/spreading.ipynb) | Local measurements during spin-chain evolution |
+| [Differentiable magic](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb) | Check the sensitivity of a quantum resource to a control parameter |
+
+[![Spin-chain criticality](https://raw.githubusercontent.com/MagicQ-Project/MagicQ/v0.7.0/docs/_static/gallery/criticality.png)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb)
 
 ## Choose a calculation
 
-| Question | Starting point | Availability |
-|---|---|---|
-| Does noise erase magic? | [Mixed-state witnesses and robustness](python/examples/noisy_t_state.py) | PyPI |
-| How much magic is in a ground state? | [Ising chain](python/examples/ising_chain.py) | PyPI |
-| How does a subsystem evolve? | [TEBD and TDVP](python/examples/tensor_dynamics.py) | PyPI ≥ 0.2.0 |
-| Can I stay in one charge sector? | [U(1) DMRG and TDVP](python/examples/sector_cell.py) | PyPI ≥ 0.2.0 |
-| Can I simulate a finite grid? | [PEPS dynamics](python/examples/charge_grid.py) | PyPI ≥ 0.2.0 |
-| How do I measure an infinite lattice? | [Complex multi-site CTMRG](python/examples/infinite.py) | PyPI ≥ 0.2.0 |
-| Can neighbouring sites have different dimensions? | [Qubit–qutrit Full Update](python/examples/qudit.py) | PyPI ≥ 0.2.0 |
+| Task | Starting point |
+|---|---|
+| Exact Pauli moments, stabilizer Rényi entropy | [Streamed XOR–FWHT on CPU](https://magicq-project.github.io/MagicQ/en/quickstart.html) |
+| Mixed-state witnesses, robustness and Bell magic | [Python reference](https://magicq-project.github.io/MagicQ/api/python.html) |
+| Noisy circuits and batches | [Hardware guide](https://magicq-project.github.io/MagicQ/en/accelerated.html) |
+| DMRG, TEBD, TDVP and charge sectors | [Spin chains](https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/sector_cell.py) |
+| PEPS, periodic iPEPS, CTMRG and Full Update | [Mixed local dimensions](https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/qudit.py) |
+| PyTorch derivatives of ground states and quenches | [Differentiable sweeps](https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/docs/TORCH_SWEEPS.md) |
+| Restarting an evolution or importing a TeNPy state | [Checkpoints](https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/docs/WORKFLOWS.md) |
 
-**Dense calculations.** The XOR–FWHT kernel pairs Hermitian entries and streams Pauli moments. You can compute a fourth moment without storing the full Pauli spectrum. The exact calculation still grows exponentially with qubit count. Reuse a validated `Density` for repeated measurements.
+Dense Pauli calculations grow exponentially. For a long chain use an MPS and
+measure a small reduced state, or sample the chain with controlled uncertainty.
+[18 tutorials](https://magicq-project.github.io/MagicQ/en/tutorials/index.html) cover the basics.
+[Applications](https://magicq-project.github.io/MagicQ/en/physics.html) connect the algorithms to research results.
 
-**Tensor networks.** Use a matrix product state for long chains and a density MPO for mixed subsystems. On a periodic grid, `ctmrg_all` shares one environment across the cell. Check both the corner residual and the change with boundary dimension. [Read the CPU measurements and limitations](benchmarks/INFINITE.md).
+## Optional acceleration
+
+Choose a CuPy build matching your CUDA installation. Install only one of
+`magicq[cuda12]` or `magicq[cuda13]`. For gradients, install PyTorch for the
+desired device. Run `python -c "import magicq as mq; print(mq.diagnostics())"`
+to check what your Python environment sees.
+
+[GPU notebook](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/accelerated.ipynb)
+· [Installation](https://magicq-project.github.io/MagicQ/en/install.html) · [Measured performance](https://magicq-project.github.io/MagicQ/en/benchmarks.html)
+
+The [A100 experiments](https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/benchmarks/SWEEPS.md) check all neighboring pairs
+on 96- and 128-site chains. A separate 22-site benchmark reaches Schmidt rank
+2,048 on one cut. Two independent CUDA hosts passed a distributed Pauli check.
+Single-host multi-GPU scaling and physical ROCm execution remain unverified.
+Metal support covers selected PyTorch operations.
 
 ## Build from source
 
-[MagicQ 0.2.0](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.2.0) includes all the examples above. To build the same version locally, use a fresh environment with a C++17 compiler.
+[MagicQ 0.7.0](https://github.com/MagicQ-Project/MagicQ/releases/tag/v0.7.0) requires a C++17 compiler, CMake and Python development headers to build locally.
 
 ```bash
-git clone --branch v0.2.0 https://github.com/MagicQ-Project/MagicQ.git
+git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
 cd MagicQ
 python -m pip install .
 python python/examples/qudit.py
@@ -97,15 +151,9 @@ int main() {
 }
 ```
 
-Use `find_package(MagicQ CONFIG REQUIRED)` and link `MagicQ::magicq`. See the [complete consumer project](tests/consumer) and [installation guide](https://magicq-project.github.io/MagicQ/en/install.html).
+Use `find_package(MagicQ CONFIG REQUIRED)` and link `MagicQ::magicq`. See the [complete consumer project](https://github.com/MagicQ-Project/MagicQ/tree/v0.7.0/tests/consumer) and [installation guide](https://magicq-project.github.io/MagicQ/en/install.html).
 
 </details>
-
-## Learn and reproduce
-
-* [18 guided examples](https://magicq-project.github.io/MagicQ/en/tutorials/index.html) introduce states, gates, resource measures and tensor networks.
-* [Physics guide](https://magicq-project.github.io/MagicQ/en/physics.html) connects the [paper](https://arxiv.org/abs/2612.20433) to [runnable applications](applications) and [reference data](applications/data).
-* [CPU guide](https://magicq-project.github.io/MagicQ/en/performance.html) covers timing protocols and their limits.
 
 ## Citation
 

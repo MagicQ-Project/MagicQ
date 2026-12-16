@@ -21,7 +21,11 @@ find_package(nanobind CONFIG REQUIRED)
 # The extension and the package's pure-Python files share one build directory, so the
 # stub generator imports magicq._core exactly as an installed wheel would.
 set(magicq_package_dir "${CMAKE_CURRENT_BINARY_DIR}/magicq")
-configure_file(magicq/__init__.py "${magicq_package_dir}/__init__.py" COPYONLY)
+file(GLOB magicq_modules CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/magicq"
+  "magicq/*.py" "magicq/*.cu" "magicq/py.typed")
+foreach(file IN LISTS magicq_modules)
+  configure_file(magicq/${file} "${magicq_package_dir}/${file}" COPYONLY)
+endforeach()
 
 nanobind_add_module(_core NB_STATIC
   src/module.cpp

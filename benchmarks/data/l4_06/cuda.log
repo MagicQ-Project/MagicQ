@@ -1,0 +1,28 @@
+{"magicq": "0.6.0", "target": "cuda13", "cupy": "14.0.1", "runtime": 13000, "visible": 1, "gpus": ["NVIDIA L4"], "nvrtc": [13, 0], "loaded_runtime": 13000, "torch": "2.14.1+cu130", "hip": null, "torch_cuda": "13.0", "network_grad": [{"pci_bus_id": "0000:00:03.0", "device": "cuda:0", "chain": {"witness2": -2.793610662239038, "gradient": [-0.13094514796971193, 0.010191122577427275, -0.05089548880991592], "max_error": 2.0853910265294928e-10}, "cell": {"witness2": -0.7755525121891746, "gradient": [0.22760785001085837, 0.10556600995503736], "max_error": 2.2681775901922663e-10}}]}
+........................................................................ [ 20%]
+..............................................................s..s..s.s. [ 40%]
+s.....s.......s..s..s..............s.................................... [ 61%]
+..................s..s.................................................. [ 81%]
+..............................................................sss.       [100%]
+=============================== warnings summary ===============================
+tests/python/test_torch.py::test_cold_walsh_cache_under_func[None]
+  /usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_gpu_sweeps.py:33: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:60: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:88: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:135: Requires a GPU-resident MPS
+SKIPPED [1] tests/python/test_gpu_sweeps.py:133: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:190: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:238: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:256: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:276: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_multi_gpu.py:89: Requires two physical CUDA devices
+SKIPPED [1] tests/python/test_sweep_precision.py:19: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_tensor_dispatch.py:16: No Metal GPU
+SKIPPED [2] tests/python/test_workflows.py:121: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [1] tests/python/test_workflows.py:145: could not import 'tenpy': No module named 'tenpy'
+339 passed, 15 skipped, 1 warning in 27.20s

@@ -1,0 +1,90 @@
+{
+  "backend": "numpy",
+  "seed": 42,
+  "numpy": "2.5.5",
+  "dtype": "complex128",
+  "yastn": "unknown version",
+  "peer_backend": "np",
+  "small": {
+    "max_abs_yastn_pauli": 0.0003242358808856344,
+    "max_imag_yastn_pauli": 1.0177280200447699e-16,
+    "yastn_over_candidate": 12.884629456086659,
+    "extra_sweep_max_change": 0.0032288294331888068,
+    "yastn_extra_sweep_max_change": 0.0035774341148699373,
+    "tolerance": 0.0,
+    "converged": false,
+    "min_relative_gap": 0.030750122104447497,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 2,
+    "chi": 8,
+    "sweeps": 4,
+    "largest_bond": 8,
+    "max_abs_pauli": 4.3298697960381105e-15,
+    "residual": 0.02451516769473624,
+    "cpp_residual": 0.024515167694736096,
+    "min_eigenvalue": 0.33925795670613124,
+    "hermiticity_error": 7.672575283025609e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        7.209417002741247,
+        6.718166987411678,
+        6.783042044844478
+      ],
+      "numpy": [
+        7.7125829993747175,
+        6.575916951987892,
+        7.290709007065743
+      ],
+      "yastn": [
+        99.31308298837394,
+        93.80941599374637,
+        93.93808402819559
+      ]
+    },
+    "cpp_over_candidate": 0.9303679571178519
+  },
+  "target": {
+    "max_abs_yastn_pauli": 7.611241351723058e-05,
+    "max_imag_yastn_pauli": 1.5646488159109625e-16,
+    "yastn_over_candidate": 5.313319500213421,
+    "extra_sweep_max_change": 6.106226635438361e-16,
+    "yastn_extra_sweep_max_change": 3.430034039907865e-13,
+    "tolerance": 0.0,
+    "converged": false,
+    "min_relative_gap": 0.011827173661169588,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 3,
+    "chi": 24,
+    "sweeps": 24,
+    "largest_bond": 24,
+    "max_abs_pauli": 1.9984014443252818e-15,
+    "residual": 4.333295996432245e-14,
+    "cpp_residual": 4.3688276294263895e-14,
+    "min_eigenvalue": 0.347664383157364,
+    "hermiticity_error": 9.90877855375958e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        6606.402082950808,
+        5508.897083986085,
+        3885.2540000225417
+      ],
+      "numpy": [
+        2118.02966700634,
+        1939.2462500254624,
+        1182.117207965348
+      ],
+      "yastn": [
+        11907.597750017885,
+        10303.83491597604,
+        6124.612709041685
+      ]
+    },
+    "cpp_over_candidate": 2.8407413880077135
+  }
+}

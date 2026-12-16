@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compute quantum magic in pure and mixed states with MagicQ. Explore reproducible spin-chain calculations in C++17 and Python, with optional GPU acceleration.">
+  <meta property="og:title" content="MagicQ · Quantum magic in many-body systems">
+  <meta property="og:image" content="https://magicq-project.github.io/MagicQ/_static/gallery/noise.png">
+  <title>MagicQ {{ release }} · Quantum magic in many-body systems</title>
+  <link rel="canonical" href="{{ pageurl }}">
+  <link rel="icon" href="{{ pathto('_static/icon.svg', 1) }}">
+  <link rel="stylesheet" href="{{ pathto('_static/magicq.css', 1) }}?v={{ release }}">
+</head>
+<body class="mq-home">
+  <a class="mq-skip" href="#main">Skip to content</a>
+  <header>
+    <div class="mq-wrap mq-header">
+      <a class="mq-tag" href="https://github.com/MagicQ-Project/MagicQ/releases/tag/v{{ release }}">
+        <img src="{{ pathto('_static/icon.svg', 1) }}" width="36" height="36" alt="MagicQ"> v{{ release }}
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ pathto('en/index') }}">Docs</a>
+        <a href="{{ pathto('en/gallery') }}">Gallery</a>
+        <a href="{{ pathto('api/index') }}">API</a>
+        <a href="{{ pathto('en/benchmarks') }}">Benchmarks</a>
+        <a href="https://github.com/MagicQ-Project/MagicQ">GitHub ↗</a>
+        <a lang="zh-Hans" href="{{ pathto('zh/index') }}">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="mq-wrap">
+    <section class="mq-hero">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="{{ pathto('_static/magicq-dark.svg', 1) }}">
+          <img class="mq-word" src="{{ pathto('_static/magicq.svg', 1) }}" width="845" height="264" alt="MagicQ">
+        </picture>
+        <h1>Quantum magic from one qubit to a spin chain</h1>
+        <p>Measure nonstabilizerness in pure and mixed states. Simulate noisy circuits and tensor networks in Python or C++17. Start on a CPU and use a GPU when it helps.</p>
+        <div class="mq-row">
+          <a class="mq-button" href="{{ pathto('en/quickstart') }}">Quickstart →</a>
+          <a class="mq-button mq-outline" lang="zh-Hans" href="{{ pathto('zh/quickstart') }}">快速入门</a>
+        </div>
+        <a class="mq-command" href="{{ pathto('en/install') }}"><code>python -m pip install magicq=={{ release }}</code></a>
+      </div>
+      <figure>
+        <div class="mq-label">Mixed states <span>01 / 05</span></div>
+        <a href="{{ pathto('en/gallery') }}#en-noise"><img class="mq-chart" src="{{ pathto('_static/gallery/noise.png', 1) }}" alt="Robustness and the second-order witness of a depolarized T state"></a>
+        <figcaption>
+          <strong>Magic can outlast its witness.</strong> At 20% depolarization, robustness still detects magic in a T state.
+          <a href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v{{ release }}/python/examples/gallery/noise.ipynb">Run in Colab ↗</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="mq-showcase">
+      <div class="mq-label">Research examples <a href="{{ pathto('en/gallery') }}">All five notebooks →</a></div>
+      <div class="mq-studies">
+        {% for plot, name, caption in [
+            ('mpemba', 'Magic Mpemba effect', 'See two relaxation curves reverse order.'),
+            ('criticality', 'Ground states', 'Study the Ising chain across its transition.'),
+            ('spreading', 'Magic dynamics', 'Track local magic as a chain evolves.'),
+            ('gradients', 'Differentiable magic', 'Follow a magic gradient through a circuit.')
+        ] %}
+        <a href="{{ pathto('en/gallery') }}#en-{{ plot }}">
+          <img class="mq-chart" src="{{ pathto('_static/gallery/' + plot + '.png', 1) }}" alt="" loading="lazy">
+          <h2>{{ name }} →</h2><p>{{ caption }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="mq-paths">
+      <section>
+        <h2>Learn</h2>
+        <a href="{{ pathto('en/tutorials/index') }}">18 guided examples</a>
+        <a href="{{ pathto('en/frontend') }}">Spin chains in Python</a>
+        <a href="{{ pathto('en/accelerated') }}">GPU calculations</a>
+      </section>
+      <section lang="zh-Hans">
+        <h2>中文文档</h2>
+        <a href="{{ pathto('zh/install') }}">安装指南</a>
+        <a href="{{ pathto('zh/gallery') }}">研究案例</a>
+        <a href="{{ pathto('zh/benchmarks') }}">性能与硬件支持</a>
+      </section>
+      <section>
+        <h2>Reference</h2>
+        <a href="{{ pathto('api/python') }}">Python API</a>
+        <a href="{{ pathto('api/cpp/index') }}">C++ API</a>
+        <a href="{{ pathto('search') }}">Search the docs</a>
+      </section>
+      <section>
+        <h2>Research</h2>
+        <a href="{{ pathto('en/publications') }}">Cite MagicQ</a>
+        <a href="{{ pathto('en/physics') }}">Reproduce studies</a>
+        <a href="{{ pathto('en/benchmarks') }}">Performance data</a>
+      </section>
+    </div>
+  </main>
+  <footer class="mq-wrap">
+    <span>MagicQ contributors · MIT License</span>
+    <a href="https://pypi.org/project/magicq/{{ release }}/">PyPI</a>
+    <a href="https://github.com/MagicQ-Project/MagicQ/issues">Report an issue</a>
+  </footer>
+</body>
+</html>

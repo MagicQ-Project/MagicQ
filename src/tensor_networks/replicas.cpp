@@ -115,7 +115,7 @@ Moments from_replica_logs(double p, double f, std::size_t sites) {
     const double tol = 1e-8;
     require(p <= tol && p >= -double(sites) - tol && f <= p + tol && f >= -double(sites) - tol,
             "MPO replica moments violate physical purity or fourth-moment bounds");
-    return {std::exp2(p), std::exp2(f), p - f, 3 * p - f, {}};
+    return {std::exp2(p), std::exp2(f), p - f, 3 * p - f, {}, {}};
 }
 } // namespace detail
 

@@ -1,0 +1,82 @@
+{
+  "backend": "cuda",
+  "seed": 42,
+  "numpy": "2.4.6",
+  "dtype": "complex128",
+  "cupy": "14.0.1",
+  "runtime": 13000,
+  "device": "NVIDIA L4",
+  "yastn": "unknown version",
+  "peer_backend": "torch",
+  "torch": "2.14.1+cu130",
+  "small": {
+    "max_abs_yastn_pauli": 0.0003242358808857454,
+    "max_imag_yastn_pauli": 1.397550220025422e-16,
+    "yastn_over_candidate": 28.28212679308014,
+    "converged": false,
+    "min_relative_gap": 0.030750122104425737,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 2,
+    "chi": 8,
+    "sweeps": 4,
+    "largest_bond": 8,
+    "max_abs_pauli": 3.6637359812630166e-15,
+    "residual": 0.02451516769473637,
+    "cpp_residual": 0.024515167694736103,
+    "min_eigenvalue": 0.3392579567061298,
+    "hermiticity_error": 1.2763530435960414e-16,
+    "wall_ms": {
+      "cpp_cpu": [
+        19.69903700000941,
+        19.539187999953356
+      ],
+      "cuda": [
+        234.65590500006783,
+        235.62619599999834
+      ],
+      "yastn": [
+        6600.227781000058,
+        6700.350227999934
+      ]
+    },
+    "cpp_over_candidate": 0.08343550587301056
+  },
+  "target": {
+    "max_abs_yastn_pauli": 7.611241351826448e-05,
+    "max_imag_yastn_pauli": 2.124664637439135e-16,
+    "yastn_over_candidate": 6.810099629392746,
+    "converged": false,
+    "min_relative_gap": 0.011827173661173918,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 3,
+    "chi": 24,
+    "sweeps": 24,
+    "largest_bond": 24,
+    "max_abs_pauli": 9.992007221626409e-16,
+    "residual": 4.4063430027276164e-14,
+    "cpp_residual": 4.4756450441663694e-14,
+    "min_eigenvalue": 0.34766438315736425,
+    "hermiticity_error": 7.989846945921465e-17,
+    "wall_ms": {
+      "cpp_cpu": [
+        13330.208481,
+        13150.765028000023
+      ],
+      "cuda": [
+        7292.863484000009,
+        7304.6735410000565
+      ],
+      "yastn": [
+        49758.4588819999,
+        49652.222601999936
+      ]
+    },
+    "cpp_over_candidate": 1.8140713370788595
+  }
+}

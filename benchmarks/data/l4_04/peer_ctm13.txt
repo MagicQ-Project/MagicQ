@@ -1,0 +1,88 @@
+{
+  "backend": "cuda",
+  "seed": 42,
+  "numpy": "2.4.6",
+  "dtype": "complex128",
+  "cupy": "14.0.1",
+  "runtime": 13000,
+  "device": "NVIDIA L4",
+  "yastn": "unknown version",
+  "peer_backend": "torch",
+  "torch": "2.14.1+cu130",
+  "small": {
+    "max_abs_yastn_pauli": 0.0003242358808857454,
+    "max_imag_yastn_pauli": 1.397550220025422e-16,
+    "yastn_over_candidate": 26.576305314401182,
+    "converged": false,
+    "min_relative_gap": 0.030750122104425737,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 2,
+    "chi": 8,
+    "sweeps": 4,
+    "largest_bond": 8,
+    "max_abs_pauli": 3.6637359812630166e-15,
+    "residual": 0.02451516769473637,
+    "cpp_residual": 0.024515167694736103,
+    "min_eigenvalue": 0.3392579567061298,
+    "hermiticity_error": 1.2763530435960414e-16,
+    "wall_ms": {
+      "cpp_cpu": [
+        19.966049000004205,
+        19.824483999968834,
+        19.993499999941378
+      ],
+      "cuda": [
+        245.61592000009114,
+        235.70538299998134,
+        246.30889099989872
+      ],
+      "yastn": [
+        6527.5636799999575,
+        6531.34438099994,
+        6518.228881000027
+      ]
+    },
+    "cpp_over_candidate": 0.08128971851660428
+  },
+  "target": {
+    "max_abs_yastn_pauli": 4.814365158614664e-05,
+    "max_imag_yastn_pauli": 2.6857577156213278e-16,
+    "yastn_over_candidate": 3.8070509611581764,
+    "converged": false,
+    "min_relative_gap": 0.010766327415224874,
+    "cell": [
+      2,
+      2
+    ],
+    "D": 3,
+    "chi": 48,
+    "sweeps": 3,
+    "largest_bond": 48,
+    "max_abs_pauli": 2.1649348980190553e-15,
+    "residual": 0.04993536306785249,
+    "cpp_residual": 0.049935363067852435,
+    "min_eigenvalue": 0.3479572051848198,
+    "hermiticity_error": 1.7813607782703576e-16,
+    "wall_ms": {
+      "cpp_cpu": [
+        4670.291305999967,
+        4803.888805000042,
+        4820.5871960000195
+      ],
+      "cuda": [
+        1399.4705939999221,
+        1398.5297149999951,
+        1400.6175580000217
+      ],
+      "yastn": [
+        5255.415434999918,
+        5327.855870000008,
+        5366.331847999959
+      ]
+    },
+    "cpp_over_candidate": 3.4326471921569435
+  }
+}

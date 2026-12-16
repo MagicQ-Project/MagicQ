@@ -1,0 +1,18 @@
+{"magicq": "0.5.0", "target": "cuda13", "cupy": "14.0.1", "runtime": 13000, "visible": 1, "gpus": ["Tesla T4"], "nvrtc": [13, 0], "loaded_runtime": 13000, "torch": "2.14.1+cu130", "hip": null, "torch_cuda": "13.0", "network_grad": [{"pci_bus_id": "0000:00:04.0", "device": "cuda:0", "chain": {"witness2": -2.793610662239029, "gradient": [-0.13094514796971177, 0.01019112257742736, -0.05089548880991894], "max_error": 2.0854212107179748e-10}, "cell": {"witness2": -0.7755525121891742, "gradient": [0.2276078500108614, 0.10556600995503874], "max_error": 2.268191467980074e-10}}]}
+........................................................................ [ 22%]
+..............................................................s..s..s.s. [ 45%]
+s.....s..................s.............................................. [ 67%]
+........s............................................................... [ 90%]
+...........................sss.                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_gpu_sweeps.py:33: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:60: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:88: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:135: Requires a GPU-resident MPS
+SKIPPED [1] tests/python/test_gpu_sweeps.py:133: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:190: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_multi_gpu.py:89: Requires two physical CUDA devices
+SKIPPED [1] tests/python/test_tensor_dispatch.py:16: No Metal GPU
+SKIPPED [2] tests/python/test_workflows.py:121: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [1] tests/python/test_workflows.py:145: could not import 'tenpy': No module named 'tenpy'
+308 passed, 11 skipped in 86.95s (0:01:26)

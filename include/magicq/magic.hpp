@@ -10,13 +10,18 @@ struct Moments {
     double fourth_moment;              // 2^-N sum_P tr(rho P)^4
     double sre2;                       // pure SRE or purity-corrected mixed diagnostic, in bits
     double witness2;                   // W2 = sre2 - 2 S2(rho), in bits
+    // Both spectra are absent for MPO replica contractions.
     std::vector<double> weight_fourth; // normalized fourth-moment contributions by Pauli weight
+    std::vector<double> weight_second; // normalized purity contributions by Pauli weight
 };
 using PauliBlock = std::function<void(std::size_t x, const std::vector<double> &signed_expectations)>;
 void pauli_blocks(const State &, const PauliBlock &);
 void pauli_blocks(const Density &, const PauliBlock &);
 Moments moments(const State &, unsigned threads = 1);
 Moments moments(const Density &, unsigned threads = 1);
+// Apply independent local depolarization with the same probability p on every qubit,
+// after all gates. The input must include both spectra from a dense moment calculation.
+Moments terminal_depolarization(const Moments &, double p);
 // Scalar 2^-N sum_P tr(rho P)^4. Use this when no weight spectrum is needed.
 // An explicit thread count of zero respects the available CPU allocation.
 double fourth_moment(const State &, unsigned threads = 1);

@@ -1,32 +1,14 @@
 MagicQ
 ======
 
-MagicQ is a C++17 library, with a Python module, for nonstabilizerness ("magic") of
-pure and mixed quantum states on CPUs: state vectors, density matrices, noisy circuits,
-matrix product states and operators, and the many-body applications built on them.
+MagicQ measures quantum magic in pure and mixed states. The C++17 CPU
+library and Python interface support noisy circuits, spin chains and
+two-dimensional lattices. Selected calculations also run on GPUs.
 
-MagicQ 是一个 C++17 库（附 Python 模块），在 CPU 上计算纯态与混合态的非稳定子性（magic）：
-态矢量、密度矩阵、含噪线路、矩阵乘积态与矩阵乘积算符，以及基于它们的多体应用。
+MagicQ 用于研究纯态和混态的量子魔性。C++17 CPU 内核与 Python 接口支持含噪线路、
+自旋链和二维晶格。部分计算支持 GPU 加速。
 
-`Paper / 论文 <https://arxiv.org/abs/2612.20433>`_ · `BibTeX <https://arxiv.org/bibtex/2612.20433>`_
-
-.. grid:: 1 1 2 2
-   :gutter: 2
-
-   .. grid-item-card:: English
-      :link: en/index
-      :link-type: doc
-
-      Installation, quickstart, 18 tutorials, reproduction guides.
-
-   .. grid-item-card:: 中文
-      :link: zh/index
-      :link-type: doc
-
-      安装、快速入门、18 篇教程、复现指南。
-
-The :doc:`API reference <api/index>` is shared by both languages.
-API 参考由两种语言共用。
+:doc:`English documentation <en/index>` · :doc:`中文文档 <zh/index>` · :doc:`api/index`
 
 .. toctree::
    :caption: English

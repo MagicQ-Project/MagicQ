@@ -1,0 +1,61 @@
+{
+  "backend": "cuda",
+  "seed": 42,
+  "numpy": "2.5.5",
+  "dtype": "complex128",
+  "cupy": "14.0.1",
+  "runtime": 12090,
+  "device": "NVIDIA L4",
+  "small": {
+    "cell": [
+      2,
+      2
+    ],
+    "D": 2,
+    "chi": 8,
+    "sweeps": 4,
+    "largest_bond": 8,
+    "max_abs_pauli": 3.6637359812630166e-15,
+    "residual": 0.024515167694736585,
+    "cpp_residual": 0.024515167694736103,
+    "min_eigenvalue": 0.33925795670613,
+    "hermiticity_error": 1.3850205699726943e-16,
+    "wall_ms": {
+      "cpp_cpu": [
+        19.6340009999858,
+        19.709604000013314
+      ],
+      "cuda": [
+        311.6649859999825,
+        315.70806100000937
+      ]
+    },
+    "cpp_over_candidate": 0.06271165965470561
+  },
+  "target": {
+    "cell": [
+      2,
+      2
+    ],
+    "D": 3,
+    "chi": 48,
+    "sweeps": 3,
+    "largest_bond": 48,
+    "max_abs_pauli": 1.8735013540549517e-15,
+    "residual": 0.04993536306785286,
+    "cpp_residual": 0.049935363067852435,
+    "min_eigenvalue": 0.34795720518481976,
+    "hermiticity_error": 1.4667352413973156e-16,
+    "wall_ms": {
+      "cpp_cpu": [
+        4797.52273400004,
+        4926.46008600002
+      ],
+      "cuda": [
+        1484.6854620000158,
+        1481.1971090000497
+      ]
+    },
+    "cpp_over_candidate": 3.278613561804381
+  }
+}

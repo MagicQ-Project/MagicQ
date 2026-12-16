@@ -1,37 +1,46 @@
 #include "pauli_transform.hpp"
+#include "fourth_kernel.hpp"
 #include "parallel/workers.hpp"
 
 namespace magicq {
 using namespace detail;
 
 namespace {
+// Accumulate the two powers together at a single Pauli-weight address.
+struct Bin {
+    double second = 0;
+    double fourth = 0;
+};
 struct Accum {
     explicit Accum(unsigned n) : weights(n + 1) {}
-    double second = 0;
-    std::vector<double> weights;
+    std::vector<Bin> weights;
     void add(std::size_t x, std::size_t z, double r) {
         const double v = r * r;
-        second += v;
-        weights[pop(x | z)] += v * v;
+        Bin &bin = weights[pop(x | z)];
+        bin.second += v;
+        bin.fourth += v * v;
     }
 };
+Moments finish(std::vector<double> second, std::vector<double> fourth) {
+    double p = 0, f = 0;
+    for (std::size_t w = 0; w < second.size(); ++w) {
+        p += second[w];
+        f += fourth[w];
+    }
+    require(p > 0 && f > 0, "non-positive Pauli moment");
+    const double entropy = std::log2(p) - std::log2(f);
+    return {p, f, entropy, entropy + 2 * std::log2(p), std::move(fourth), std::move(second)};
+}
 Moments combine(const std::vector<Accum> &partial, std::size_t d) {
-    auto weights = partial.front().weights;
-    std::fill(weights.begin(), weights.end(), 0);
-    double second = 0, fourth = 0;
-    for (const auto &t : partial) {
-        second += t.second;
-        for (std::size_t w = 0; w < weights.size(); ++w)
-            weights[w] += t.weights[w];
-    }
-    for (auto &value : weights) {
-        value /= d;
-        fourth += value;
-    }
-    const double purity = second / d;
-    require(purity > 0 && fourth > 0, "non-positive Pauli moment");
-    const double entropy = std::log2(purity) - std::log2(fourth);
-    return {purity, fourth, entropy, entropy + 2 * std::log2(purity), std::move(weights)};
+    const auto bins = partial.front().weights.size();
+    std::vector<double> second(bins), fourth(bins);
+    const double scale = 1. / d;
+    for (const auto &t : partial)
+        for (std::size_t w = 0; w < bins; ++w) {
+            second[w] += t.weights[w].second * scale;
+            fourth[w] += t.weights[w].fourth * scale;
+        }
+    return finish(std::move(second), std::move(fourth));
 }
 template <class Input>
 void moment_range(const Input &state, std::size_t begin, std::size_t end, Accum &out) {
@@ -47,14 +56,19 @@ void moment_range(const Input &state, std::size_t begin, std::size_t end, Accum 
     }
     Amplitudes half(d / 2);
     for (std::size_t x = begin; x < end; ++x) {
-        paired_block(state, x, half);
+        paired_diagonal(state, x, half);
+        // Reuse the scalar fourth-moment register butterflies on the real/imaginary
+        // lanes. Unlike its final reduction, the Pauli weight depends on the output
+        // index, so retain the natural ordering of the paired block.
+        fourth::stages(reinterpret_cast<double *>(half.data()), d, 2, 3);
         const auto low = (x & (~x + 1)) - 1;
         const auto reduced_x = (x >> 1) & ~low;
         for (std::size_t z = 0; z < half.size(); ++z) {
             const double a = 2 * half[z].real(), b = 2 * half[z].imag();
             const double aa = a * a, bb = b * b;
-            out.second += aa + bb;
-            out.weights[1 + pop(reduced_x | z)] += aa * aa + bb * bb;
+            Bin &bin = out.weights[1 + pop(reduced_x | z)];
+            bin.second += aa + bb;
+            bin.fourth += aa * aa + bb * bb;
         }
     }
 }
@@ -89,6 +103,22 @@ Moments moments(const DensityView &s, unsigned t) {
 }
 } // namespace detail
 
+Moments terminal_depolarization(const Moments &m, double p) {
+    probability(p);
+    require(!m.weight_second.empty() && m.weight_second.size() == m.weight_fourth.size(),
+            "terminal depolarization needs both weight spectra from dense moments");
+    auto second = m.weight_second;
+    auto fourth = m.weight_fourth;
+    // At weight w the expectation shrinks by (1-p)^w, including the identity at p=1.
+    const double decay = (1 - p) * (1 - p);
+    double scale = 1;
+    for (std::size_t w = 1; w < second.size(); ++w) {
+        scale *= decay;
+        second[w] *= scale;
+        fourth[w] *= scale * scale;
+    }
+    return finish(std::move(second), std::move(fourth));
+}
 Moments moments(const State &s, unsigned t) {
     return detail::moments(view(s), t);
 }

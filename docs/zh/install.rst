@@ -1,24 +1,48 @@
 安装
 ====
 
-MagicQ 运行于 CPU。持续集成在 Linux（GCC 与 Clang）和 macOS（Apple Clang）上构建并测试 C++
-库，并在 Linux x86-64 与 aarch64（glibc 与 musl）、Apple 芯片与 Intel 的 macOS 以及 64 位
-Windows 上构建并测试 Python 模块。C++ 构建需要 C++17 编译器和 CMake 3.15 或更高版本；
-Eigen 5.0.1 已随源码附在 ``third_party/eigen`` 中，因此 C++ 构建没有其他依赖，可以离线完成。
-
-当前版本是 MagicQ 0.2.0（标签 ``v0.2.0``，发布于 2026-12-16）。MagicQ 0.1.0（标签 ``v0.1.0``，发布于
-2026-12-08）是首个在 `PyPI <https://pypi.org/project/magicq/>`_ 上发布的版本，也是首个包含 Python
-模块的版本。较早的 ``v0`` 标签只包含 C++ 库。
+建议在独立环境中安装 `PyPI 发行版 <https://pypi.org/project/magicq/0.7.0/>`_。
+预编译的 Python 包包含 C++17 内核，pip 会一并安装 NumPy。
+普通 CPU 就能运行 :doc:`quickstart` 中的 Python 示例。
 
 Python 包
 ---------
 
 .. code-block:: sh
 
-   python -m pip install magicq
+   python -m pip install magicq==0.7.0
    python -c "import magicq; print(magicq.__version__)"
 
-0.2.0 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：
+NVIDIA 用户根据驱动和工具链只选一种 CuPy。需要自动微分时，
+请为目标设备安装对应的 PyTorch。可选包的 Python 和硬件要求可能不同。
+
+.. tab-set::
+
+   .. tab-item:: CUDA 12
+
+      .. code-block:: sh
+
+         python -m pip install "magicq[cuda12]==0.7.0"
+
+   .. tab-item:: CUDA 13
+
+      .. code-block:: sh
+
+         python -m pip install "magicq[cuda13]==0.7.0"
+
+   .. tab-item:: PyTorch
+
+      .. code-block:: sh
+
+         python -m pip install "magicq[torch]==0.7.0"
+
+运行 ``python -c "import magicq as mq; print(mq.diagnostics())"`` 检查当前环境。
+硬件测试范围见 :doc:`benchmarks`。
+
+预编译包
+~~~~~~~~
+
+0.7.0 的预编译 wheel 面向以下平台上的标准 CPython 3.9 至 3.15：
 
 * glibc 2.17 或更高版本的 Linux x86-64 与 aarch64（manylinux2014）；
 * musl 1.2 或更高版本的 Linux x86-64 与 aarch64，例如 Alpine（musllinux_1_2）；
@@ -53,9 +77,12 @@ RHEL 7），MagicQ 的 wheel 仍可安装，但视 Python 版本而定，pip 可
 C++ 库、测试与程序
 ------------------
 
+需要 C++17 编译器和 CMake 3.15 或更高版本。仓库自带 Eigen 5.0.1，
+获取源码后可以离线构建 C++ 库。
+
 .. code-block:: sh
 
-   git clone https://github.com/MagicQ-Project/MagicQ.git
+   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
    cmake --build build --parallel 4
@@ -101,7 +128,7 @@ C++ 库、测试与程序
    :language: cmake
    :caption: tests/consumer/CMakeLists.txt
 
-``find_package(MagicQ 0.1 CONFIG REQUIRED)`` 还会要求兼容的版本；该软件包接受任何 0.1.x。若通过
+``find_package(MagicQ 0.7 CONFIG REQUIRED)`` 还会要求兼容的版本；该软件包接受任何 0.7.x。若通过
 ``add_subdirectory`` 或 ``FetchContent`` 引入，MagicQ 只构建库本身，除非设置了上面的选项。
 
 从源码构建 Python 模块
@@ -115,7 +142,7 @@ Python 开发头文件。多数 Linux 发行版把它们放在单独的软件包
 
 .. code-block:: sh
 
-   git clone https://github.com/MagicQ-Project/MagicQ.git
+   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    python -m pip install .
    python -c "import magicq; print(magicq.__version__)"

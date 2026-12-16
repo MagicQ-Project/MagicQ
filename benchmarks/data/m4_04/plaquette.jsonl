@@ -1,0 +1,5 @@
+{"backend": "numpy", "rank": 1, "observed_bond": 1, "error": 0.48407994119389736, "peer_error": 0.2268819835625764, "spread": 0.6018522788698408}
+{"backend": "numpy", "rank": 2, "observed_bond": 2, "error": 0.36147175421390887, "peer_error": 0.1365608589026092, "spread": 0.278714137158991}
+{"backend": "numpy", "rank": 4, "observed_bond": 4, "error": 8.257283745649602e-16, "peer_error": 3.8252598945608865e-16, "spread": 1.1574169119466353e-15}
+{"backend": "numpy", "rank": 8, "observed_bond": 4, "error": 8.257283745649602e-16, "peer_error": 3.8252598945608865e-16, "spread": 1.1574169119466353e-15}
+{"backend": "numpy", "rank": 16, "observed_bond": 4, "error": 8.257283745649602e-16, "peer_error": 3.8252598945608865e-16, "spread": 1.1574169119466353e-15}

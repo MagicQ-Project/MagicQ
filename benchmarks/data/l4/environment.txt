@@ -1,0 +1,11 @@
+Python 3.13.18
+name, driver_version, memory.total [MiB]
+NVIDIA L4, 580.82.07, 23034 MiB
+cupy-cuda13x                             14.0.1
+jax                                      0.11.1
+numpy                                    2.4.6
+tensorflow                               2.21.0
+torch                                    2.14.1+cu130
+fa56dc590465706b3e396c850139d3caae26739d23a3cde43d7824f4ad06aaff  w7/magicq-0.3.0-cp313-cp313-linux_x86_64.whl
+git-tree-sha1 = "2eb7fde363d1dd77317483b1b23cb3d6ca1e53a8"
+repo-url = "https://github.com/bsc-quantic/HadaMAG.jl"

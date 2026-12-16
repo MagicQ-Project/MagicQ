@@ -1,0 +1,8 @@
+{"a": 8, "b": 16, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 4.3942898320728215e-16, "median_microseconds": {"native": 246.71567499581215, "flat": 65.83342499766331}, "gain": 3.7475746553451996}
+{"a": 32, "b": 32, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 6.200795823157285e-16, "median_microseconds": {"native": 249.422174999836, "flat": 120.3755500000625}, "gain": 2.0720335234165614}
+{"a": 32, "b": 64, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 8.862242342820856e-16, "median_microseconds": {"native": 250.58965000539501, "flat": 231.22855000110576}, "gain": 1.0837314423508544}
+{"a": 64, "b": 32, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 6.430653849596341e-16, "median_microseconds": {"native": 250.8327249984177, "flat": 138.2831249998162}, "gain": 1.8139069752636199}
+{"a": 64, "b": 64, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 8.954521312949623e-16, "median_microseconds": {"native": 250.58164999904875, "flat": 267.9134000004524}, "gain": 0.9353083869587173}
+{"a": 80, "b": 96, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 5.356986983669551e-16, "median_microseconds": {"native": 255.5366999956732, "flat": 201.0510499985685}, "gain": 1.2710040559225761}
+{"a": 128, "b": 128, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 7.480892803972663e-16, "median_microseconds": {"native": 601.5819750018636, "flat": 537.5475999983337}, "gain": 1.1191231716107157}
+{"a": 256, "b": 256, "g": 5, "backend": "cuda", "niter": 40, "relative_error": 1.7703929832099725e-15, "median_microseconds": {"native": 3596.469475002095, "flat": 4724.002475001043}, "gain": 0.7613182876245849}

@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.15)
 
 # The version is defined once, in include/magicq/version.hpp.
+# A header bump must regenerate the installed package version on incremental builds.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_LIST_DIR}/include/magicq/version.hpp")
 file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/include/magicq/version.hpp" magicq_version_lines
      REGEX "^#define MAGICQ_VERSION_(MAJOR|MINOR|PATCH) [0-9]+$")
 foreach(part MAJOR MINOR PATCH)

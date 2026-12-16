@@ -58,7 +58,7 @@ template <class Input> double expect(const Input &state, std::size_t x, std::siz
 // transformed real and imaginary parts times two, up to signs. Both have
 // the same Pauli weight because x already contains the pivot.
 template <class Input>
-void paired_block(const Input &state, std::size_t x, Amplitudes &half) {
+void paired_diagonal(const Input &state, std::size_t x, Amplitudes &half) {
     // Removing the lowest set bit gives contiguous blocks of representatives.
     const std::size_t pivot = x & (~x + 1);
     for (std::size_t group = 0; group < half.size(); group += pivot) {
@@ -66,6 +66,10 @@ void paired_block(const Input &state, std::size_t x, Amplitudes &half) {
         for (std::size_t k = 0; k < pivot; ++k)
             half[group + k] = diagonal(state, base + k, x);
     }
+}
+template <class Input>
+void paired_block(const Input &state, std::size_t x, Amplitudes &half) {
+    paired_diagonal(state, x, half);
     fwht(half);
 }
 } // namespace magicq::detail

@@ -1,0 +1,17 @@
+{"magicq": "0.4.0", "target": "cuda13", "cupy": "14.0.1", "runtime": 13000, "visible": 1, "gpus": ["NVIDIA L4"], "nvrtc": [13, 0], "loaded_runtime": 13000, "torch": "2.14.1+cu130", "hip": null, "torch_cuda": "13.0"}
+........................................................................ [ 24%]
+..............................................................s..s..s.s. [ 49%]
+s.................s....................................................s [ 74%]
+.....................................................................sss [ 99%]
+.                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_gpu_sweeps.py:33: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:60: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:88: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_gpu_sweeps.py:135: Requires a GPU-resident MPS
+SKIPPED [1] tests/python/test_gpu_sweeps.py:133: Requested GPU device unavailable
+SKIPPED [1] tests/python/test_multi_gpu.py:89: Requires two physical CUDA devices
+SKIPPED [1] tests/python/test_tensor_dispatch.py:16: No Metal GPU
+SKIPPED [2] tests/python/test_workflows.py:121: could not import 'tenpy': No module named 'tenpy'
+SKIPPED [1] tests/python/test_workflows.py:145: could not import 'tenpy': No module named 'tenpy'
+279 passed, 10 skipped in 66.45s (0:01:06)

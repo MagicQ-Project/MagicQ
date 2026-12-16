@@ -1,0 +1,4 @@
+.......s.................                                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/test_gpu_sweeps.py:131: Requires a CUDA-resident MPS
+24 passed, 1 skipped in 3.90s

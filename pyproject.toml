@@ -5,7 +5,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "magicq"
 dynamic = ["version"]
-description = "Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs"
+description = "Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs and GPUs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND LicenseRef-Eigen-File-Notices"
@@ -43,10 +43,15 @@ classifiers = [
 dependencies = ["numpy>=1.21"]
 
 [project.optional-dependencies]
+cuda12 = ["cupy-cuda12x>=13"]
+cuda13 = ["cupy-cuda13x>=13.6"]
+tenpy = ["physics-tenpy>=1.1"]
+torch = ["torch>=2.6"]
 test = ["pytest>=7"]
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2612.20433"
+Gallery = "https://magicq-project.github.io/MagicQ/en/gallery.html"
 Documentation = "https://magicq-project.github.io/MagicQ/"
 Repository = "https://github.com/MagicQ-Project/MagicQ"
 Issues = "https://github.com/MagicQ-Project/MagicQ/issues"
@@ -67,6 +72,7 @@ sdist.exclude = [
   ".github",
   "applications/data",
   "benchmarks/data",
+  "benchmarks/epyc_accelerated",
   "docs/data",
   "docs/paper",
   "hpc",

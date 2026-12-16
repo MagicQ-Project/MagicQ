@@ -1,0 +1,1 @@
+{"mode": "two_cuda_hosts", "scheduled": 1797444198, "duration": 14, "gpus": ["NVIDIA A100-SXM4-40GB", "Tesla T4"], "qubits": 18, "interval_overlap_s": 14.681827783584595, "errors": {"purity": 0.0, "fourth_moment": 1.6940658945086007e-21, "sre2": 0.0, "witness2": 0.0, "weight_second": 0.0, "weight_fourth": 3.1763735522036263e-21}, "sre2": 16.000016340729317}
