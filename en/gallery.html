@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Research gallery - MagicQ 0.7.0</title>
+        <title>Research gallery - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../zh/gallery.html" lang="zh-Hans">中文</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -339,7 +339,25 @@
         <article role="main" id="furo-main-content">
           <section id="research-gallery">
 <h1>Research gallery<a class="headerlink" href="#research-gallery" title="Link to this heading">¶</a></h1>
-<p>Run any of the six notebooks on a CPU in Colab. Start with the supplied parameters, then change a noise strength, a field or a circuit depth. The final example uses PyTorch.</p>
+<p>Run any of the seven notebooks on a CPU in Colab. Start with the supplied parameters, then change a noise strength, a field or a circuit depth. The final example uses PyTorch.</p>
+<section id="equal-purity-different-magic">
+<span id="en-placement"></span><h2>Equal purity, different magic<a class="headerlink" href="#equal-purity-different-magic" title="Link to this heading">¶</a></h2>
+<p>Prepare a T state and a second qubit in <span class="math notranslate nohighlight">\(|0\rangle\)</span>. Apply local depolarization
+on both sides of a CNOT, then repeat with noise only after the gate. Adjust the
+noise strengths to give both pairs the same purity. Each qubit on its own is
+maximally mixed in both experiments.</p>
+<p>At a Bloch retention of <span class="math notranslate nohighlight">\(a=0.84\)</span>, both pairs have purity 0.487618. The
+second-order witness is negative for both. Yet the terminal circuit has robustness
+1.014584, while the interleaved circuit gives a stabilizer mixture with robustness
+one. Run the <a class="reference internal" href="quickstart.html#en-regions"><span class="std std-ref">0.8.0 example</span></a> to see how the even-parity projection
+detects magic. The shaded interval marks where only the terminal circuit retains
+magic for these two noise schedules.</p>
+<div class="mq-pair docutils container">
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/python/examples/gallery/placement.ipynb">Open in Colab</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/python/examples/gallery/placement.ipynb">Notebook</a></p>
+</div>
+<a class="mq-gallery reference internal image-reference" href="../_images/placement.svg"><img alt="Robustness first exceeds one at 0.83262 for terminal noise and 0.85169 for interleaved noise." class="mq-gallery" src="../_images/placement.svg" style="width: 100%;" />
+</a>
+</section>
 <section id="magic-under-depolarization">
 <span id="en-noise"></span><h2>Magic under depolarization<a class="headerlink" href="#magic-under-depolarization" title="Link to this heading">¶</a></h2>
 <p>Sweep the noise strength of a depolarized T state and compare exact log-robustness with a second-order magic witness. At 20% noise, log-robustness still detects magic while the witness has already dropped below zero.</p>
@@ -378,7 +396,7 @@
 </section>
 <section id="magic-spreading-in-random-circuits">
 <span id="en-haar"></span><h2>Magic spreading in random circuits<a class="headerlink" href="#magic-spreading-in-random-circuits" title="Link to this heading">¶</a></h2>
-<p>Apply layers of Haar-random two-qubit gates to adjacent qubits, starting from the all-zero state. Track the second-order stabilizer Rényi entropy as it approaches the Haar value. For large chains up to 1,024 qubits, the gap per qubit follows nearly the same exponential decay.</p>
+<p>Apply layers of Haar-random two-qubit gates to adjacent qubits, starting from the all-zero state. Track the second-order stabilizer Rényi entropy as it approaches the Haar value. The notebook simulates 256 eight-qubit circuits on your CPU. It then reads archived results for larger chains up to 1,024 qubits, where the gap per qubit follows nearly the same exponential decay.</p>
 <div class="mq-pair docutils container">
 <p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb">Open in Colab</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb">Notebook</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.md">Methods</a>  <a class="reference external" href="https://doi.org/10.1038/s41467-025-57704-x">Paper</a></p>
 </div>
@@ -926,6 +944,7 @@ setSeries({target:$("size")});
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Research gallery</a><ul>
+<li><a class="reference internal" href="#equal-purity-different-magic">Equal purity, different magic</a></li>
 <li><a class="reference internal" href="#magic-under-depolarization">Magic under depolarization</a></li>
 <li><a class="reference internal" href="#the-magic-mpemba-effect">The magic Mpemba effect</a></li>
 <li><a class="reference internal" href="#magic-near-the-ising-transition">Magic near the Ising transition</a></li>
@@ -943,10 +962,11 @@ setSeries({target:$("size")});
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

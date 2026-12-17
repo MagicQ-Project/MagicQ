@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Accelerated measurements - MagicQ 0.7.0</title>
+        <title>Accelerated measurements - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../zh/accelerated.html" lang="zh-Hans">中文</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -640,6 +640,32 @@ program checks all 127 nearest-neighbor pairs. See
 backpropagation. This trades extra computation for lower activation memory.
 See <code class="docutils literal notranslate"><span class="pre">benchmarks/BONDS.md</span></code> for the measured trade-off on an NVIDIA L4.</p>
 </section>
+<section id="all-subsystems-on-cuda">
+<h2>All subsystems on CUDA<a class="headerlink" href="#all-subsystems-on-cuda" title="Link to this heading">¶</a></h2>
+<p>Use a support table to scan several terminal depolarization settings on
+one state. The arrays stay on the active GPU. Bit zero denotes site zero.
+Mask 5 selects sites 0 and 2. The empty subsystem occupies row zero.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="kn">import</span> <span class="n">gpu</span>
+
+<span class="n">state</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">State</span><span class="o">.</span><span class="n">plus</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">mq</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">cnot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">())</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">support_moments</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">.05</span><span class="p">,</span> <span class="mf">.1</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">moments</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">p</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">witness2</span><span class="p">[</span><span class="mi">5</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>The CUDA table supports one complex128 vector or density matrix with
+1 to 20 qubits. A density matrix still needs exponential storage.
+The budget covers the striped sums and Walsh scratch. Account separately
+for validation, input, backend reductions, output and the CUDA pool.
+The order of additions may vary with scheduling. Use a tolerance near
+a witness threshold. On CPU, use <code class="docutils literal notranslate"><span class="pre">mq.support_moments(state).region(5)</span></code>
+to query a single mask without generating every other result.</p>
+</section>
 </section>
 
         </article>
@@ -709,6 +735,7 @@ See <code class="docutils literal notranslate"><span class="pre">benchmarks/BOND
 <li><a class="reference internal" href="#gradients-through-an-environment">Gradients through an environment</a></li>
 <li><a class="reference internal" href="#choosing-a-backend">Choosing a backend</a></li>
 <li><a class="reference internal" href="#large-bond-dimensions">Large bond dimensions</a></li>
+<li><a class="reference internal" href="#all-subsystems-on-cuda">All subsystems on CUDA</a></li>
 </ul>
 </li>
 </ul>
@@ -720,7 +747,7 @@ See <code class="docutils literal notranslate"><span class="pre">benchmarks/BOND
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

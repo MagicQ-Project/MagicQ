@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>安装 - MagicQ 0.7.0</title>
+        <title>安装 - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../en/install.html" lang="en">English</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -341,7 +341,7 @@
 <h1>安装<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>建议在独立环境中安装 <a class="reference external" href="https://pypi.org/project/magicq/0.7.0/">PyPI 发行版</a>。
 预编译的 Python 包包含 C++17 内核，pip 会一并安装 NumPy。
-普通 CPU 就能运行 <a class="reference internal" href="quickstart.html"><span class="doc">快速入门</span></a> 中的 Python 示例。</p>
+普通 CPU 就能运行 <a class="reference internal" href="quickstart.html"><span class="doc">快速入门</span></a> 的第一个示例。要使用新增的支集表和区间查询，请 <a class="reference internal" href="#zh-source"><span class="std std-ref">从源码安装 0.8.0</span></a>。</p>
 <section id="python">
 <h2>Python 包<a class="headerlink" href="#python" title="Link to this heading">¶</a></h2>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
@@ -385,7 +385,7 @@ PyTorch</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <li><p>64 位 Windows。</p></li>
 </ul>
 <p>wheel 无需编译器，pip 会同时安装 NumPy。在其他平台上可以尝试从源码构建（见
-<a class="reference internal" href="#id3">从源码构建 Python 模块</a>），但这些平台不在测试范围内。自由线程 CPython 未经测试。</p>
+<a class="reference internal" href="#zh-source"><span class="std std-ref">从源码安装 MagicQ 0.8.0</span></a>），但这些平台不在测试范围内。自由线程 CPython 未经测试。</p>
 </section>
 <section id="linux-numpy">
 <h3>较旧 Linux 上的 NumPy<a class="headerlink" href="#linux-numpy" title="Link to this heading">¶</a></h3>
@@ -424,7 +424,7 @@ RHEL 7），MagicQ 的 wheel 仍可安装，但视 Python 版本而定，pip 可
 <h2>C++ 库、测试与程序<a class="headerlink" href="#c" title="Link to this heading">¶</a></h2>
 <p>需要 C++17 编译器和 CMake 3.15 或更高版本。仓库自带 Eigen 5.0.1，
 获取源码后可以离线构建 C++ 库。</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
 cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">4</span>
@@ -476,8 +476,8 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-consumer
 ./build-consumer/first_magic
 </pre></div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">tests/consumer/CMakeLists.txt</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">tests/consumer/CMakeLists.txt</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.15</span><span class="p">)</span>
 <span class="nb">project</span><span class="p">(</span><span class="s">MagicQConsumer</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
 <span class="nb">find_package</span><span class="p">(</span><span class="s">MagicQ</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
@@ -495,20 +495,20 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-consumer
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">find_package(MagicQ</span> <span class="pre">0.7</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> 还会要求兼容的版本；该软件包接受任何 0.7.x。若通过
+<p><code class="docutils literal notranslate"><span class="pre">find_package(MagicQ</span> <span class="pre">0.8</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> 还会要求兼容的版本；该软件包接受任何 0.8.x。若通过
 <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code> 或 <code class="docutils literal notranslate"><span class="pre">FetchContent</span></code> 引入，MagicQ 只构建库本身，除非设置了上面的选项。</p>
 </section>
-<section id="id3">
-<h2>从源码构建 Python 模块<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>在有合适 wheel 的平台上，从源码构建是可选的。该模块需要 Python 3.9 或更高版本以及 NumPy。pip 使用
+<section id="magicq-0-8-0">
+<span id="zh-source"></span><h2>从源码安装 MagicQ 0.8.0<a class="headerlink" href="#magicq-0-8-0" title="Link to this heading">¶</a></h2>
+<p>建议为源码版新建虚拟环境。该模块需要 Python 3.9 或更高版本以及 NumPy。pip 使用
 scikit-build-core 和 nanobind（作为构建依赖自动下载）以及同一个 C++17 编译器从源码构建它。构建还需要
 Python 开发头文件。多数 Linux 发行版把它们放在单独的软件包里，例如 Debian 和 Ubuntu 上的
 <code class="docutils literal notranslate"><span class="pre">python3-dev</span></code>、Fedora 和 RHEL 上的 <code class="docutils literal notranslate"><span class="pre">python3-devel</span></code>；未安装时 CMake 会报错
 <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">NOT</span> <span class="pre">find</span> <span class="pre">Python</span> <span class="pre">(missing:</span> <span class="pre">Development.Module)</span></code> 并停止。</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq; print(magicq.__version__)"</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq as mq; print(mq.__version__); print(mq.interval_moments)"</span>
 </pre></div>
 </div>
 <p>若要用 PyPI 上的源码分发包构建，而不是安装 wheel，请运行
@@ -519,8 +519,8 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest
 </pre></div>
 </div>
 </section>
-<section id="id4">
-<h2>工作线程<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h2>工作线程<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>稠密 Pauli 内核接受工作线程数（<code class="docutils literal notranslate"><span class="pre">moments</span></code> 与 <code class="docutils literal notranslate"><span class="pre">fourth_moment</span></code> 的 <code class="docutils literal notranslate"><span class="pre">threads</span></code> 参数）。
 <code class="docutils literal notranslate"><span class="pre">threads</span> <span class="pre">=</span> <span class="pre">0</span></code> 时自动选择，且不会超过硬件线程数、进程的亲和性掩码或 Slurm 分配。
 <a class="reference internal" href="tutorials/cpu.html"><span class="doc">CPU 工作线程</span></a> 一课演示如何为这一选择计时。</p>
@@ -590,8 +590,8 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest
 </li>
 <li><a class="reference internal" href="#c">C++ 库、测试与程序</a></li>
 <li><a class="reference internal" href="#cmake">在其他 CMake 项目中使用</a></li>
-<li><a class="reference internal" href="#id3">从源码构建 Python 模块</a></li>
-<li><a class="reference internal" href="#id4">工作线程</a></li>
+<li><a class="reference internal" href="#magicq-0-8-0">从源码安装 MagicQ 0.8.0</a></li>
+<li><a class="reference internal" href="#id3">工作线程</a></li>
 </ul>
 </li>
 </ul>
@@ -603,7 +603,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

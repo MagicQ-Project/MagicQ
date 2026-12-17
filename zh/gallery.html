@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>研究案例 - MagicQ 0.7.0</title>
+        <title>研究案例 - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../en/gallery.html" lang="en">English</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -339,9 +339,19 @@
         <article role="main" id="furo-main-content">
           <section id="id1">
 <h1>研究案例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
-<p>六个案例都可以在 Colab 中用 CPU 运行。先按默认参数运行，再改变噪声、横场或线路深度，观察曲线的变化。最后一个案例使用 PyTorch。</p>
+<p>七个案例都可以在 Colab 中用 CPU 运行。先按默认参数运行，再改变噪声、横场或线路深度，观察曲线的变化。最后一个案例使用 PyTorch。</p>
+<section id="zh-placement">
+<span id="id2"></span><h2>相同纯度下的魔性差异<a class="headerlink" href="#zh-placement" title="Link to this heading">¶</a></h2>
+<p>将两个比特分别制备为 T 态和 <span class="math notranslate nohighlight">\(|0\rangle\)</span>。第一次在 CNOT 门前后分别对两个比特施加局域退极化噪声，第二次只在门后施加。调节两种方案的噪声强度，使两个末态的纯度相同。此时单独测量任意一个比特，得到的都是最大混态。</p>
+<p>当每次交错施加噪声后布洛赫向量的长度保留 <span class="math notranslate nohighlight">\(a=0.84\)</span> 时，两种末态的纯度均为 0.487618，二阶见证量也都为负。但仅在门后加噪时，魔性鲁棒性为 1.014584。门前门后都加噪时，末态是稳定子混合态，鲁棒性为 1。运行 <a class="reference internal" href="quickstart.html#zh-regions"><span class="std std-ref">0.8.0 示例</span></a>，观察偶宇称投影如何检出魔性。图中阴影表示在这两种方案中，只有末端加噪的线路仍保留魔性的区间。</p>
+<div class="mq-pair docutils container">
+<p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/python/examples/gallery/placement.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/python/examples/gallery/placement.ipynb">查看笔记本</a></p>
+</div>
+<a class="mq-gallery reference internal image-reference" href="../_images/placement.svg"><img alt="末端加噪与交错加噪的鲁棒性分别在 0.83262 和 0.85169 处开始超过 1。" class="mq-gallery" src="../_images/placement.svg" style="width: 100%;" />
+</a>
+</section>
 <section id="zh-noise">
-<span id="id2"></span><h2>退极化噪声下的魔性<a class="headerlink" href="#zh-noise" title="Link to this heading">¶</a></h2>
+<span id="id3"></span><h2>退极化噪声下的魔性<a class="headerlink" href="#zh-noise" title="Link to this heading">¶</a></h2>
 <p>逐步增加 T 态的退极化噪声，对比精确的对数鲁棒性与二阶魔性见证量。噪声达到 20% 时，见证量已降至零以下，对数鲁棒性仍能检出魔性。</p>
 <div class="mq-pair docutils container">
 <p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb">查看笔记本</a></p>
@@ -350,7 +360,7 @@
 </a>
 </section>
 <section id="zh-mpemba">
-<span id="id3"></span><h2>无序自旋链中的魔性姆潘巴效应<a class="headerlink" href="#zh-mpemba" title="Link to this heading">¶</a></h2>
+<span id="id4"></span><h2>无序自旋链中的魔性姆潘巴效应<a class="headerlink" href="#zh-mpemba" title="Link to this heading">¶</a></h2>
 <p>对六自旋体系的 96 组无序样本取平均，追踪不同初态的魔性变化。改变初态倾角，观察初始魔性较低的态如何在弛豫中反超，并与 <a class="reference external" href="https://arxiv.org/abs/2610.08769">原文</a> 的交叉行为做定性比较。</p>
 <div class="mq-pair docutils container">
 <p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb">查看笔记本</a></p>
@@ -359,7 +369,7 @@
 </a>
 </section>
 <section id="zh-criticality">
-<span id="id4"></span><h2>伊辛临界区的魔性密度峰<a class="headerlink" href="#zh-criticality" title="Link to this heading">¶</a></h2>
+<span id="id5"></span><h2>伊辛临界区的魔性密度峰<a class="headerlink" href="#zh-criticality" title="Link to this heading">¶</a></h2>
 <p>求解含 6、8、10 个自旋的开边界伊辛链，将 DMRG 基态能与自由费米子解析解逐点核对。扫描横场穿过临界区，观察稳定子 Rényi 熵密度峰随链长的变化。</p>
 <div class="mq-pair docutils container">
 <p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb">查看笔记本</a></p>
@@ -377,8 +387,8 @@
 </a>
 </section>
 <section id="zh-haar">
-<span id="id5"></span><h2>随机量子线路中的魔性传播<a class="headerlink" href="#zh-haar" title="Link to this heading">¶</a></h2>
-<p>从全零态出发，逐层对相邻比特施加 Haar 随机双比特门，跟踪二阶稳定子 Rényi 熵如何趋近 Haar 参考值。将差距除以比特数后，不同长链的曲线近乎重合，呈指数衰减。张量网络计算覆盖至 1024 个量子比特。</p>
+<span id="id6"></span><h2>随机量子线路中的魔性传播<a class="headerlink" href="#zh-haar" title="Link to this heading">¶</a></h2>
+<p>从全零态出发，逐层对相邻比特施加 Haar 随机双比特门，跟踪二阶稳定子 Rényi 熵如何趋近 Haar 参考值。将差距除以比特数后，不同长链的曲线近乎重合，呈指数衰减。笔记本使用 CPU 现场计算 256 条八比特线路，再读取最多 1024 个量子比特的存档数据。</p>
 <div class="mq-pair docutils container">
 <p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.ipynb">查看笔记本</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/main/applications/haar.md">计算方法</a>  <a class="reference external" href="https://doi.org/10.1038/s41467-025-57704-x">原文</a></p>
 </div>
@@ -860,7 +870,7 @@ setSeries({target:$("size")});
 </script>
 </section>
 <section id="zh-gradients">
-<span id="id6"></span><h2>量子线路的魔性优化<a class="headerlink" href="#zh-gradients" title="Link to this heading">¶</a></h2>
+<span id="id7"></span><h2>量子线路的魔性优化<a class="headerlink" href="#zh-gradients" title="Link to this heading">¶</a></h2>
 <p>用 PyTorch 求稳定子 Rényi 熵对旋转角的梯度，沿梯度上升方向搜索最优角度。将收敛结果与密集的角度扫描对比，检验极值的位置。</p>
 <div class="mq-pair docutils container">
 <p><a class="reference external" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb">在 Colab 中运行</a>  <a class="reference external" href="https://github.com/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/gradients.ipynb">查看笔记本</a></p>
@@ -926,6 +936,7 @@ setSeries({target:$("size")});
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">研究案例</a><ul>
+<li><a class="reference internal" href="#zh-placement">相同纯度下的魔性差异</a></li>
 <li><a class="reference internal" href="#zh-noise">退极化噪声下的魔性</a></li>
 <li><a class="reference internal" href="#zh-mpemba">无序自旋链中的魔性姆潘巴效应</a></li>
 <li><a class="reference internal" href="#zh-criticality">伊辛临界区的魔性密度峰</a></li>
@@ -943,10 +954,11 @@ setSeries({target:$("size")});
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

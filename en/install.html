@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Installation - MagicQ 0.7.0</title>
+        <title>Installation - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../zh/install.html" lang="zh-Hans">中文</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -341,8 +341,8 @@
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
 <p>For a CPU installation use the Python package from
 <a class="reference external" href="https://pypi.org/project/magicq/0.7.0/">PyPI</a> in a clean environment.
-The prebuilt wheel contains the C++17 kernels. You can run the
-<a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> with just the package and its NumPy dependency.</p>
+The wheel includes the C++17 kernels and supports the first <a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> example.
+For the new support tables and interval queries, <a class="reference internal" href="#en-source"><span class="std std-ref">build 0.8.0 from source</span></a>.</p>
 <section id="python-package">
 <h2>Python package<a class="headerlink" href="#python-package" title="Link to this heading">¶</a></h2>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
@@ -387,7 +387,7 @@ the installation. See <a class="reference internal" href="benchmarks.html"><span
 <li><p>64-bit Windows.</p></li>
 </ul>
 <p>A wheel needs no compiler, and pip installs NumPy with it. On other platforms you can try
-a source build (see <a class="reference internal" href="#python-module-from-source">Python module from source</a>); these are outside the tested matrix.
+a source build (see <a class="reference internal" href="#en-source"><span class="std std-ref">MagicQ 0.8.0 from source</span></a>); these are outside the tested matrix.
 Free-threaded CPython is untested.</p>
 </section>
 <section id="numpy-on-older-linux">
@@ -429,7 +429,7 @@ this.</p></td>
 <h2>C++ library, tests and programs<a class="headerlink" href="#c-library-tests-and-programs" title="Link to this heading">¶</a></h2>
 <p>Use a C++17 compiler and CMake 3.15 or later. The checkout includes
 Eigen 5.0.1. The C++ library can be built offline after cloning.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
 cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">4</span>
@@ -502,22 +502,22 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-consumer
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">find_package(MagicQ</span> <span class="pre">0.7</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> additionally requests a compatible version;
-the package accepts any 0.7.x. Added with <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code> or <code class="docutils literal notranslate"><span class="pre">FetchContent</span></code>, MagicQ
+<p><code class="docutils literal notranslate"><span class="pre">find_package(MagicQ</span> <span class="pre">0.8</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> additionally requests a compatible version;
+the package accepts any 0.8.x. Added with <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code> or <code class="docutils literal notranslate"><span class="pre">FetchContent</span></code>, MagicQ
 builds only the library unless the options above are set.</p>
 </section>
-<section id="python-module-from-source">
-<h2>Python module from source<a class="headerlink" href="#python-module-from-source" title="Link to this heading">¶</a></h2>
-<p>Where a wheel fits, building from source is optional. The module needs Python 3.9 or later
+<section id="magicq-0-8-0-from-source">
+<span id="en-source"></span><h2>MagicQ 0.8.0 from source<a class="headerlink" href="#magicq-0-8-0-from-source" title="Link to this heading">¶</a></h2>
+<p>Use a fresh virtual environment for this checkout. The module needs Python 3.9 or later
 and NumPy. pip builds it from source with scikit-build-core and nanobind, which it
 downloads as build requirements, and the same C++17 compiler. The build also needs the
 Python development headers. Most Linux distributions package them separately, as
 <code class="docutils literal notranslate"><span class="pre">python3-dev</span></code> on Debian and Ubuntu or <code class="docutils literal notranslate"><span class="pre">python3-devel</span></code> on Fedora and RHEL; without
 them, CMake stops with <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">NOT</span> <span class="pre">find</span> <span class="pre">Python</span> <span class="pre">(missing:</span> <span class="pre">Development.Module)</span></code>.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MagicQ-Project/MagicQ.git
 <span class="nb">cd</span><span class="w"> </span>MagicQ
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq; print(magicq.__version__)"</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import magicq as mq; print(mq.__version__); print(mq.interval_moments)"</span>
 </pre></div>
 </div>
 <p>To build the source distribution from PyPI instead of installing a wheel, run
@@ -600,7 +600,7 @@ how to time the choice.</p>
 </li>
 <li><a class="reference internal" href="#c-library-tests-and-programs">C++ library, tests and programs</a></li>
 <li><a class="reference internal" href="#use-from-another-cmake-project">Use from another CMake project</a></li>
-<li><a class="reference internal" href="#python-module-from-source">Python module from source</a></li>
+<li><a class="reference internal" href="#magicq-0-8-0-from-source">MagicQ 0.8.0 from source</a></li>
 <li><a class="reference internal" href="#worker-threads">Worker threads</a></li>
 </ul>
 </li>
@@ -613,7 +613,7 @@ how to time the choice.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

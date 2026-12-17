@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Quickstart - MagicQ 0.7.0</title>
+        <title>Quickstart - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../zh/quickstart.html" lang="zh-Hans">中文</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -345,6 +345,7 @@ same calculation in either interface.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
 </pre></div>
 </div>
+<p>For subsystem queries and interval projections, <a class="reference internal" href="install.html#en-source"><span class="std std-ref">build 0.8.0 from source</span></a>.</p>
 <p>For a browser session, open the <a class="reference internal" href="gallery.html"><span class="doc">notebook gallery</span></a>.
 For the short Python solver interface, see <a class="reference internal" href="frontend.html"><span class="doc">Spin chains in Python</span></a>.</p>
 <section id="a-noisy-t-state">
@@ -427,6 +428,55 @@ robustness stays above one up to <span class="math notranslate nohighlight">\(p 
 <a class="reference internal" href="tutorials/mixedmagic.html"><span class="doc">Robustness and the W2 witness</span></a> lesson scans the noise strength.</p></li>
 </ul>
 </section>
+<section id="magic-in-a-pair">
+<span id="en-regions"></span><h2>Magic in a pair<a class="headerlink" href="#magic-in-a-pair" title="Link to this heading">¶</a></h2>
+<p>This example needs <a class="reference internal" href="install.html#en-source"><span class="std std-ref">MagicQ 0.8.0</span></a>. Encode the phase of a T
+state across two qubits with a CNOT. Depolarize each qubit independently after the
+gate. Choose the probability <code class="docutils literal notranslate"><span class="pre">p</span></code> that matches the purity of the interleaved
+circuit at <span class="math notranslate nohighlight">\(a=0.84\)</span> in <a class="reference internal" href="gallery.html#en-placement"><span class="std std-ref">Equal purity, different magic</span></a>. The support table computes
+the moments for this terminal noise. The density matrix lets us check the
+result and evaluate the even-parity projection.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">snippets/regions.py</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
+
+<span class="n">psi</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">State</span><span class="o">.</span><span class="n">zero</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">mq</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">cnot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">support_moments</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mf">0.84</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">a</span><span class="o">**</span><span class="mi">3</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">((</span><span class="mi">2</span> <span class="o">+</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">moments</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">p</span><span class="p">])[</span><span class="mi">3</span><span class="p">]</span>  <span class="c1"># Mask 0b11 includes both sites.</span>
+
+<span class="n">rho</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">Density</span><span class="o">.</span><span class="n">pure</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">rho</span><span class="o">.</span><span class="n">depolarize</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">mpo</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">MPO</span><span class="o">.</span><span class="n">from_density</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span>
+<span class="n">blocks</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">interval_moments</span><span class="p">(</span><span class="n">mpo</span><span class="p">)</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">interval_projection</span><span class="p">(</span><span class="n">mpo</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Block      Purity       W2    Margin"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">blocks</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">blocks</span><span class="o">.</span><span class="n">stop</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">)   </span><span class="si">{</span><span class="n">blocks</span><span class="o">.</span><span class="n">purity</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">blocks</span><span class="o">.</span><span class="n">witness2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="n">margin</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pair</span><span class="o">.</span><span class="n">witness2</span> <span class="o">-</span> <span class="n">blocks</span><span class="o">.</span><span class="n">witness2</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Block      Purity       W2    Margin
+[0, 1)    0.5000  -2.0000   -1.0000
+[0, 2)    0.4876  -1.3725    0.0146
+[1, 2)    0.5000  -2.0000   -1.0000
+</pre></div>
+</div>
+</div>
+<p>Each row describes an interval <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop)</span></code>, excluding the right endpoint.
+Both single qubits are maximally mixed. For the pair <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2)</span></code> the second-order
+witness is negative, but the positive projection margin certifies magic.
+A nonpositive margin leaves the question open.</p>
+</section>
 <section id="a-32-qubit-matrix-product-state">
 <h2>A 32-qubit matrix product state<a class="headerlink" href="#a-32-qubit-matrix-product-state" title="Link to this heading">¶</a></h2>
 <p>A dense state of 32 qubits has <span class="math notranslate nohighlight">\(2^{32}\)</span> amplitudes. As a matrix product state (MPS)
@@ -438,8 +488,8 @@ contraction.</p>
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="cpp" for="sd-tab-item-2">
 C++</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">excerpt of examples/tutorials/mps.cpp</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">excerpt of examples/tutorials/mps.cpp</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span><span class="w">              </span><span class="c1">// 2^32 amplitudes if dense</span>
 <span class="n">MPS</span><span class="w"> </span><span class="n">psi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MPS</span><span class="o">::</span><span class="n">product</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="sc">'0'</span><span class="p">));</span>
 <span class="n">Circuit</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
@@ -468,8 +518,8 @@ C++</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="python" for="sd-tab-item-3">
 Python</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">docs/snippets/mps.py</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">docs/snippets/mps.py</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span>
 
 <span class="n">n</span> <span class="o">=</span> <span class="mi">32</span>                                                <span class="c1"># 2^32 amplitudes if dense</span>
@@ -487,8 +537,8 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>largest bond 2, discarded 0
 sampled M2 = 0.423236 +/- 0.010816, 95% interval [0.365652, 0.483214]
 replica M2 = 0.415037
@@ -528,8 +578,8 @@ accessors such as <code class="docutils literal notranslate"><span class="pre">S
 state) or square matrix (density matrix) and read it in place. Borrowing never
 converts, so any other dtype or a non-contiguous array raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. Do not
 write to a borrowed array from another thread until the call returns.</p>
-<div class="literal-block-wrapper docutils container" id="id7">
-<div class="code-block-caption"><span class="caption-text">docs/snippets/numpy_inputs.py</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">docs/snippets/numpy_inputs.py</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span>
@@ -567,8 +617,8 @@ write to a borrowed array from another thread until the call returns.</p>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id8">
-<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">Output</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>moments(array):    M2 = 0.415037 bits
 after the write:   M2 = 0.000000 bits (array), 0.415037 bits (State)
 State unchanged:   True
@@ -810,6 +860,7 @@ results, with quick seeded runs and the full settings.</p></li>
             <ul>
 <li><a class="reference internal" href="#">Quickstart</a><ul>
 <li><a class="reference internal" href="#a-noisy-t-state">A noisy T state</a></li>
+<li><a class="reference internal" href="#magic-in-a-pair">Magic in a pair</a></li>
 <li><a class="reference internal" href="#a-32-qubit-matrix-product-state">A 32-qubit matrix product state</a></li>
 <li><a class="reference internal" href="#inputs-copied-or-borrowed">Inputs: copied or borrowed</a></li>
 <li><a class="reference internal" href="#chain-dynamics">Chain dynamics</a></li>
@@ -829,7 +880,7 @@ results, with quick seeded runs and the full settings.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,12 +7,12 @@
         <link rel="prefetch" href="_static/magicq-dark.svg" as="image">
         <link rel="prefetch" href="_static/magicq-dark.svg" as="image">
 
-    <link rel="shortcut icon" href="_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 --><title>Index - MagicQ 0.7.0</title>
+    <link rel="shortcut icon" href="_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 --><title>Index - MagicQ 0.8.0</title>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       <a href="zh/index.html" lang="zh-Hans">中文</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="index.html">
   <div class="sidebar-logo-container">
@@ -575,12 +575,16 @@
 </li>
         <li><a href="api/python.html#magicq.gpu.DeviceMoments">DeviceMoments (class in magicq.gpu)</a>
 </li>
-        <li><a href="api/python.html#magicq.diagnostics">diagnostics() (in module magicq)</a>
+        <li><a href="api/python.html#magicq.gpu.DeviceSubsystems">DeviceSubsystems (class in magicq.gpu)</a>
 </li>
-        <li><a href="api/python.html#magicq.CtmDensity.dimension">dimension (CtmDensity property)</a>
+        <li><a href="api/python.html#magicq.gpu.DeviceSupportMoments">DeviceSupportMoments (class in magicq.gpu)</a>
+</li>
+        <li><a href="api/python.html#magicq.diagnostics">diagnostics() (in module magicq)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/python.html#magicq.CtmDensity.dimension">dimension (CtmDensity property)</a>
+</li>
         <li><a href="api/python.html#magicq.Density.dimension">dimension() (Density method)</a>
 </li>
         <li><a href="api/python.html#magicq.BoundaryEstimate.discarded_weight_sum">discarded_weight_sum (BoundaryEstimate property)</a>
@@ -669,6 +673,8 @@
 </li>
         <li><a href="api/python.html#magicq.MixedWitness.filtered_witness">filtered_witness (MixedWitness property)</a>
 </li>
+        <li><a href="api/python.html#magicq.IntervalMoments.filtered_witness2">filtered_witness2 (IntervalMoments attribute)</a>
+</li>
         <li><a href="api/python.html#magicq.CellUpdateResult.final_error">final_error (CellUpdateResult property)</a>
 
         <ul>
@@ -680,6 +686,8 @@
         <li><a href="api/python.html#magicq.BlockMoment.fourth_moment">fourth_moment (BlockMoment property)</a>
 
         <ul>
+          <li><a href="api/python.html#magicq.IntervalMoments.fourth_moment">(IntervalMoments attribute)</a>
+</li>
           <li><a href="api/python.html#magicq.Moments.fourth_moment">(Moments property)</a>
 </li>
         </ul></li>
@@ -787,6 +795,24 @@
         </ul></li>
         <li><a href="api/python.html#magicq.DmrgOptions.initial_jitter">initial_jitter (DmrgOptions property)</a>
 </li>
+        <li><a href="api/python.html#magicq.interval_moments">interval_moments() (in module magicq)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.MPO.interval_moments">(MPO method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/python.html#magicq.interval_projection">interval_projection() (in module magicq)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.MPO.interval_projection">(MPO method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/python.html#magicq.IntervalMoments">IntervalMoments (class in magicq)</a>
+</li>
+        <li><a href="api/python.html#magicq.IntervalProjection">IntervalProjection (class in magicq)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/python.html#magicq.IPEPS">IPEPS (class in magicq)</a>
 </li>
         <li><a href="api/python.html#magicq.models.ising">ising() (in module magicq.models)</a>
@@ -797,8 +823,6 @@
           <li><a href="api/python.html#magicq.OperatorMPO.ising">(OperatorMPO static method)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/python.html#magicq.CellObservable.iterations">iterations (CellObservable property)</a>
 
         <ul>
@@ -1159,6 +1183,8 @@
 </li>
         <li><a href="api/cpp/tensor_networks.html#_CPPv4N6magicq13CtmObservable1zE">magicq::CtmObservable::z (C++ member)</a>
 </li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq21default_support_limitE">magicq::default_support_limit (C++ member)</a>
+</li>
         <li><a href="api/cpp/states.html#_CPPv4N6magicq7DensityE">magicq::Density (C++ class)</a>
 </li>
         <li><a href="api/cpp/states.html#_CPPv4N6magicq7Density14amplitude_dampEjd">magicq::Density::amplitude_damp (C++ function)</a>
@@ -1353,8 +1379,6 @@
 </li>
         <li><a href="api/cpp/magic.html#_CPPv4N6magicq14MixedBellMagic9correctedE">magicq::MixedBellMagic::corrected (C++ member)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/cpp/magic.html#_CPPv4N6magicq14MixedBellMagic6purityE">magicq::MixedBellMagic::purity (C++ member)</a>
 </li>
         <li><a href="api/cpp/magic.html#_CPPv4N6magicq12MixedWitnessE">magicq::MixedWitness (C++ struct)</a>
@@ -1369,6 +1393,8 @@
 </li>
         <li><a href="api/cpp/magic.html#_CPPv4N6magicq7momentsERK5Statej">magicq::moments (C++ function)</a>, <a href="api/cpp/magic.html#_CPPv4N6magicq7momentsERK7Densityj">[1]</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/cpp/magic.html#_CPPv4N6magicq7MomentsE">magicq::Moments (C++ struct)</a>
 </li>
         <li><a href="api/cpp/magic.html#_CPPv4N6magicq7Moments13fourth_momentE">magicq::Moments::fourth_moment (C++ member)</a>
@@ -1398,6 +1424,10 @@
         <li><a href="api/cpp/tensor_networks.html#_CPPv4N6magicq3MPO12from_densityERK7Density10Truncation">magicq::MPO::from_density (C++ function)</a>
 </li>
         <li><a href="api/cpp/tensor_networks.html#_CPPv4N6magicq3MPO21from_verified_tensorsENSt6vectorI10SiteTensorEE">magicq::MPO::from_verified_tensors (C++ function)</a>
+</li>
+        <li><a href="api/cpp/tensor_networks.html#_CPPv4NK6magicq3MPO16interval_momentsEjNSt6size_tEjj">magicq::MPO::interval_moments (C++ function)</a>
+</li>
+        <li><a href="api/cpp/tensor_networks.html#_CPPv4NK6magicq3MPO19interval_projectionEjNSt6size_tEjj">magicq::MPO::interval_projection (C++ function)</a>
 </li>
         <li><a href="api/cpp/tensor_networks.html#_CPPv4N6magicq3MPO7mixtureERKNSt6vectorIdEERKNSt6vectorI3MPSEE">magicq::MPO::mixture (C++ function)</a>
 </li>
@@ -1609,6 +1639,26 @@
 </li>
         <li><a href="api/cpp/states.html#_CPPv4N6magicq5State4zeroEj">magicq::State::zero (C++ function)</a>
 </li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq17subsystem_momentsERK5StatejNSt6size_tE">magicq::subsystem_moments (C++ function)</a>, <a href="api/cpp/magic.html#_CPPv4N6magicq17subsystem_momentsERK7DensityjNSt6size_tE">[1]</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq15support_momentsERK5StatejNSt6size_tE">magicq::support_moments (C++ function)</a>, <a href="api/cpp/magic.html#_CPPv4N6magicq15support_momentsERK7DensityjNSt6size_tE">[1]</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq14SupportMomentsE">magicq::SupportMoments (C++ struct)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq14SupportMoments3BinE">magicq::SupportMoments::Bin (C++ struct)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq14SupportMoments3Bin6fourthE">magicq::SupportMoments::Bin::fourth (C++ member)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq14SupportMoments3Bin6secondE">magicq::SupportMoments::Bin::second (C++ member)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4N6magicq14SupportMoments4binsE">magicq::SupportMoments::bins (C++ member)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4NK6magicq14SupportMoments7momentsERKNSt6vectorIdEE">magicq::SupportMoments::moments (C++ function)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4NK6magicq14SupportMoments6qubitsEv">magicq::SupportMoments::qubits (C++ function)</a>
+</li>
+        <li><a href="api/cpp/magic.html#_CPPv4NK6magicq14SupportMoments6regionENSt6size_tERKNSt6vectorIdEE">magicq::SupportMoments::region (C++ function)</a>
+</li>
         <li><a href="api/cpp/tensor_networks.html#_CPPv4N6magicq4tdvpERK11OperatorMPORK3MPSdj11TdvpOptions">magicq::tdvp (C++ function)</a>
 </li>
         <li><a href="api/cpp/tensor_networks.html#_CPPv4N6magicq7tdvp_u1ERKNSt6stringEdjdd11TdvpOptions">magicq::tdvp_u1 (C++ function)</a>
@@ -1703,6 +1753,8 @@
 </li>
         <li><a href="api/python.html#magicq.mana_qutrit_state">mana_qutrit_state() (in module magicq)</a>
 </li>
+        <li><a href="api/python.html#magicq.IntervalProjection.margin">margin (IntervalProjection attribute)</a>
+</li>
         <li><a href="api/python.html#magicq.Gate.matrix">matrix() (Gate method)</a>
 </li>
         <li><a href="api/python.html#magicq.Truncation.max_bond">max_bond (Truncation property)</a>
@@ -1770,14 +1822,18 @@
 </li>
         <li><a href="api/python.html#magicq.Moments">Moments (class in magicq)</a>
 </li>
-        <li><a href="api/python.html#magicq.moments">moments() (in module magicq)</a>
+        <li><a href="api/python.html#magicq.gpu.DeviceSupportMoments.moments">moments() (DeviceSupportMoments method)</a>
 
         <ul>
+          <li><a href="api/python.html#magicq.moments">(in module magicq)</a>
+</li>
           <li><a href="api/python.html#magicq.gpu.moments">(in module magicq.gpu)</a>
 </li>
           <li><a href="api/python.html#magicq.multi_gpu.moments">(in module magicq.multi_gpu)</a>
 </li>
           <li><a href="api/python.html#magicq.torch.moments">(in module magicq.torch)</a>
+</li>
+          <li><a href="api/python.html#magicq.SupportMoments.moments">(SupportMoments method)</a>
 </li>
         </ul></li>
         <li><a href="api/python.html#magicq.multi_gpu.MomentShard">MomentShard (class in magicq.multi_gpu)</a>
@@ -1852,6 +1908,8 @@
 </li>
         <li><a href="api/python.html#magicq.MPO.prefix_moments">prefix_moments() (MPO method)</a>
 </li>
+        <li><a href="api/python.html#magicq.IntervalProjection.probability">probability (IntervalProjection attribute)</a>
+</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/python.html#magicq.Density.probability">probability() (Density method)</a>
@@ -1876,9 +1934,11 @@
           <li><a href="api/python.html#magicq.MPO.pure">(MPO static method)</a>
 </li>
         </ul></li>
-        <li><a href="api/python.html#magicq.MixedBellMagic.purity">purity (MixedBellMagic property)</a>
+        <li><a href="api/python.html#magicq.IntervalMoments.purity">purity (IntervalMoments attribute)</a>
 
         <ul>
+          <li><a href="api/python.html#magicq.MixedBellMagic.purity">(MixedBellMagic property)</a>
+</li>
           <li><a href="api/python.html#magicq.Moments.purity">(Moments property)</a>
 </li>
         </ul></li>
@@ -1892,6 +1952,8 @@
   <h2>Q</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/python.html#magicq.SupportMoments.qubits">qubits (SupportMoments property)</a>
+</li>
         <li><a href="api/python.html#magicq.Circuit.qubits">qubits() (Circuit method)</a>
 
         <ul>
@@ -1940,12 +2002,14 @@
         </ul></li>
         <li><a href="api/python.html#magicq.reference_moments">reference_moments() (in module magicq)</a>
 </li>
-        <li><a href="api/python.html#magicq.renyi_entropies">renyi_entropies() (in module magicq)</a>
+        <li><a href="api/python.html#magicq.SupportMoments.region">region() (SupportMoments method)</a>
 </li>
-        <li><a href="api/python.html#magicq.MPO.replica_moments">replica_moments() (MPO method)</a>
+        <li><a href="api/python.html#magicq.renyi_entropies">renyi_entropies() (in module magicq)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/python.html#magicq.MPO.replica_moments">replica_moments() (MPO method)</a>
+</li>
         <li><a href="api/python.html#magicq.CellObservable.residual">residual (CellObservable property)</a>
 
         <ul>
@@ -2008,6 +2072,8 @@
         </ul></li>
         <li><a href="api/python.html#magicq.workflows.save_mps">save_mps() (in module magicq.workflows)</a>
 </li>
+        <li><a href="api/python.html#magicq.SupportMoments.scan">scan() (SupportMoments method)</a>
+</li>
         <li><a href="api/python.html#magicq.MPS.schmidt_probabilities">schmidt_probabilities() (MPS method)</a>
 </li>
         <li><a href="api/python.html#magicq.DmrgOptions.seed">seed (DmrgOptions property)</a>
@@ -2024,8 +2090,6 @@
           <li><a href="api/python.html#magicq.torch.sre2">(in module magicq.torch)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/python.html#magicq.Sre2Estimate">Sre2Estimate (class in magicq)</a>
 </li>
         <li><a href="api/python.html#magicq.BlockMoment.standard_error">standard_error (BlockMoment property)</a>
@@ -2036,6 +2100,14 @@
         </ul></li>
         <li><a href="api/python.html#magicq.SampledWitness.standard_error_bits">standard_error_bits (SampledWitness property)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/python.html#magicq.IntervalMoments.start">start (IntervalMoments attribute)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.IntervalProjection.start">(IntervalProjection attribute)</a>
+</li>
+        </ul></li>
         <li><a href="api/python.html#magicq.CellUpdateResult.state">state (CellUpdateResult property)</a>
 
         <ul>
@@ -2064,6 +2136,28 @@
           <li><a href="api/python.html#magicq.PEPS.state">(PEPS method)</a>
 </li>
         </ul></li>
+        <li><a href="api/python.html#magicq.IntervalMoments.stop">stop (IntervalMoments attribute)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.IntervalProjection.stop">(IntervalProjection attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="api/python.html#magicq.subsystem_moments">subsystem_moments() (in module magicq)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.gpu.subsystem_moments">(in module magicq.gpu)</a>
+</li>
+          <li><a href="api/python.html#magicq.regions.subsystem_moments">(in module magicq.regions)</a>
+</li>
+        </ul></li>
+        <li><a href="api/python.html#magicq.support_moments">support_moments() (in module magicq)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.gpu.support_moments">(in module magicq.gpu)</a>
+</li>
+        </ul></li>
+        <li><a href="api/python.html#magicq.SupportMoments">SupportMoments (class in magicq)</a>
+</li>
         <li><a href="api/python.html#magicq.Circuit.swap">swap() (Circuit method)</a>
 </li>
         <li><a href="api/python.html#magicq.GroundState.sweep_converged">sweep_converged (GroundState property)</a>
@@ -2206,12 +2300,20 @@
 </li>
         <li><a href="api/python.html#magicq.MixedWitness.witness">witness (MixedWitness property)</a>
 </li>
-        <li><a href="api/python.html#magicq.Moments.witness2">witness2 (Moments property)</a>
+        <li><a href="api/python.html#magicq.IntervalMoments.witness2">witness2 (IntervalMoments attribute)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.Moments.witness2">(Moments property)</a>
 </li>
+        </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="api/python.html#magicq.torch.witness2">witness2() (in module magicq.torch)</a>
+        <li><a href="api/python.html#magicq.DMRGResult.witness2">witness2() (DMRGResult method)</a>
+
+        <ul>
+          <li><a href="api/python.html#magicq.torch.witness2">(in module magicq.torch)</a>
 </li>
+        </ul></li>
         <li><a href="api/python.html#magicq.SampledWitness.witness_bits">witness_bits (SampledWitness property)</a>
 </li>
         <li><a href="api/python.html#magicq.PauliSample.word">word (PauliSample property)</a>
@@ -2334,7 +2436,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="_static/documentation_options.js?v=a85d417d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

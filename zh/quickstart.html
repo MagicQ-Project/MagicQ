@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>快速入门 - MagicQ 0.7.0</title>
+        <title>快速入门 - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../en/quickstart.html" lang="en">English</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -344,6 +344,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">magicq</span><span class="o">==</span><span class="m">0</span>.7.0
 </pre></div>
 </div>
+<p>如需计算子系统矩或区间投影，请 <a class="reference internal" href="install.html#zh-source"><span class="std std-ref">从源码安装 0.8.0</span></a>。</p>
 <p>浏览器中直接运行的案例见 <a class="reference internal" href="gallery.html"><span class="doc">研究案例</span></a>。Python 简洁求解接口见 <a class="reference internal" href="frontend.html"><span class="doc">Python 自旋链计算</span></a>。</p>
 <section id="t">
 <h2>含噪的 T 态<a class="headerlink" href="#t" title="Link to this heading">¶</a></h2>
@@ -354,8 +355,8 @@
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="cpp" for="sd-tab-item-0">
 C++</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="literal-block-wrapper docutils container" id="id10">
-<div class="code-block-caption"><span class="caption-text">examples/tutorials/first.cpp</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">examples/tutorials/first.cpp</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;magicq/magicq.hpp&gt;</span>
@@ -382,8 +383,8 @@ C++</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="python" for="sd-tab-item-1">
 Python</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-text">docs/snippets/first.py</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">docs/snippets/first.py</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span>
 
@@ -399,8 +400,8 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;X&gt;      = 0.707107
 M2       = 0.415037 bits
 log2 RoM = 0.178072
@@ -422,8 +423,54 @@ W2       = -0.127706 bits
 之前一直大于 1。<a class="reference internal" href="tutorials/mixedmagic.html"><span class="doc">鲁棒性与 W2 见证量</span></a> 一课扫描了噪声强度。</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>32 量子比特的矩阵乘积态<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="zh-regions">
+<span id="id2"></span><h2>双比特中的魔性<a class="headerlink" href="#zh-regions" title="Link to this heading">¶</a></h2>
+<p>本例需要 <a class="reference internal" href="install.html#zh-source"><span class="std std-ref">MagicQ 0.8.0</span></a>。用 CNOT 门将 T 态的相位编码到两个比特上，
+再对每个比特独立施加退极化噪声。选择噪声概率 <code class="docutils literal notranslate"><span class="pre">p</span></code>，使末态纯度与 <a class="reference internal" href="gallery.html#zh-placement"><span class="std std-ref">相同纯度下的魔性差异</span></a> 中
+<span class="math notranslate nohighlight">\(a=0.84\)</span> 的交错加噪线路一致。用支集表可以直接计算末端加噪后的矩。
+下面还构造密度矩阵，以便核对结果并计算偶宇称投影。</p>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">snippets/regions.py</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
+
+<span class="n">psi</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">State</span><span class="o">.</span><span class="n">zero</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">mq</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">cnot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">support_moments</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mf">0.84</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">a</span><span class="o">**</span><span class="mi">3</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">((</span><span class="mi">2</span> <span class="o">+</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">moments</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="n">p</span><span class="p">])[</span><span class="mi">3</span><span class="p">]</span>  <span class="c1"># Mask 0b11 includes both sites.</span>
+
+<span class="n">rho</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">Density</span><span class="o">.</span><span class="n">pure</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">rho</span><span class="o">.</span><span class="n">depolarize</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">mpo</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">MPO</span><span class="o">.</span><span class="n">from_density</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span>
+<span class="n">blocks</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">interval_moments</span><span class="p">(</span><span class="n">mpo</span><span class="p">)</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">interval_projection</span><span class="p">(</span><span class="n">mpo</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Block      Purity       W2    Margin"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">blocks</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">blocks</span><span class="o">.</span><span class="n">stop</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">)   </span><span class="si">{</span><span class="n">blocks</span><span class="o">.</span><span class="n">purity</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">blocks</span><span class="o">.</span><span class="n">witness2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="n">margin</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pair</span><span class="o">.</span><span class="n">witness2</span> <span class="o">-</span> <span class="n">blocks</span><span class="o">.</span><span class="n">witness2</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Block      Purity       W2    Margin
+[0, 1)    0.5000  -2.0000   -1.0000
+[0, 2)    0.4876  -1.3725    0.0146
+[1, 2)    0.5000  -2.0000   -1.0000
+</pre></div>
+</div>
+</div>
+<p>每行对应一个左闭右开区间 <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop)</span></code>。两个单比特约化态都是最大混态。
+对整个区间 <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2)</span></code>，二阶见证量虽为负，投影余量却为正，足以证明该态有魔性。
+余量非正时，这项检验无法给出结论。</p>
+</section>
+<section id="id3">
+<h2>32 量子比特的矩阵乘积态<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>32 个量子比特的稠密态有 <span class="math notranslate nohighlight">\(2^{32}\)</span> 个振幅；写成矩阵乘积态（MPS）时，同一线路只需要键维数 2。
 CNOT 链是 Clifford 线路，不改变稳定子熵，因此精确的 <span class="math notranslate nohighlight">\(M_2\)</span> 仍是 0.415037 比特。程序把
 Pauli 采样估计（2000 个样本，种子 1）与精确的复本缩并结果相比较。</p>
@@ -431,8 +478,8 @@ Pauli 采样估计（2000 个样本，种子 1）与精确的复本缩并结果�
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="cpp" for="sd-tab-item-2">
 C++</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-text">examples/tutorials/mps.cpp 节选</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-text">examples/tutorials/mps.cpp 节选</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span><span class="w">              </span><span class="c1">// 2^32 amplitudes if dense</span>
 <span class="n">MPS</span><span class="w"> </span><span class="n">psi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MPS</span><span class="o">::</span><span class="n">product</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="sc">'0'</span><span class="p">));</span>
 <span class="n">Circuit</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
@@ -461,8 +508,8 @@ C++</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="python" for="sd-tab-item-3">
 Python</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-text">docs/snippets/mps.py</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-text">docs/snippets/mps.py</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span>
 
 <span class="n">n</span> <span class="o">=</span> <span class="mi">32</span>                                                <span class="c1"># 2^32 amplitudes if dense</span>
@@ -480,8 +527,8 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>largest bond 2, discarded 0
 sampled M2 = 0.423236 +/- 0.010816, 95% interval [0.365652, 0.483214]
 replica M2 = 0.415037
@@ -495,8 +542,8 @@ replica M2 = 0.415037
 因此同一种子在 C++ 和 Python 中、在任何 C++ 标准库下抽样都相同。<code class="docutils literal notranslate"><span class="pre">replica_moments</span></code> 精确缩并复本
 MPO，开销与量子比特数成线性关系，与键维数成多项式关系。</p>
 </section>
-<section id="id3">
-<h2>输入：复制还是借用<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2>输入：复制还是借用<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="lang" data-sync-id="cpp" for="sd-tab-item-4">
@@ -515,8 +562,8 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <code class="docutils literal notranslate"><span class="pre">moments(array)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">fourth_moment(array)</span></code> 是例外：它们借用 complex128 向量（纯态）或方阵
 （密度矩阵），原地读取。借用从不做类型转换，因此其他 dtype 或非连续数组会引发
 <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>。调用返回之前，不要从其他线程写入被借用的数组。</p>
-<div class="literal-block-wrapper docutils container" id="id16">
-<div class="code-block-caption"><span class="caption-text">docs/snippets/numpy_inputs.py</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-text">docs/snippets/numpy_inputs.py</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span>
@@ -554,8 +601,8 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id17">
-<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-text">输出</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>moments(array):    M2 = 0.415037 bits
 after the write:   M2 = 0.000000 bits (array), 0.415037 bits (State)
 State unchanged:   True
@@ -569,8 +616,8 @@ strided view: TypeError
 </div>
 </div>
 </section>
-<section id="id4">
-<h2>自旋链演化<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h2>自旋链演化<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>以下示例需要 MagicQ 0.2.0 或更高版本。两种算法都从同一个 Néel 态出发。将步长减半、步数翻倍，在相同终点比较中心两格的见证量。再单独增大键维上限检查收敛。仅凭能量守恒无法判断结果是否准确。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
 
@@ -583,8 +630,8 @@ strided view: TypeError
 </pre></div>
 </div>
 </section>
-<section id="id5">
-<h2>电荷分块与方格晶格<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h2>电荷分块与方格晶格<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>从二进制乘积态出发，XXZ 演化按键左侧的占据数分块。所有扇区共用一个键维上限。
 相邻半步合并执行。返回时会展开成普通 MPS，估算内存时应计入这一步。</p>
 <p>有限方格采用开放边界和局部奇异值截断。损失之和依赖张量规范。请在相同终点分别增大键维、
@@ -611,8 +658,8 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
 </pre></div>
 </div>
 </section>
-<section id="id6">
-<h2>电荷扇区与周期晶胞<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<h2>电荷扇区与周期晶胞<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>开边界 XXZ 链中，初态里 1 的个数决定电荷扇区。DMRG 搜索该扇区的基态，
 双格点 TDVP 从输入直积态出发演化。检查扫描收敛标志和能量漂移，再增大键维、减小步长复算。</p>
 <p>有限网格的 <strong>boundary_u1</strong> 用稀疏边界精确收缩 I/Z 算符串。按行优先顺序为每个格点
@@ -652,8 +699,8 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
 </pre></div>
 </div>
 </section>
-<section id="id7">
-<h2>无限环境<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h2>无限环境<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <p>使用 <strong>UnitCellIPEPS.ctmrg_all</strong> 只求解一次环境即可测量整个晶胞。每个格点周围有四个角张量和
 四个边张量。每轮扫描从四个方向各吸收一层，同一截断面两侧的投影由同一次奇异值分解得到。
 <strong>residual</strong> 是所有归一化角谱变化量的最大值。双层虚键用厄米基表示，实数收缩仍保留复数张量的相位信息。</p>
@@ -689,8 +736,8 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
 </pre></div>
 </div>
 </section>
-<section id="id8">
-<h2>不同局域维数的晶胞<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h2>不同局域维数的晶胞<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
 <p>此示例需要 MagicQ 0.2.0 或更高版本。共享键能容纳两个施密特值。三能级粒子的中间能级始终为空，预期布居依次为 0.5、0、0.5。对于一般晶胞，请检查最小本征值，并增大环境维数复算。返回的密度矩阵已厄米化且迹为一，负本征值原样保留。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -714,8 +761,8 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
 </pre></div>
 </div>
 </section>
-<section id="id9">
-<h2>后续内容<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<section id="id10">
+<h2>后续内容<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="tutorials/index.html"><span class="doc">教程</span></a>：十八课，从态与线路讲到混合态见证量、qutrit、张量网络和多线程。</p></li>
 <li><p><a class="reference internal" href="physics.html"><span class="doc">复现物理研究</span></a> 与 <a class="reference internal" href="performance.html"><span class="doc">复现性能测量</span></a>：重现物理结果与计时结果的命令，包括带种子的快速运行和完整设置。</p></li>
@@ -781,14 +828,15 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
             <ul>
 <li><a class="reference internal" href="#">快速入门</a><ul>
 <li><a class="reference internal" href="#t">含噪的 T 态</a></li>
-<li><a class="reference internal" href="#id2">32 量子比特的矩阵乘积态</a></li>
-<li><a class="reference internal" href="#id3">输入：复制还是借用</a></li>
-<li><a class="reference internal" href="#id4">自旋链演化</a></li>
-<li><a class="reference internal" href="#id5">电荷分块与方格晶格</a></li>
-<li><a class="reference internal" href="#id6">电荷扇区与周期晶胞</a></li>
-<li><a class="reference internal" href="#id7">无限环境</a></li>
-<li><a class="reference internal" href="#id8">不同局域维数的晶胞</a></li>
-<li><a class="reference internal" href="#id9">后续内容</a></li>
+<li><a class="reference internal" href="#zh-regions">双比特中的魔性</a></li>
+<li><a class="reference internal" href="#id3">32 量子比特的矩阵乘积态</a></li>
+<li><a class="reference internal" href="#id4">输入：复制还是借用</a></li>
+<li><a class="reference internal" href="#id5">自旋链演化</a></li>
+<li><a class="reference internal" href="#id6">电荷分块与方格晶格</a></li>
+<li><a class="reference internal" href="#id7">电荷扇区与周期晶胞</a></li>
+<li><a class="reference internal" href="#id8">无限环境</a></li>
+<li><a class="reference internal" href="#id9">不同局域维数的晶胞</a></li>
+<li><a class="reference internal" href="#id10">后续内容</a></li>
 </ul>
 </li>
 </ul>
@@ -800,7 +848,7 @@ CTMRG 同时检查角谱和局部 X、Z 的变化。收敛后仍需增大环境�
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>加速计算 - MagicQ 0.7.0</title>
+        <title>加速计算 - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
       <a href="../en/accelerated.html" lang="en">English</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -611,6 +611,30 @@ Ising 晶格近邻关联对耦合强度的一阶导数。双方的关联值与�
 <code class="docutils literal notranslate"><span class="pre">checkpoint=True</span></code>。反向传播时分段重算环境，以额外的计算时间换取更低的
 显存峰值。NVIDIA L4 上的实测结果见 <code class="docutils literal notranslate"><span class="pre">benchmarks/BONDS.md</span></code>。</p>
 </section>
+<section id="cuda">
+<h2>在 CUDA 上计算所有子系统<a class="headerlink" href="#cuda" title="Link to this heading">¶</a></h2>
+<p>对同一输入态扫描多组末端退极化概率时，可以复用支集表。
+计算结果保留在当前 GPU 上。最低位表示第 0 个格点。
+掩码 5 选择格点 0 和 2，第 0 行对应空子系统。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">magicq</span><span class="w"> </span><span class="kn">import</span> <span class="n">gpu</span>
+
+<span class="n">state</span> <span class="o">=</span> <span class="n">mq</span><span class="o">.</span><span class="n">State</span><span class="o">.</span><span class="n">plus</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">mq</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">cnot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">())</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">gpu</span><span class="o">.</span><span class="n">support_moments</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">.05</span><span class="p">,</span> <span class="mf">.1</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">moments</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">p</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">witness2</span><span class="p">[</span><span class="mi">5</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>CUDA 支集表接受 1 到 20 个量子比特的单个 complex128 态矢量或密度矩阵。
+密度矩阵的存储开销仍随量子比特数指数增长。工作区上限包括分组累加与 Walsh 变换的临时存储。
+输入、验证、后端归约、输出和 CUDA 内存池须单独计入。
+并发加法顺序可能改变末位舍入，判断见证量符号时须设置容差。
+使用 CPU 时，<code class="docutils literal notranslate"><span class="pre">mq.support_moments(state).region(5)</span></code> 可只计算一个掩码的结果。</p>
+</section>
 </section>
 
         </article>
@@ -680,6 +704,7 @@ Ising 晶格近邻关联对耦合强度的一阶导数。双方的关联值与�
 <li><a class="reference internal" href="#id10">周期环境的梯度</a></li>
 <li><a class="reference internal" href="#id11">后端选择</a></li>
 <li><a class="reference internal" href="#id12">大键维计算</a></li>
+<li><a class="reference internal" href="#cuda">在 CUDA 上计算所有子系统</a></li>
 </ul>
 </li>
 </ul>
@@ -691,7 +716,7 @@ Ising 晶格近邻关联对耦合强度的一阶导数。双方的关联值与�
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

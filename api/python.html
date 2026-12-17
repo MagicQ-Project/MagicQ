@@ -9,12 +9,12 @@
         <link rel="prefetch" href="../_static/magicq-dark.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/icon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Python API - MagicQ 0.7.0</title>
+        <title>Python API - MagicQ 0.8.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=d8ad87ec" />
+    <link rel="stylesheet" type="text/css" href="../_static/magicq.css?v=e2e66f4d" />
     
     
 
@@ -166,7 +166,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">MagicQ 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">MagicQ 0.8.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -191,7 +191,7 @@
       <a href="../zh/index.html" lang="zh-Hans">中文</a>
     
     <a href="https://github.com/MagicQ-Project/MagicQ">GitHub</a>
-    <a href="https://pypi.org/project/magicq/0.7.0/">v0.7.0</a>
+    <a href="https://pypi.org/project/magicq/0.8.0/">v0.8.0</a>
   </nav>
 <a class="sidebar-brand" href="../index.html">
   <div class="sidebar-logo-container">
@@ -357,7 +357,54 @@ complex numbers.</p>
 wheel is built, so every signature and overload is one the installed module accepts. A
 name the stub does not cover is documented by autodoc from the module itself. The
 documentation build fails if any name in <code class="docutils literal notranslate"><span class="pre">magicq.__all__</span></code> is missing from this page.</p>
-<p id="module-magicq">Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs and optional CUDA devices.</p>
+<section id="subsystem-queries">
+<h2>Subsystem queries<a class="headerlink" href="#subsystem-queries" title="Link to this heading">¶</a></h2>
+<p>See the <a class="reference internal" href="../en/quickstart.html#en-regions"><span class="std std-ref">two-qubit example</span></a> or <a class="reference internal" href="../zh/quickstart.html#zh-regions"><span class="std std-ref">双比特示例</span></a>
+for a CPU calculation with <a class="reference internal" href="../en/install.html#en-source"><span class="std std-ref">MagicQ 0.8.0</span></a>.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#magicq.support_moments" title="magicq.support_moments"><code class="xref py py-func docutils literal notranslate"><span class="pre">magicq.support_moments()</span></code></a> groups the second and fourth Pauli powers
+of a dense state by their support. Call <a class="reference internal" href="#magicq.SupportMoments.moments" title="magicq.SupportMoments.moments"><code class="xref py py-meth docutils literal notranslate"><span class="pre">magicq.SupportMoments.moments()</span></code></a>
+with a probability for each qubit to reuse this table for independent
+terminal depolarization. For a scan over settings, use
+<a class="reference internal" href="#magicq.SupportMoments.scan" title="magicq.SupportMoments.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">magicq.SupportMoments.scan()</span></code></a>. Each row of the input gives a
+probability per qubit. The output axes are setting, subset mask and field.
+The four fields are purity, fourth moment, SRE2 and witness2. A raw NumPy
+density matrix undergoes a positivity check when building the table.
+Reuse a validated <code class="docutils literal notranslate"><span class="pre">Density</span></code> or the table itself across queries.
+Moving a channel across an entangling gate can
+change the answer, as in <a class="reference internal" href="../en/gallery.html#en-placement"><span class="std std-ref">Equal purity, different magic</span></a>.</p></li>
+<li><p><a class="reference internal" href="#magicq.subsystem_moments" title="magicq.subsystem_moments"><code class="xref py py-func docutils literal notranslate"><span class="pre">magicq.subsystem_moments()</span></code></a> returns all <span class="math notranslate nohighlight">\(2^n\)</span> subsets in mask
+order, including the empty subset. Bit <code class="docutils literal notranslate"><span class="pre">i</span></code> selects qubit <code class="docutils literal notranslate"><span class="pre">i</span></code>. Pass
+<code class="docutils literal notranslate"><span class="pre">subsets=[[0,</span> <span class="pre">2],</span> <span class="pre">[1]]</span></code> to return only those two subsets, in that order.
+The underlying dense calculation still builds the full support table.</p></li>
+<li><p><a class="reference internal" href="#magicq.interval_moments" title="magicq.interval_moments"><code class="xref py py-func docutils literal notranslate"><span class="pre">magicq.interval_moments()</span></code></a> accepts a dense input or an MPO. Only
+the MPO path avoids a dense support table. The returned
+<a class="reference internal" href="#magicq.IntervalMoments" title="magicq.IntervalMoments"><code class="xref py py-class docutils literal notranslate"><span class="pre">magicq.IntervalMoments</span></code></a> arrays use half-open intervals sorted
+by starting site and then by length. Undefined filtered witnesses are
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code>. Use <code class="docutils literal notranslate"><span class="pre">max_length</span></code> to limit block size. Batch the <strong>left endpoints</strong>
+with <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">stop</span></code>. A block can extend beyond <code class="docutils literal notranslate"><span class="pre">stop</span></code>.</p></li>
+<li><p><a class="reference internal" href="#magicq.interval_projection" title="magicq.interval_projection"><code class="xref py py-func docutils literal notranslate"><span class="pre">magicq.interval_projection()</span></code></a> takes an MPO and returns the branch
+probability and unnormalized margin in the same interval order. A positive
+margin above numerical error certifies magic in the corresponding reduced
+state. A nonpositive value is inconclusive.</p></li>
+</ul>
+<p>The public <code class="docutils literal notranslate"><span class="pre">magicq.subsystem_moments</span></code> wrapper adds the <code class="docutils literal notranslate"><span class="pre">subsets</span></code> keyword
+to the native overloads listed below.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.regions.subsystem_moments">
+<span class="sig-name descname"><span class="pre">subsystem_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">subsets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Moments</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.regions.subsystem_moments" title="Link to this definition">¶</a></dt>
+<dd><p>Get moments in mask order, or select a sequence of subsets of sites.</p>
+<p>Without subsets the result includes the empty mask at zero. Bit i refers
+to site i. With subsets, return the selected rows in the requested order.
+A dense support table is still built. Use Density.reduced for a single
+small region of a larger matrix. For a range of terminal noise strengths
+build support_moments once and call its moments method repeatedly.</p>
+</dd></dl>
+
+</section>
+<section id="module-magicq">
+<span id="package-overview"></span><h2>Package overview<a class="headerlink" href="#module-magicq" title="Link to this heading">¶</a></h2>
+<p>Nonstabilizerness (quantum magic) of pure and mixed many-body states on CPUs and optional CUDA devices.</p>
 <p>The Python names follow the C++ library:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>import magicq
 
@@ -387,7 +434,108 @@ another thread is using the object at that moment, the call raises
 wait for each other, so they cannot deadlock. An array borrowed by <code class="docutils literal notranslate"><span class="pre">moments</span></code> or
 <code class="docutils literal notranslate"><span class="pre">fourth_moment</span></code> must not be written to until the call returns.</p>
 <section id="classes">
-<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="magicq.SupportMoments">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SupportMoments</span></span><a class="headerlink" href="#magicq.SupportMoments" title="Link to this definition">¶</a></dt>
+<dd><p>Reusable sums over Pauli strings grouped by their exact site support.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="magicq.SupportMoments.qubits">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">qubits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#magicq.SupportMoments.qubits" title="Link to this definition">¶</a></dt>
+<dd><p>Number of qubits in the input state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.SupportMoments.scan">
+<span class="sig-name descname"><span class="pre">scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profiles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.SupportMoments.scan" title="Link to this definition">¶</a></dt>
+<dd><p>Return a float64 array of shape (settings, masks, 4) for terminal depolarization. Each profile supplies a probability per qubit. Columns are purity, fourth moment, SRE2 and witness2. max_rows limits settings times masks, including the empty mask. Split larger scans across calls to reuse the same table.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.SupportMoments.region">
+<span class="sig-name descname"><span class="pre">region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a></span></span><a class="headerlink" href="#magicq.SupportMoments.region" title="Link to this definition">¶</a></dt>
+<dd><p>Return one subsystem’s moments. Bit i selects qubit i and mask zero selects the empty subsystem. Supply one terminal depolarization probability per input qubit or omit probabilities for no noise. Only submasks of mask are visited.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.SupportMoments.moments">
+<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probabilities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.SupportMoments.moments" title="Link to this definition">¶</a></dt>
+<dd><p>Return all reduced moments in mask order. Optionally apply independent terminal depolarization with probabilities in qubit order. The table remains unchanged.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="magicq.IntervalMoments">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IntervalMoments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">purity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fourth_moment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">witness2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtered_witness2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#magicq.IntervalMoments" title="Link to this definition">¶</a></dt>
+<dd><p>One row per zero-based half-open interval [start, stop).</p>
+<p>All logs use base two. A positive witness beyond the error tolerance
+certifies magic. Nonpositive values are inconclusive. On very long
+blocks, raw moments can underflow even when witness2 remains finite.</p>
+<p>filtered_witness2 is NaN when either raw moment is below the smallest
+normal float64, or when subtracting the identity leaves at most
+sqrt(float64 epsilon) of either moment (about 1.49e-8). For a small
+dense block, mixed_witnesses sums the nonidentity terms directly.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalMoments.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalMoments.start" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalMoments.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalMoments.stop" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalMoments.purity">
+<span class="sig-name descname"><span class="pre">purity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalMoments.purity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalMoments.fourth_moment">
+<span class="sig-name descname"><span class="pre">fourth_moment</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalMoments.fourth_moment" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalMoments.witness2">
+<span class="sig-name descname"><span class="pre">witness2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalMoments.witness2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalMoments.filtered_witness2">
+<span class="sig-name descname"><span class="pre">filtered_witness2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalMoments.filtered_witness2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="magicq.IntervalProjection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IntervalProjection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#magicq.IntervalProjection" title="Link to this definition">¶</a></dt>
+<dd><p>Weight and unnormalized octahedron margin in the uniform-string subspace.</p>
+<p>A positive margin beyond numerical error certifies magic. Small branch
+probabilities can make this test inconclusive. It depends on the basis.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalProjection.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalProjection.start" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalProjection.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalProjection.stop" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalProjection.probability">
+<span class="sig-name descname"><span class="pre">probability</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalProjection.probability" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="magicq.IntervalProjection.margin">
+<span class="sig-name descname"><span class="pre">margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#magicq.IntervalProjection.margin" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="magicq.DMRGResult">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DMRGResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_core.GroundState</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#magicq.gpu_sweeps.GroundState" title="magicq.gpu_sweeps.GroundState"><span class="pre">gpu_sweeps.GroundState</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#magicq.torch_sweeps.GroundState" title="magicq.torch_sweeps.GroundState"><span class="pre">torch_sweeps.GroundState</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sites</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#magicq.DMRGResult" title="Link to this definition">¶</a></dt>
@@ -425,6 +573,12 @@ interpreting a local observable. Treat the state as read-only.</p>
 <dt class="sig sig-object py" id="magicq.DMRGResult.entanglement">
 <span class="sig-name descname"><span class="pre">entanglement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#magicq.DMRGResult.entanglement" title="Link to this definition">¶</a></dt>
 <dd><p>Von Neumann entropy in bits after prefix sites, defaulting to half the chain.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.DMRGResult.witness2">
+<span class="sig-name descname"><span class="pre">witness2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sites</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#magicq.DMRGResult.witness2" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mixed-state witness on one or two sites, as in magic().</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1069,6 +1223,18 @@ use the native MPS method sample_sre2.</p>
 <dt class="sig sig-object py" id="magicq.MPO.prefix_moments">
 <span class="sig-name descname"><span class="pre">prefix_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.MPO.prefix_moments" title="Link to this definition">¶</a></dt>
 <dd><p>Exact moments of the left blocks of 1..count sites (0 = all) in one sweep.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.MPO.interval_moments">
+<span class="sig-name descname"><span class="pre">interval_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.MPO.interval_moments" title="Link to this definition">¶</a></dt>
+<dd><p>Moments of all nonempty intervals up to max_length, ordered by left endpoint then length. The left endpoint lies in [start, stop). Zero stop or max_length means the chain length. max_elements bounds each workspace and the number of returned rows.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.MPO.interval_projection">
+<span class="sig-name descname"><span class="pre">interval_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.MPO.interval_projection" title="Link to this definition">¶</a></dt>
+<dd><p>Return (success probability, unnormalized margin) in interval_moments order. Project each block onto its all-zero and all-one strings and decode to one qubit. A positive margin above numerical error certifies magic. Nonpositive is inconclusive.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2140,7 +2306,50 @@ use the native MPS method sample_sre2.</p>
 
 </section>
 <section id="functions">
-<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.support_moments">
+<span class="sig-name descname"><span class="pre">support_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#magicq.State" title="magicq.State"><span class="pre">State</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.SupportMoments" title="magicq.SupportMoments"><span class="pre">SupportMoments</span></a></span></span><a class="headerlink" href="#magicq.support_moments" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">support_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#magicq.Density" title="magicq.Density"><span class="pre">Density</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.SupportMoments" title="magicq.SupportMoments"><span class="pre">SupportMoments</span></a></span></span></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">support_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.SupportMoments" title="magicq.SupportMoments"><span class="pre">SupportMoments</span></a></span></span></dt>
+<dd><p>Build a reusable support table in a single Pauli sweep. The total number of bins across workers cannot exceed max_elements. threads=0 selects a CPU budget.</p>
+<p>A NumPy array is read in place without a copy: a vector is a pure state and a square matrix a density matrix. It must be complex128, C-contiguous and aligned; other arrays raise TypeError.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.subsystem_moments">
+<span class="sig-name descname"><span class="pre">subsystem_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#magicq.State" title="magicq.State"><span class="pre">State</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.subsystem_moments" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">subsystem_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#magicq.Density" title="magicq.Density"><span class="pre">Density</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a><span class="p"><span class="pre">]</span></span></span></span></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">subsystem_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'C-contiguous,</span> <span class="pre">read-only'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4194304</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#magicq.Moments" title="magicq.Moments"><span class="pre">Moments</span></a><span class="p"><span class="pre">]</span></span></span></span></dt>
+<dd><p>Return moments for all 2**n bitmasks, including the empty subsystem. Bit i selects qubit i. Weight spectra are empty. max_elements limits masks and total worker bins.</p>
+<p>A NumPy array is read in place without a copy: a vector is a pure state and a square matrix a density matrix. It must be complex128, C-contiguous and aligned; other arrays raise TypeError.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.interval_moments">
+<span class="sig-name descname"><span class="pre">interval_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.IntervalMoments" title="magicq.regions.IntervalMoments"><span class="pre">IntervalMoments</span></a></span></span><a class="headerlink" href="#magicq.interval_moments" title="Link to this definition">¶</a></dt>
+<dd><p>Compute reduced moments on contiguous intervals using the CPU.</p>
+<p>Pass a State, Density, C-contiguous complex128 array, or MPO. The dense
+path uses a table of 2**n masks. The MPO path sweeps over left endpoints
+in [start, stop) and needs no dense matrix. The stop argument limits
+left endpoints only. A zero stop selects no rows. Empty queries validate
+the input and skip the sweep. The thread count applies to the dense path.
+See IntervalMoments for the precision guard on filtered_witness2.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.interval_projection">
+<span class="sig-name descname"><span class="pre">interval_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MPO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.IntervalProjection" title="magicq.regions.IntervalProjection"><span class="pre">IntervalProjection</span></a></span></span><a class="headerlink" href="#magicq.interval_projection" title="Link to this definition">¶</a></dt>
+<dd><p>Test the all-zero/all-one subspace over intervals of an MPO.</p>
+<p>For diagonal entries u, v and coherence z, return u+v and
+2*(abs(Re z)+abs(Im z)-min(u,v)). The interval index conventions
+are identical to interval_moments. A failed test cannot rule out magic.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="magicq.diagnostics">
 <span class="sig-name descname"><span class="pre">diagnostics</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#magicq.diagnostics" title="Link to this definition">¶</a></dt>
@@ -2379,7 +2588,7 @@ witness is inconclusive. Only the two small weight spectra return to CPU.</p>
 
 </section>
 <section id="exceptions">
-<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">¶</a></h2>
+<h3>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">¶</a></h3>
 <dl class="py exception">
 <dt class="sig sig-object py" id="magicq.ConcurrentAccessError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ConcurrentAccessError</span></span><a class="headerlink" href="#magicq.ConcurrentAccessError" title="Link to this definition">¶</a></dt>
@@ -2389,12 +2598,13 @@ witness is inconclusive. Only the two small weight spectra return to CPU.</p>
 
 </section>
 <section id="data">
-<h2>Data<a class="headerlink" href="#data" title="Link to this heading">¶</a></h2>
+<h3>Data<a class="headerlink" href="#data" title="Link to this heading">¶</a></h3>
 <dl class="py data">
 <dt class="sig sig-object py" id="magicq.__version__">
-<span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.7.0'</span></span><a class="headerlink" href="#magicq.__version__" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.8.0'</span></span><a class="headerlink" href="#magicq.__version__" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+</section>
 </section>
 <section id="accelerated-calculations">
 <h2>Accelerated calculations<a class="headerlink" href="#accelerated-calculations" title="Link to this heading">¶</a></h2>
@@ -2437,6 +2647,44 @@ validation, outputs and backend reduction storage. No autograd is recorded.</p>
 <dt class="sig sig-object py" id="magicq.gpu.sre2">
 <span class="sig-name descname"><span class="pre">sre2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workspace_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">268435456</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#magicq.gpu.sre2" title="Link to this definition">¶</a></dt>
 <dd><p>Pure-state stabilizer Rényi entropy of order two, in bits.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="magicq.gpu.DeviceSubsystems">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DeviceSubsystems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">purity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fourth_moment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sre2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">witness2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#magicq.gpu.DeviceSubsystems" title="Link to this definition">¶</a></dt>
+<dd><p>One CuPy vector per observable. Index by the bit mask of the retained sites.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.gpu.support_moments">
+<span class="sig-name descname"><span class="pre">support_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workspace_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">268435456</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.gpu.DeviceSupportMoments" title="magicq.gpu.DeviceSupportMoments"><span class="pre">DeviceSupportMoments</span></a></span></span><a class="headerlink" href="#magicq.gpu.support_moments" title="Link to this definition">¶</a></dt>
+<dd><p>Group one CUDA state vector or density matrix by exact Pauli support.</p>
+<p>The input is a contiguous complex128 device array. Up to 20 qubits are
+supported. Scratch and striped double-precision accumulators share the
+workspace budget. This excludes input, validation, backend reductions,
+result arrays and memory held in the allocator pool. The caller keeps
+the input alive until stream completion. Atomics can change rounding
+between runs. There is no CPU fallback and no gradient recording.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="magicq.gpu.subsystem_moments">
+<span class="sig-name descname"><span class="pre">subsystem_moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workspace_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">268435456</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.gpu.DeviceSubsystems" title="magicq.gpu.DeviceSubsystems"><span class="pre">DeviceSubsystems</span></a></span></span><a class="headerlink" href="#magicq.gpu.subsystem_moments" title="Link to this definition">¶</a></dt>
+<dd><p>Compute every reduced moment on CUDA, including the empty mask at index zero.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="magicq.gpu.DeviceSupportMoments">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DeviceSupportMoments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qubits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#magicq.gpu.DeviceSupportMoments" title="Link to this definition">¶</a></dt>
+<dd><p>Device-resident sums of unnormalized Pauli powers, indexed by exact support.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="magicq.gpu.DeviceSupportMoments.moments">
+<span class="sig-name descname"><span class="pre">moments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probabilities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#magicq.gpu.DeviceSubsystems" title="magicq.gpu.DeviceSubsystems"><span class="pre">DeviceSubsystems</span></a></span></span><a class="headerlink" href="#magicq.gpu.DeviceSupportMoments.moments" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluate every mask after optional independent terminal depolarization.</p>
+<p>Provide one host probability per site, in qubit order, or an empty sequence
+for the original state. The weighted transform preserves the cached bins.</p>
+</dd></dl>
+
 </dd></dl>
 
 <p id="module-magicq.gpu_evolution">Double-precision GPU evolution via CuPy. HIP support is experimental.</p>
@@ -2948,7 +3196,35 @@ PyTorch uses a fixed sweep count. Other solvers may stop early.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Python API</a><ul>
+<li><a class="reference internal" href="#subsystem-queries">Subsystem queries</a><ul>
+<li><a class="reference internal" href="#magicq.regions.subsystem_moments"><code class="docutils literal notranslate"><span class="pre">subsystem_moments()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-magicq">Package overview</a><ul>
 <li><a class="reference internal" href="#classes">Classes</a><ul>
+<li><a class="reference internal" href="#magicq.SupportMoments"><code class="docutils literal notranslate"><span class="pre">SupportMoments</span></code></a><ul>
+<li><a class="reference internal" href="#magicq.SupportMoments.qubits"><code class="docutils literal notranslate"><span class="pre">SupportMoments.qubits</span></code></a></li>
+<li><a class="reference internal" href="#magicq.SupportMoments.scan"><code class="docutils literal notranslate"><span class="pre">SupportMoments.scan()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.SupportMoments.region"><code class="docutils literal notranslate"><span class="pre">SupportMoments.region()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.SupportMoments.moments"><code class="docutils literal notranslate"><span class="pre">SupportMoments.moments()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#magicq.IntervalMoments"><code class="docutils literal notranslate"><span class="pre">IntervalMoments</span></code></a><ul>
+<li><a class="reference internal" href="#magicq.IntervalMoments.start"><code class="docutils literal notranslate"><span class="pre">IntervalMoments.start</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalMoments.stop"><code class="docutils literal notranslate"><span class="pre">IntervalMoments.stop</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalMoments.purity"><code class="docutils literal notranslate"><span class="pre">IntervalMoments.purity</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalMoments.fourth_moment"><code class="docutils literal notranslate"><span class="pre">IntervalMoments.fourth_moment</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalMoments.witness2"><code class="docutils literal notranslate"><span class="pre">IntervalMoments.witness2</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalMoments.filtered_witness2"><code class="docutils literal notranslate"><span class="pre">IntervalMoments.filtered_witness2</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#magicq.IntervalProjection"><code class="docutils literal notranslate"><span class="pre">IntervalProjection</span></code></a><ul>
+<li><a class="reference internal" href="#magicq.IntervalProjection.start"><code class="docutils literal notranslate"><span class="pre">IntervalProjection.start</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalProjection.stop"><code class="docutils literal notranslate"><span class="pre">IntervalProjection.stop</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalProjection.probability"><code class="docutils literal notranslate"><span class="pre">IntervalProjection.probability</span></code></a></li>
+<li><a class="reference internal" href="#magicq.IntervalProjection.margin"><code class="docutils literal notranslate"><span class="pre">IntervalProjection.margin</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#magicq.DMRGResult"><code class="docutils literal notranslate"><span class="pre">DMRGResult</span></code></a><ul>
 <li><a class="reference internal" href="#magicq.DMRGResult.raw"><code class="docutils literal notranslate"><span class="pre">DMRGResult.raw</span></code></a></li>
 <li><a class="reference internal" href="#magicq.DMRGResult.device"><code class="docutils literal notranslate"><span class="pre">DMRGResult.device</span></code></a></li>
@@ -2956,6 +3232,7 @@ PyTorch uses a fixed sweep count. Other solvers may stop early.</p>
 <li><a class="reference internal" href="#magicq.DMRGResult.state"><code class="docutils literal notranslate"><span class="pre">DMRGResult.state</span></code></a></li>
 <li><a class="reference internal" href="#magicq.DMRGResult.energy"><code class="docutils literal notranslate"><span class="pre">DMRGResult.energy</span></code></a></li>
 <li><a class="reference internal" href="#magicq.DMRGResult.entanglement"><code class="docutils literal notranslate"><span class="pre">DMRGResult.entanglement()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.DMRGResult.witness2"><code class="docutils literal notranslate"><span class="pre">DMRGResult.witness2()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.DMRGResult.magic"><code class="docutils literal notranslate"><span class="pre">DMRGResult.magic()</span></code></a></li>
 </ul>
 </li>
@@ -3090,6 +3367,8 @@ PyTorch uses a fixed sweep count. Other solvers may stop early.</p>
 <li><a class="reference internal" href="#magicq.MPO.apply"><code class="docutils literal notranslate"><span class="pre">MPO.apply()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.MPO.replica_moments"><code class="docutils literal notranslate"><span class="pre">MPO.replica_moments()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.MPO.prefix_moments"><code class="docutils literal notranslate"><span class="pre">MPO.prefix_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.MPO.interval_moments"><code class="docutils literal notranslate"><span class="pre">MPO.interval_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.MPO.interval_projection"><code class="docutils literal notranslate"><span class="pre">MPO.interval_projection()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.MPO.sample_witness2"><code class="docutils literal notranslate"><span class="pre">MPO.sample_witness2()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.MPO.prefix_charge_asymmetry"><code class="docutils literal notranslate"><span class="pre">MPO.prefix_charge_asymmetry()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.MPO.copy"><code class="docutils literal notranslate"><span class="pre">MPO.copy()</span></code></a></li>
@@ -3323,6 +3602,10 @@ PyTorch uses a fixed sweep count. Other solvers may stop early.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#magicq.support_moments"><code class="docutils literal notranslate"><span class="pre">support_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.subsystem_moments"><code class="docutils literal notranslate"><span class="pre">subsystem_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.interval_moments"><code class="docutils literal notranslate"><span class="pre">interval_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.interval_projection"><code class="docutils literal notranslate"><span class="pre">interval_projection()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.diagnostics"><code class="docutils literal notranslate"><span class="pre">diagnostics()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.measure"><code class="docutils literal notranslate"><span class="pre">measure()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.noise_scan"><code class="docutils literal notranslate"><span class="pre">noise_scan()</span></code></a></li>
@@ -3367,12 +3650,21 @@ PyTorch uses a fixed sweep count. Other solvers may stop early.</p>
 <li><a class="reference internal" href="#magicq.__version__"><code class="docutils literal notranslate"><span class="pre">__version__</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
 <li><a class="reference internal" href="#accelerated-calculations">Accelerated calculations</a><ul>
 <li><a class="reference internal" href="#magicq.measurements.NoiseScan"><code class="docutils literal notranslate"><span class="pre">NoiseScan</span></code></a></li>
 <li><a class="reference internal" href="#magicq.gpu.DeviceMoments"><code class="docutils literal notranslate"><span class="pre">DeviceMoments</span></code></a></li>
 <li><a class="reference internal" href="#magicq.gpu.moments"><code class="docutils literal notranslate"><span class="pre">moments()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.gpu.fourth_moment"><code class="docutils literal notranslate"><span class="pre">fourth_moment()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.gpu.sre2"><code class="docutils literal notranslate"><span class="pre">sre2()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.gpu.DeviceSubsystems"><code class="docutils literal notranslate"><span class="pre">DeviceSubsystems</span></code></a></li>
+<li><a class="reference internal" href="#magicq.gpu.support_moments"><code class="docutils literal notranslate"><span class="pre">support_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.gpu.subsystem_moments"><code class="docutils literal notranslate"><span class="pre">subsystem_moments()</span></code></a></li>
+<li><a class="reference internal" href="#magicq.gpu.DeviceSupportMoments"><code class="docutils literal notranslate"><span class="pre">DeviceSupportMoments</span></code></a><ul>
+<li><a class="reference internal" href="#magicq.gpu.DeviceSupportMoments.moments"><code class="docutils literal notranslate"><span class="pre">DeviceSupportMoments.moments()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#magicq.gpu_evolution.GpuMPS"><code class="docutils literal notranslate"><span class="pre">GpuMPS</span></code></a><ul>
 <li><a class="reference internal" href="#magicq.gpu_evolution.GpuMPS.product"><code class="docutils literal notranslate"><span class="pre">GpuMPS.product()</span></code></a></li>
 <li><a class="reference internal" href="#magicq.gpu_evolution.GpuMPS.to_cpu"><code class="docutils literal notranslate"><span class="pre">GpuMPS.to_cpu()</span></code></a></li>
@@ -3464,10 +3756,11 @@ PyTorch uses a fixed sweep count. Other solvers may stop early.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=a85d417d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>
