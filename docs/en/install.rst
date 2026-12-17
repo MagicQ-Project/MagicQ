@@ -3,8 +3,8 @@ Installation
 
 For a CPU installation use the Python package from
 `PyPI <https://pypi.org/project/magicq/0.7.0/>`_ in a clean environment.
-The prebuilt wheel contains the C++17 kernels. You can run the
-:doc:`quickstart` with just the package and its NumPy dependency.
+The wheel includes the C++17 kernels and supports the first :doc:`quickstart` example.
+For the new support tables and interval queries, :ref:`build 0.8.0 from source <en-source>`.
 
 Python package
 --------------
@@ -52,7 +52,7 @@ The prebuilt wheels for 0.7.0 target standard CPython 3.9 to 3.15 on:
 * 64-bit Windows.
 
 A wheel needs no compiler, and pip installs NumPy with it. On other platforms you can try
-a source build (see `Python module from source`_); these are outside the tested matrix.
+a source build (see :ref:`en-source`); these are outside the tested matrix.
 Free-threaded CPython is untested.
 
 NumPy on older Linux
@@ -87,7 +87,7 @@ Eigen 5.0.1. The C++ library can be built offline after cloning.
 
 .. code-block:: sh
 
-   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
+   git clone https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
    cmake --build build --parallel 4
@@ -135,14 +135,16 @@ Install the library and link the exported target ``MagicQ::magicq``:
    :language: cmake
    :caption: tests/consumer/CMakeLists.txt
 
-``find_package(MagicQ 0.7 CONFIG REQUIRED)`` additionally requests a compatible version;
-the package accepts any 0.7.x. Added with ``add_subdirectory`` or ``FetchContent``, MagicQ
+``find_package(MagicQ 0.8 CONFIG REQUIRED)`` additionally requests a compatible version;
+the package accepts any 0.8.x. Added with ``add_subdirectory`` or ``FetchContent``, MagicQ
 builds only the library unless the options above are set.
 
-Python module from source
--------------------------
+.. _en-source:
 
-Where a wheel fits, building from source is optional. The module needs Python 3.9 or later
+MagicQ 0.8.0 from source
+------------------------
+
+Use a fresh virtual environment for this checkout. The module needs Python 3.9 or later
 and NumPy. pip builds it from source with scikit-build-core and nanobind, which it
 downloads as build requirements, and the same C++17 compiler. The build also needs the
 Python development headers. Most Linux distributions package them separately, as
@@ -151,10 +153,10 @@ them, CMake stops with ``Could NOT find Python (missing: Development.Module)``.
 
 .. code-block:: sh
 
-   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
+   git clone https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    python -m pip install .
-   python -c "import magicq; print(magicq.__version__)"
+   python -c "import magicq as mq; print(mq.__version__); print(mq.interval_moments)"
 
 To build the source distribution from PyPI instead of installing a wheel, run
 ``python -m pip install --no-binary magicq magicq``.

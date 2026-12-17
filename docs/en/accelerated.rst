@@ -338,3 +338,32 @@ For trainable PyTorch site tensors, pass ``checkpoint=True`` to
 ``torch_mps.local_witness2`` to recompute transfer segments during
 backpropagation. This trades extra computation for lower activation memory.
 See ``benchmarks/BONDS.md`` for the measured trade-off on an NVIDIA L4.
+
+All subsystems on CUDA
+----------------------
+
+Use a support table to scan several terminal depolarization settings on
+one state. The arrays stay on the active GPU. Bit zero denotes site zero.
+Mask 5 selects sites 0 and 2. The empty subsystem occupies row zero.
+
+.. code-block:: python
+
+   import cupy as cp
+   import magicq as mq
+   from magicq import gpu
+
+   state = mq.State.plus(3)
+   mq.Circuit(3).t(0).cnot(0, 2).apply(state)
+   data = cp.asarray(state.amplitudes())
+   table = gpu.support_moments(data)
+   for p in (0., .05, .1):
+       result = table.moments([p, 0., p])
+       print(float(result.witness2[5]))
+
+The CUDA table supports one complex128 vector or density matrix with
+1 to 20 qubits. A density matrix still needs exponential storage.
+The budget covers the striped sums and Walsh scratch. Account separately
+for validation, input, backend reductions, output and the CUDA pool.
+The order of additions may vary with scheduling. Use a tolerance near
+a witness threshold. On CPU, use ``mq.support_moments(state).region(5)``
+to query a single mask without generating every other result.

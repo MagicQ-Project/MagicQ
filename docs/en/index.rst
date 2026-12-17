@@ -10,6 +10,8 @@ a complete spin-chain simulation.
 
    python -m pip install magicq==0.7.0
 
+For subsystem queries and interval projections, :ref:`build 0.8.0 from source <en-source>`.
+
 .. grid:: 1 1 2 2
    :gutter: 2
 
@@ -23,7 +25,7 @@ a complete spin-chain simulation.
       :link: gallery
       :link-type: doc
 
-      Run six physics examples in Colab. Start with a CPU.
+      Run seven physics examples in Colab. Start with a CPU.
 
    .. grid-item-card:: Spin chains
       :link: frontend

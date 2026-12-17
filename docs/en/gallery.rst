@@ -1,7 +1,33 @@
 Research gallery
 ================
 
-Run any of the six notebooks on a CPU in Colab. Start with the supplied parameters, then change a noise strength, a field or a circuit depth. The final example uses PyTorch.
+Run any of the seven notebooks on a CPU in Colab. Start with the supplied parameters, then change a noise strength, a field or a circuit depth. The final example uses PyTorch.
+
+.. _en-placement:
+
+Equal purity, different magic
+-----------------------------
+
+Prepare a T state and a second qubit in :math:`|0\rangle`. Apply local depolarization
+on both sides of a CNOT, then repeat with noise only after the gate. Adjust the
+noise strengths to give both pairs the same purity. Each qubit on its own is
+maximally mixed in both experiments.
+
+At a Bloch retention of :math:`a=0.84`, both pairs have purity 0.487618. The
+second-order witness is negative for both. Yet the terminal circuit has robustness
+1.014584, while the interleaved circuit gives a stabilizer mixture with robustness
+one. Run the :ref:`0.8.0 example <en-regions>` to see how the even-parity projection
+detects magic. The shaded interval marks where only the terminal circuit retains
+magic for these two noise schedules.
+
+.. container:: mq-pair
+
+   `Open in Colab <https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/main/python/examples/gallery/placement.ipynb>`__  `Notebook <https://github.com/MagicQ-Project/MagicQ/blob/main/python/examples/gallery/placement.ipynb>`__
+
+.. image:: /_static/gallery/placement.svg
+   :alt: Robustness first exceeds one at 0.83262 for terminal noise and 0.85169 for interleaved noise.
+   :class: mq-gallery
+   :width: 100%
 
 .. _en-noise:
 
@@ -72,7 +98,7 @@ Rotate the central spin of an XX chain and track single-site robustness as the d
 Magic spreading in random circuits
 ----------------------------------
 
-Apply layers of Haar-random two-qubit gates to adjacent qubits, starting from the all-zero state. Track the second-order stabilizer Rényi entropy as it approaches the Haar value. For large chains up to 1,024 qubits, the gap per qubit follows nearly the same exponential decay.
+Apply layers of Haar-random two-qubit gates to adjacent qubits, starting from the all-zero state. Track the second-order stabilizer Rényi entropy as it approaches the Haar value. The notebook simulates 256 eight-qubit circuits on your CPU. It then reads archived results for larger chains up to 1,024 qubits, where the gap per qubit follows nearly the same exponential decay.
 
 .. container:: mq-pair
 
