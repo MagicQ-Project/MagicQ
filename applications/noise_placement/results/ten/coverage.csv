@@ -1,0 +1,11 @@
+length,intervals,rom_positive,w2,filtered,projection,either_moment_witness,any_witness,added_by_projection,added_without_smaller_rom,added_without_any_smaller_detection
+1,320,5,0,2,5,2,5,3,3,3
+2,288,53,0,0,5,0,5,5,5,5
+3,256,160,0,2,6,2,8,6,3,3
+4,224,,0,0,1,0,1,1,0,0
+5,192,,0,0,2,0,2,2,0,0
+6,160,,0,0,0,0,0,0,0,0
+7,128,,0,0,0,0,0,0,0,0
+8,96,,0,0,0,0,0,0,0,0
+9,64,,0,0,0,0,0,0,0,0
+10,32,,0,0,0,0,0,0,0,0
