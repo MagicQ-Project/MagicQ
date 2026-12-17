@@ -19,9 +19,10 @@ link against the CMake target ``MagicQ::magicq``.
      - ``Gate``, ``Circuit`` and the XXZ Trotter step
    * - :doc:`magicq/magic.hpp <magic>`
      - Pauli spectra, stabilizer Rényi entropies, witnesses, robustness, Bell magic, mana,
-       charge asymmetry
+       charge asymmetry, support tables and subsystem moments
    * - :doc:`magicq/tensor_networks.hpp <tensor_networks>`
-     - ``MPS``, ``MPO``, ``OperatorMPO``, DMRG, replica contractions and Pauli sampling
+     - ``MPS``, ``MPO``, ``OperatorMPO``, DMRG, replica contractions,
+       interval moments, projection tests and Pauli sampling
    * - :doc:`magicq/models.hpp <models>`
      - Many-body kernels used by the applications: edge replica, Ising ring sampler,
        Haar charge gates, onset and diffusion kernels
