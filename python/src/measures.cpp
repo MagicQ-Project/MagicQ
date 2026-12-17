@@ -1,9 +1,11 @@
 // Magic measures of dense states, including the borrowed NumPy path.
 #include "common.hpp"
 #include "core/views.hpp"
+#include "magic/support_views.hpp"
 #include "parallel/workers.hpp"
-#include <nanobind/stl/string.h>
+#include <array>
 #include <nanobind/stl/optional.h>
+#include <nanobind/stl/string.h>
 #include <nanobind/stl/vector.h>
 
 namespace magicq::python {
@@ -26,8 +28,8 @@ ArrayIn checked_array(ArrayArg input) {
             return nb::cast<std::string>(nb::str(nb::getattr(input, key, nb::str("unknown"))));
         };
         const auto msg = "expected a C-contiguous complex128 CPU array, received shape " +
-                         attr("shape") + ", dtype " + attr("dtype") + ", strides " +
-                         attr("strides") + ". For NumPy use np.require(a, dtype=np.complex128, "
+                         attr("shape") + ", dtype " + attr("dtype") + ", strides " + attr("strides") +
+                         ". For NumPy use np.require(a, dtype=np.complex128, "
                          "requirements=['C', 'A']) to allow a copy.";
         throw nb::type_error(msg.c_str());
     }
@@ -49,6 +51,35 @@ template <class F> auto borrowed(ArrayArg input, F &&f) {
     nb::gil_scoped_release unlocked;
     return matrix ? f(detail::borrow_density(data, rows, cols)) : f(detail::borrow_state(data, rows));
 }
+// Keep the weighted transform in the C++ core. Pack all profiles in one
+// NumPy allocation without constructing a Python object for every mask.
+nb::ndarray<nb::numpy, double> scan_support(const SupportMoments &table,
+                                            const std::vector<std::vector<double>> &profiles,
+                                            std::size_t max_rows) {
+    const auto n = table.qubits();
+    const auto masks = std::size_t{1} << n;
+    detail::require(profiles.size() <= max_rows / masks,
+                    "support scan exceeds max_rows; split the profiles into batches");
+    const auto rows = profiles.size() * masks;
+    std::vector<double> out;
+    {
+        nb::gil_scoped_release unlocked;
+        for (const auto &profile : profiles)
+            detail::require(profile.size() == n, "provide one probability per qubit in each profile");
+        out.reserve(rows ? detail::mul(rows, 4) : 1);
+        for (const auto &profile : profiles) {
+            for (const auto &m : table.moments(profile)) {
+                out.push_back(m.purity);
+                out.push_back(m.fourth_moment);
+                out.push_back(m.sre2);
+                out.push_back(m.witness2);
+            }
+        }
+    }
+    const std::array<std::size_t, 3> shape{profiles.size(), masks, 4};
+    return numpy_array(std::move(out), shape);
+}
+
 std::vector<Moments> batch_moments(ArrayArg input, const std::string &kind, unsigned threads) {
     const bool density = kind == "density";
     detail::require(density || kind == "state", "kind must be 'state' or 'density'");
@@ -69,8 +100,9 @@ std::vector<Moments> batch_moments(ArrayArg input, const std::string &kind, unsi
     // Use one team across independent inputs. A single input keeps mask-level parallelism.
     // The dense workload grows quadratically in d, so B inputs cost about sqrt(B)*d
     // in the dimension-based automatic thread heuristic.
-    const auto budget = threads ? threads : detail::automatic_threads(
-        detail::mul(d, static_cast<std::size_t>(std::sqrt(rows))));
+    const auto budget =
+        threads ? threads
+                : detail::automatic_threads(detail::mul(d, static_cast<std::size_t>(std::sqrt(rows))));
     const auto workers = std::min<std::size_t>(rows, budget);
     const unsigned inner = rows == 1 ? budget : 1;
     std::vector<Moments> out(rows);
@@ -117,6 +149,67 @@ void bind_measures(nb::module_ &m) {
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
 
+    nb::class_<SupportMoments>(m, "SupportMoments",
+                               "Reusable sums over Pauli strings grouped by their exact site support.")
+        .def_prop_ro("qubits", &SupportMoments::qubits, "Number of qubits in the input state.")
+        .def("scan", &scan_support, "profiles"_a, "max_rows"_a = 2000000,
+             "Return a float64 array of shape (settings, masks, 4) for terminal depolarization. "
+             "Each profile supplies a probability per qubit. Columns are purity, fourth moment, "
+             "SRE2 and witness2. max_rows limits settings times masks, including the empty mask. "
+             "Split larger scans across calls to reuse the same table.")
+        .def("region", &SupportMoments::region, "mask"_a, "probabilities"_a = std::vector<double>{},
+             nb::call_guard<nb::gil_scoped_release>(),
+             "Return one subsystem's moments. Bit i selects qubit i and mask zero selects the "
+             "empty subsystem. Supply one terminal depolarization probability per input qubit "
+             "or omit probabilities for no noise. Only submasks of mask are visited.")
+        .def("moments", &SupportMoments::moments, "probabilities"_a = std::vector<double>{},
+             nb::call_guard<nb::gil_scoped_release>(),
+             "Return all reduced moments in mask order. Optionally apply independent terminal "
+             "depolarization with probabilities in qubit order. The table remains unchanged.");
+
+    m.def(
+        "support_moments",
+        [](const PyState &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const State &v) { return support_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit,
+        "Build a reusable support table in a single Pauli sweep. The total number of bins "
+        "across workers cannot exceed max_elements. threads=0 selects a CPU budget.");
+    m.def(
+        "support_moments",
+        [](const PyDensity &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const Density &v) { return support_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit);
+    m.def(
+        "support_moments",
+        [](ArrayArg a, unsigned threads, std::size_t cap) {
+            return borrowed(a, [&](const auto &v) { return detail::support_moments(v, threads, cap); });
+        },
+        "state"_a.noconvert(), "threads"_a = 1, "max_elements"_a = default_support_limit, borrow_note);
+
+    m.def(
+        "subsystem_moments",
+        [](const PyState &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const State &v) { return subsystem_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit,
+        "Return moments for all 2**n bitmasks, including the empty subsystem. Bit i selects "
+        "qubit i. Weight spectra are empty. max_elements limits masks and total worker bins.");
+    m.def(
+        "subsystem_moments",
+        [](const PyDensity &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const Density &v) { return subsystem_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit);
+    m.def(
+        "subsystem_moments",
+        [](ArrayArg a, unsigned threads, std::size_t cap) {
+            return borrowed(
+                a, [&](const auto &v) { return detail::support_moments(v, threads, cap).moments(); });
+        },
+        "state"_a.noconvert(), "threads"_a = 1, "max_elements"_a = default_support_limit, borrow_note);
+
     m.def(
         "fourth_moment",
         [](const PyState &s, unsigned threads) {
@@ -136,8 +229,7 @@ void bind_measures(nb::module_ &m) {
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
 
-    m.def("batch_moments", &batch_moments, "array"_a.noconvert(), "kind"_a = "state",
-          "threads"_a = 0,
+    m.def("batch_moments", &batch_moments, "array"_a.noconvert(), "kind"_a = "state", "threads"_a = 0,
           "Exact moments in input order. Use kind='state' for (batch, D) and kind='density' "
           "for (batch, D, D). The aligned, C-contiguous complex128 array is borrowed without "
           "copies. Do not modify it until the call returns. Threads limit total worker count.");

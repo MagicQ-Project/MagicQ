@@ -4,7 +4,7 @@ Publications
 Cite the MagicQ paper and record the software tag or commit. For
 numerical work include the backend, precision and truncation settings.
 The :doc:`physics` guide reproduces the applications. The
-:doc:`gallery` contains six interactive examples.
+:doc:`gallery` contains seven interactive examples.
 
 Software
 --------

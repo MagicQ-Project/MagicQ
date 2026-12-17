@@ -1,0 +1,2 @@
+kind,n,seed,repeat,threads,reference,first,paired_s,full_s,max_abs_error,purity,fourth_moment,direct_s,direct_error,noise_profiles,noise_cached_s,noise_recomputed_s,noise_error,peak_kib
+state,19,1941,1,32,full_radix8,paired,138.487387372,825.51364317599996,8.1712414612411521e-14,1.0000000000000169,7.6293669260183703e-06,,,,,,,625288

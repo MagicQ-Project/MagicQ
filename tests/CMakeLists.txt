@@ -18,6 +18,8 @@ target_include_directories(magicq_view_tests PRIVATE "${PROJECT_SOURCE_DIR}/src"
 add_test(NAME borrowed_views COMMAND magicq_view_tests)
 magicq_test(magicq_bell_tests test_bell.cpp)
 add_test(NAME bell_spectrum COMMAND magicq_bell_tests)
+magicq_test(magicq_region_tests test_regions.cpp)
+add_test(NAME subsystem_intervals COMMAND magicq_region_tests)
 magicq_test(magicq_pauli_density_tests test_pauli_density.cpp)
 add_test(NAME pauli_density COMMAND magicq_pauli_density_tests)
 magicq_test(magicq_tests test_magicq.cpp)

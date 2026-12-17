@@ -9,6 +9,8 @@ C++17 CPU 内核，部分计算支持 CUDA 加速或自动微分。可以从一�
 
    python -m pip install magicq==0.7.0
 
+如需计算子系统矩或区间投影，请 :ref:`从源码安装 0.8.0 <zh-source>`。
+
 .. grid:: 1 1 2 2
    :gutter: 2
 
@@ -22,7 +24,7 @@ C++17 CPU 内核，部分计算支持 CUDA 加速或自动微分。可以从一�
       :link: gallery
       :link-type: doc
 
-      在 Colab 直接运行六个物理案例，普通 CPU 即可。
+      在 Colab 直接运行七个物理案例，普通 CPU 即可。
 
    .. grid-item-card:: 自旋链
       :link: frontend

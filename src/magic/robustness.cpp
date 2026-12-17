@@ -5,6 +5,7 @@
 #include <Eigen/Core>
 #include <Eigen/LU>
 #include <Eigen/QR>
+#include <limits>
 #include <map>
 #include <numeric>
 
@@ -126,9 +127,16 @@ double solve_robustness(const Dictionary &dict, const std::vector<double> &value
         if (correlations(entering) < 0)
             column = -column;
         const VectorXd direction = inverse * column;
+        // Near a degenerate vertex, cancellation can make a true zero
+        // direction look positive. Bound the roundoff scale by the largest
+        // inverse row norm, since every signed column has entries in {-1,0,1}.
+        // A spurious pivot can otherwise replace a column by a dependent one.
+        const double pivot_tolerance =
+            std::max(1e-11, n * std::numeric_limits<double>::epsilon() *
+                                inverse.cwiseAbs().rowwise().sum().maxCoeff());
         Index leaving = -1;
         for (Index i = 0; i < n; ++i)
-            if (direction(i) > 1e-11 &&
+            if (direction(i) > pivot_tolerance &&
                 (leaving < 0 || leaves_first(i, leaving, x, direction, inverse)))
                 leaving = i;
         if (leaving < 0)

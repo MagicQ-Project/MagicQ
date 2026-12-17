@@ -1,0 +1,6 @@
+MagicQ 0.8.0 NumPy 2.5.5
+Critical attenuation, terminal / interleaved 0.8326221380644232 0.8516863250128723
+a=0.84  path  purity  fourth_moment  witness2  robustness  even_margin
+interleaved 0.487617988585 0.303959172306 -1.390479697089 1.000000000000 -0.025198767549
+terminal 0.487617988585 0.300188718666 -1.372471903057 1.014584482465 0.014584482465
+Checked 1001 matched pairs. Terminal alone outside STAB at 19 grid points.

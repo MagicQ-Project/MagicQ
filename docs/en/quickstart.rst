@@ -9,6 +9,8 @@ same calculation in either interface.
 
    python -m pip install magicq==0.7.0
 
+For subsystem queries and interval projections, :ref:`build 0.8.0 from source <en-source>`.
+
 For a browser session, open the :doc:`notebook gallery <gallery>`.
 For the short Python solver interface, see :doc:`frontend`.
 
@@ -52,6 +54,25 @@ All four numbers are exact; both languages print the same digits.
   nothing. For this channel it turns positive below :math:`p \approx 0.157`, while the
   robustness stays above one up to :math:`p = 1 - 1/\sqrt{2} \approx 0.293`. The
   :doc:`tutorials/mixedmagic` lesson scans the noise strength.
+
+.. _en-regions:
+
+Magic in a pair
+---------------
+
+This example needs :ref:`MagicQ 0.8.0 <en-source>`. Encode the phase of a T
+state across two qubits with a CNOT. Depolarize each qubit independently after the
+gate. Choose the probability ``p`` that matches the purity of the interleaved
+circuit at :math:`a=0.84` in :ref:`en-placement`. The support table computes
+the moments for this terminal noise. The density matrix lets us check the
+result and evaluate the even-parity projection.
+
+.. magicq-python-run:: /snippets/regions.py
+
+Each row describes an interval ``[start, stop)``, excluding the right endpoint.
+Both single qubits are maximally mixed. For the pair ``[0, 2)`` the second-order
+witness is negative, but the positive projection margin certifies magic.
+A nonpositive margin leaves the question open.
 
 A 32-qubit matrix product state
 -------------------------------

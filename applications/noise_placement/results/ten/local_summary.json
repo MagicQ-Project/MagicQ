@@ -1,0 +1,13 @@
+{
+  "intervals": 864,
+  "matched": 693,
+  "interleaved_only": 30,
+  "terminal_only": 16,
+  "unresolved": 0,
+  "rate": 0.06637806637806638,
+  "ci": [
+    0.049707382160219825,
+    0.08394698085419734
+  ],
+  "max_purity_residual": 3.0531133177191805e-15
+}
