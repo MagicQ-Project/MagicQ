@@ -52,6 +52,7 @@ install(TARGETS _core LIBRARY DESTINATION magicq RUNTIME DESTINATION magicq)
 # cannot be imported on the build machine, so such builds ship without _core.pyi.
 if(NOT CMAKE_CROSSCOMPILING)
   nanobind_add_stub(magicq_core_stub
+    INCLUDE_PRIVATE
     MODULE magicq._core
     OUTPUT "${magicq_package_dir}/_core.pyi"
     PYTHON_PATH "${CMAKE_CURRENT_BINARY_DIR}"
