@@ -21,6 +21,40 @@ wheel is built, so every signature and overload is one the installed module acce
 name the stub does not cover is documented by autodoc from the module itself. The
 documentation build fails if any name in ``magicq.__all__`` is missing from this page.
 
+Subsystem queries
+-----------------
+
+See the :ref:`two-qubit example <en-regions>` or :ref:`双比特示例 <zh-regions>`
+for a CPU calculation with :ref:`MagicQ 0.8.0 <en-source>`.
+
+* :py:func:`magicq.support_moments` groups the second and fourth Pauli powers
+  of a dense state by their support. Call :py:meth:`magicq.SupportMoments.moments`
+  with a probability for each qubit to reuse this table for independent
+  terminal depolarization. Moving a channel across an entangling gate can
+  change the answer, as in :ref:`en-placement`.
+* :py:func:`magicq.subsystem_moments` returns all :math:`2^n` subsets in mask
+  order, including the empty subset. Bit ``i`` selects qubit ``i``. Pass
+  ``subsets=[[0, 2], [1]]`` to return only those two subsets, in that order.
+  The underlying dense calculation still builds the full support table.
+* :py:func:`magicq.interval_moments` accepts a dense input or an MPO. Only
+  the MPO path avoids a dense support table. The returned
+  :py:class:`magicq.IntervalMoments` arrays use half-open intervals sorted
+  by starting site and then by length. Undefined filtered witnesses are
+  ``NaN``. Use ``max_length`` to limit block size. Batch the **left endpoints**
+  with ``start`` and ``stop``. A block can extend beyond ``stop``.
+* :py:func:`magicq.interval_projection` takes an MPO and returns the branch
+  probability and unnormalized margin in the same interval order. A positive
+  margin above numerical error certifies magic in the corresponding reduced
+  state. A nonpositive value is inconclusive.
+
+The public ``magicq.subsystem_moments`` wrapper adds the ``subsets`` keyword
+to the native overloads listed below.
+
+.. autofunction:: magicq.regions.subsystem_moments
+
+Package overview
+----------------
+
 .. automodule:: magicq
    :no-members:
 
@@ -38,7 +72,10 @@ precision where available.
    :members:
 
 .. automodule:: magicq.gpu
-   :members: DeviceMoments, moments, fourth_moment, sre2
+   :members: DeviceMoments, DeviceSubsystems, moments, fourth_moment, sre2, support_moments, subsystem_moments
+
+.. autoclass:: magicq.gpu.DeviceSupportMoments
+   :members:
 
 .. automodule:: magicq.gpu_evolution
    :members: noisy_layers, GpuMPS
