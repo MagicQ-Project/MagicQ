@@ -71,6 +71,7 @@ wheel.exclude = ["**.cpp", "**.hpp", "**.csv"]
 sdist.exclude = [
   ".github",
   "applications/data",
+  "applications/noise_placement/results",
   "benchmarks/data",
   "benchmarks/epyc_accelerated",
   "docs/data",

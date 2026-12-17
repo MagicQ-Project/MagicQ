@@ -55,6 +55,39 @@ nonpositive result leaves the question open.
 
 [![Magic diagnostics along a depolarizing noise path](https://raw.githubusercontent.com/MagicQ-Project/MagicQ/v0.7.0/docs/_static/gallery/noise.png)](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb)
 
+## Where the magic survives
+
+The **0.8.0 development version** can evaluate every subsystem of a dense
+state in a single pass over the Pauli strings. For a chain stored as a
+density MPO, it can scan contiguous intervals without forming the full
+density matrix. To try these CPU features, run `python -m pip install .`
+from this checkout with a C++17 compiler and Python development headers.
+
+```python
+import magicq as mq
+
+psi = mq.State.zero(2)
+mq.Circuit(2).h(0).t(0).cnot(0, 1).apply(psi)
+table = mq.support_moments(psi)
+for p in (0.0, 0.1, 0.2):
+    pair = table.region(0b11, [p, p])
+    print(p, round(pair.purity, 5), round(pair.witness2, 5))
+```
+
+Here the two probabilities describe independent local depolarization after
+the last gate. Each new noise setting reuses the same table. If more gates
+follow a noise channel, evolve the state through those gates before measuring.
+For every mask call `table.moments([p, p])`. On NVIDIA devices,
+`magicq.gpu.support_moments` builds the table from a complex128 CuPy
+array and returns the results of `.moments()` on the same device.
+
+- [Try the two-qubit notebook](python/examples/gallery/placement.ipynb) to
+  see how equal purities can conceal different magic.
+- [Run a spin-chain comparison](applications/noise_placement/README.md)
+  to check local witnesses against exact stabilizer tests on short blocks.
+- [Inspect the benchmark data](benchmarks/data/regions/README.md) to see
+  how the costs change with subsystem size and MPO bond dimension.
+
 ## From a Hamiltonian to a local measurement
 
 ```python
@@ -79,6 +112,7 @@ Each link opens an executable notebook in Colab. The examples run on CPU.
 
 | Experiment | What to look for |
 |---|---|
+| [Noise placement](python/examples/gallery/placement.ipynb) | Which measurements distinguish two noisy states with the same purity |
 | [Noisy magic](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/noise.ipynb) | Where a mixed-state witness stops detecting magic |
 | [Magic Mpemba effect](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/mpemba.ipynb) | Relaxation from different initial states in a finite system |
 | [Quantum criticality](https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/v0.7.0/python/examples/gallery/criticality.ipynb) | Ground-state properties across an Ising field sweep |
@@ -173,6 +207,8 @@ Please cite [the MagicQ paper](https://arxiv.org/abs/2612.20433) and record the 
 ```
 
 [Official BibTeX](https://arxiv.org/bibtex/2612.20433) · [Citation metadata](CITATION.cff)
+
+For the XOR–FWHT algorithm, also cite the [Physical Review Research article](https://doi.org/10.1103/f7ss-6tl1).
 
 ## Contributing
 

@@ -4,6 +4,7 @@ cff-version: 1.2.0
 title: "MagicQ"
 message: >-
   Please cite the MagicQ paper and report the software version or commit used.
+  For development builds, record the commit rather than the latest published version.
 type: software
 authors:
   - family-names: "Li"

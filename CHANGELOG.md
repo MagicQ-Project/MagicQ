@@ -7,6 +7,25 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 
 ## [Unreleased]
 
+### Added
+
+- C++ and Python support tables for dense subsystems. Reuse the table
+  across independent terminal depolarization profiles. Select a single
+  mask with `table.region(mask)` on the CPU or keep all masks on CUDA
+  with `magicq.gpu.support_moments`.
+- Mixed-state MPO sweeps for contiguous interval moments and projection
+  tests, with bounds on left endpoints and workspace.
+- A matched-purity noise example, bilingual instructions, an independent
+  local check and reproducible CPU and GPU comparisons.
+- Strict numerical CSV checks, native and Python regression tests, and
+  offline execution of all seven research notebooks.
+
+### Fixed
+
+- Improved pivot selection for nearly dependent columns in the three-qubit
+  robustness solver. A regression test reproduces a degenerate optimum from
+  a noisy circuit.
+
 ## [0.7.0] - 2026-12-17
 
 The previous public release was 0.2.0. Intermediate development builds were
