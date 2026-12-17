@@ -59,6 +59,8 @@ from ._core import (
     ThreadTuning,
     Truncation,
     __version__,
+    SupportMoments,
+    support_moments,
     batch_moments,
     terminal_depolarization,
     bell_magic,
@@ -110,7 +112,22 @@ from . import models as models
 from .frontend import DMRGResult, diagnostics, dmrg
 from .measurements import measure, noise_scan
 
+from .regions import (
+    IntervalMoments,
+    IntervalProjection,
+    interval_moments,
+    interval_projection,
+    subsystem_moments,
+)
+
 __all__ = [
+    "SupportMoments",
+    "support_moments",
+    "subsystem_moments",
+    "IntervalMoments",
+    "IntervalProjection",
+    "interval_moments",
+    "interval_projection",
     "DMRGResult",
     "diagnostics",
     "measure",

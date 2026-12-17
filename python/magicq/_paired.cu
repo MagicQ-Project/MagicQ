@@ -3,7 +3,8 @@
 // is the highest set bit of x. Conjugate pairs differ on this bit.
 // OMITTING the pivot in z gives the same Pauli weight for both parities.
 // A separate histogram for each group of lanes reduces collisions for
-// highly concentrated weights. All partial bins stay in shared memory.
+// highly concentrated weights. The weight kernel uses shared memory.
+// The optional support kernel uses striped global bins instead.
 #define STRIPES ((LENGTH >= 512 && !SCALAR && (FINAL || TILES == 1)) ? 16 : 1)
 using U = unsigned;
 using Index = unsigned long long;
@@ -48,6 +49,30 @@ __device__ __forceinline__ void emit(double *bins, U x, U z, double2 pair) {
     }
 }
 
+#if SUPPORT_STRIPES
+// The compressed Walsh index skips the pivot of x. Both parities
+// therefore feed one full support mask, except for the diagonal row.
+__device__ __forceinline__ void emit_support(double *out, U x, U z, double2 pair) {
+    const U stripe = (x ^ (x >> 6) ^ z) & (SUPPORT_STRIPES - 1);
+    double *base = out + Index(stripe) * (2*D);
+    if (x) {
+        const U low = (1u << (31-__clz(x))) - 1u;
+        const U mask = x | (z & low) | ((z & ~low) << 1);
+        const double a = 4*pair.x*pair.x, b = 4*pair.y*pair.y;
+        atomicAdd(base+mask, a+b);
+        atomicAdd(base+D+mask, a*a+b*b);
+    } else {
+        // The missing bit is the most significant bit for x=0.
+        const double a = pair.x+pair.y, b = pair.x-pair.y;
+        const U mask = z+D/2;
+        atomicAdd(base+z, a*a);
+        atomicAdd(base+D+z, a*a*a*a);
+        atomicAdd(base+mask, b*b);
+        atomicAdd(base+D+mask, b*b*b*b);
+    }
+}
+#endif
+
 // Warp butterflies are register-only. Higher stages exchange pairs via
 // shared memory. For long rows the second pass has STRIDE consecutive
 // columns per tile, so reads and writes stay coalesced.
@@ -59,8 +84,10 @@ extern "C" __global__ void paired(const double2 *in, double2 *scratch,
     const Index row=row_offset+block/TILES;
     const U x=row%D;
     __shared__ double2 v[LENGTH];
+#if !SUPPORT_STRIPES
     __shared__ double hist[2*BINS*STRIPES];
     for (U i=t; i<2*BINS*STRIPES; i+=THREADS) hist[i]=0;
+#endif
 #if FINAL
     const U column=tile*STRIDE;
 #endif
@@ -111,7 +138,16 @@ extern "C" __global__ void paired(const double2 *in, double2 *scratch,
         }
         __syncthreads();
     }
-#if SCALAR && (FINAL || TILES == 1)
+#if SUPPORT_STRIPES && (FINAL || TILES == 1)
+    for (U i=t; i<LENGTH; i+=THREADS) {
+#if FINAL
+        const U z = (i/STRIDE)*TILE_SIZE + column + i%STRIDE;
+#else
+        const U z = i;
+#endif
+        emit_support(out,x,z,v[i]);
+    }
+#elif SCALAR && (FINAL || TILES == 1)
     // The scalar path never forms histograms. Pairwise register reduction
     // leaves a single partial sum per warp for the first warp to combine.
     __shared__ double sums[THREADS/32];

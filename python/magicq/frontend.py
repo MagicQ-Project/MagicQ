@@ -103,6 +103,10 @@ class DMRGResult:
         tiny = xp.finfo(p.dtype).tiny
         return -(p * xp.log2(p.clamp_min(tiny) if torch else xp.maximum(p, tiny))).sum()
 
+    def witness2(self, sites: Sequence[int] | None = None) -> Any:
+        """Return the mixed-state witness on one or two sites, as in magic()."""
+        return self.magic(sites)
+
     def magic(self, sites: Sequence[int] | None = None) -> Any:
         """Mixed-state witness W2 in bits for one or two sites, default center pair.
 
