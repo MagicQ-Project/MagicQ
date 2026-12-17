@@ -17,7 +17,7 @@
   <a class="mq-skip" href="#main">Skip to content</a>
   <header>
     <div class="mq-wrap mq-header">
-      <a class="mq-tag" href="https://github.com/MagicQ-Project/MagicQ/releases/tag/v{{ release }}">
+      <a class="mq-tag" href="https://github.com/MagicQ-Project/MagicQ/tree/main">
         <img src="{{ pathto('_static/icon.svg', 1) }}" width="38" height="38" alt="">
         MagicQ <span>v{{ release }}</span>
       </a>
@@ -42,12 +42,13 @@
           <a class="mq-button mq-outline" lang="zh-Hans" href="{{ pathto('zh/quickstart') }}">快速入门</a>
         </div>
         <div class="mq-command">
-          <a href="{{ pathto('en/install') }}"><code id="install">pip install magicq=={{ release }}</code></a>
+          <a href="{{ pathto('en/install') }}"><code id="install">pip install magicq</code></a>
           <button type="button" id="copy" aria-label="Copy install command" title="Copy install command" hidden>
             <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.6"/><path d="M10 3V2H2v8h1"/></svg>
           </button>
           <span role="status" id="copied"></span>
         </div>
+        <a class="mq-link mq-source" href="{{ pathto('en/install') }}#en-source">Build v{{ release }} from source →</a>
       </div>
       <figure class="mq-experiment" aria-label="Interactive noise experiment">
         <div class="mq-line"><span class="mq-kicker">Noisy T state</span>
@@ -65,10 +66,11 @@
     <section class="mq-showcase" id="research">
       <div class="mq-line">
         <h2>Research gallery</h2>
-        <a class="mq-link" href="{{ pathto('en/gallery') }}">All six cases →</a>
+        <a class="mq-link" href="{{ pathto('en/gallery') }}">All seven cases →</a>
       </div>
       <div class="mq-studies">
         {% for plot, name, caption in [
+            ('placement', 'Equal purity, different magic', 'Two noisy circuits leave each qubit maximally mixed and the pair equally pure. Test which pair retains magic by projecting onto the even-parity subspace.'),
             ('noise', 'Magic under noise', 'Compare a witness with exact robustness for a depolarized T state.'),
             ('mpemba', 'Magic Mpemba effect', 'Follow two relaxation curves as their order reverses.'),
             ('criticality', 'Ising criticality', 'Find the peak in magic per spin as the transverse field changes.'),
@@ -76,13 +78,13 @@
             ('haar', 'Magic in random circuits', 'Track exponential saturation in Haar-random circuits up to 1,024 qubits.'),
             ('gradients', 'Differentiable magic', 'Optimize the angle of a quantum gate with PyTorch.')
         ] %}
-        <article>
+        <article{% if plot == 'placement' %} class="mq-feature"{% endif %}>
           <a class="mq-study" href="{{ pathto('en/gallery') }}#en-{{ plot }}">
             <img src="{{ pathto('_static/gallery/' + plot + '.svg', 1) }}" alt="" loading="lazy" width="460" height="266">
             <h3>{{ name }} <span aria-hidden="true">↗</span></h3>
             <p>{{ caption }}</p>
           </a>
-          <a class="mq-notebook" aria-label="Run {{ name }} in Colab" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/{% if plot == 'haar' %}main/applications/haar.ipynb{% else %}v{{ release }}/python/examples/gallery/{{ plot }}.ipynb{% endif %}">Run in Colab ↗</a>
+          <a class="mq-notebook" aria-label="Run {{ name }} in Colab" href="https://colab.research.google.com/github/MagicQ-Project/MagicQ/blob/{% if plot == 'haar' %}main/applications/haar.ipynb{% elif plot == 'placement' %}main/python/examples/gallery/placement.ipynb{% else %}v0.7.0/python/examples/gallery/{{ plot }}.ipynb{% endif %}">Run in Colab ↗</a>
         </article>
         {% endfor %}
       </div>
@@ -116,7 +118,7 @@
   </main>
   <footer class="mq-wrap">
     <span>MagicQ contributors · MIT License</span>
-    <a href="https://pypi.org/project/magicq/{{ release }}/">PyPI</a>
+    <a href="https://pypi.org/project/magicq/">PyPI</a>
     <a href="https://github.com/MagicQ-Project/MagicQ/issues">Report an issue</a>
   </footer>
   <script src="{{ pathto('_static/experiment.js', 1) }}"></script>
