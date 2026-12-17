@@ -30,7 +30,13 @@ for a CPU calculation with :ref:`MagicQ 0.8.0 <en-source>`.
 * :py:func:`magicq.support_moments` groups the second and fourth Pauli powers
   of a dense state by their support. Call :py:meth:`magicq.SupportMoments.moments`
   with a probability for each qubit to reuse this table for independent
-  terminal depolarization. Moving a channel across an entangling gate can
+  terminal depolarization. For a scan over settings, use
+  :py:meth:`magicq.SupportMoments.scan`. Each row of the input gives a
+  probability per qubit. The output axes are setting, subset mask and field.
+  The four fields are purity, fourth moment, SRE2 and witness2. A raw NumPy
+  density matrix undergoes a positivity check when building the table.
+  Reuse a validated ``Density`` or the table itself across queries.
+  Moving a channel across an entangling gate can
   change the answer, as in :ref:`en-placement`.
 * :py:func:`magicq.subsystem_moments` returns all :math:`2^n` subsets in mask
   order, including the empty subset. Bit ``i`` selects qubit ``i``. Pass
