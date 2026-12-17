@@ -1,0 +1,33 @@
+{
+  "split": "test",
+  "n": 8,
+  "depths": [
+    2,
+    4,
+    6
+  ],
+  "rates": [
+    0.04,
+    0.09
+  ],
+  "train": [
+    54000,
+    16
+  ],
+  "held_out": [
+    56000,
+    64
+  ],
+  "channels": [
+    "depolarize",
+    "dephase"
+  ],
+  "magicq": "0.8.0",
+  "numpy": "2.5.5",
+  "python": "3.14.2",
+  "os": "Darwin",
+  "machine": "arm64",
+  "seed_generator": "PCG64",
+  "script_sha256": "9a9cfa5d2d22d3bd8a7cfbce50471abd81dce65de50b966e13fdf4cf43649c2b",
+  "intervals_csv_sha256": "c1fe3a55cd8f2705678e208acdfc8309453fe8fc7215d6017dee8074e9341eab"
+}
