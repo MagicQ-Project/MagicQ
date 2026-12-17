@@ -12,7 +12,8 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and ar
 - C++ and Python support tables for dense subsystems. Reuse the table
   across independent terminal depolarization profiles. Select a single
   mask with `table.region(mask)` on the CPU or keep all masks on CUDA
-  with `magicq.gpu.support_moments`.
+  with `magicq.gpu.support_moments`. On the CPU, `table.scan(profiles)`
+  packs all settings into a NumPy array with an explicit row limit.
 - Mixed-state MPO sweeps for contiguous interval moments and projection
   tests, with bounds on left endpoints and workspace.
 - A matched-purity noise example, bilingual instructions, an independent
