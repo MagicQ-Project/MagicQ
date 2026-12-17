@@ -101,3 +101,28 @@ def test_subsystem_limits_and_validation():
         # Every supplied probability is checked, including sites outside the mask.
         with pytest.raises(ValueError, match="probability"):
             table.region(1, [0, invalid, 0])
+
+
+@pytest.mark.parametrize("n", [0, 1, 4])
+def test_batched_terminal_scan(n, rng):
+    table = _core.support_moments(random_density(n, rng))
+    profiles = [[0.0] * n, rng.random(n).tolist(), [1.0] * n]
+    expected = np.stack([_values(table.moments(p)) for p in profiles])
+    result = table.scan(profiles, max_rows=3 << n)
+    assert result.dtype == np.float64
+    assert result.flags.c_contiguous
+    np.testing.assert_array_equal(result, expected)
+    assert table.scan([]).shape == (0, 1 << n, 4)
+    with pytest.raises(ValueError, match="max_rows"):
+        table.scan(profiles, max_rows=(3 << n) - 1)
+    with pytest.raises(ValueError):
+        table.scan([[0] * (n + 1)])
+    if n:
+        for bad in (float("inf"), float("nan"), -0.01, 1.01):
+            with pytest.raises(ValueError):
+                table.scan([profiles[1], [bad] * n])
+    with ThreadPoolExecutor(2) as pool:
+        a, b = list(pool.map(table.scan, [profiles, profiles]))
+    a[:] = 0
+    del table
+    np.testing.assert_array_equal(b, expected)
