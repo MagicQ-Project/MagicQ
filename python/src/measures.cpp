@@ -1,6 +1,7 @@
 // Magic measures of dense states, including the borrowed NumPy path.
 #include "common.hpp"
 #include "core/views.hpp"
+#include "magic/support_views.hpp"
 #include "parallel/workers.hpp"
 #include <nanobind/stl/string.h>
 #include <nanobind/stl/optional.h>
@@ -116,6 +117,63 @@ void bind_measures(nb::module_ &m) {
             return borrowed(a, [&](const auto &v) { return detail::moments(v, threads); });
         },
         "state"_a.noconvert(), "threads"_a = 1, borrow_note);
+
+    nb::class_<SupportMoments>(m, "SupportMoments",
+                               "Reusable sums over Pauli strings grouped by their exact site support.")
+        .def_prop_ro("qubits", &SupportMoments::qubits, "Number of qubits in the input state.")
+        .def("region", &SupportMoments::region, "mask"_a, "probabilities"_a = std::vector<double>{},
+             nb::call_guard<nb::gil_scoped_release>(),
+             "Return one subsystem's moments. Bit i selects qubit i and mask zero selects the "
+             "empty subsystem. Supply one terminal depolarization probability per input qubit "
+             "or omit probabilities for no noise. Only submasks of mask are visited.")
+        .def("moments", &SupportMoments::moments, "probabilities"_a = std::vector<double>{},
+             nb::call_guard<nb::gil_scoped_release>(),
+             "Return all reduced moments in mask order. Optionally apply independent terminal "
+             "depolarization with probabilities in qubit order. The table remains unchanged.");
+
+    m.def(
+        "support_moments",
+        [](const PyState &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const State &v) { return support_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit,
+        "Build a reusable support table in a single Pauli sweep. The total number of bins "
+        "across workers cannot exceed max_elements. threads=0 selects a CPU budget.");
+    m.def(
+        "support_moments",
+        [](const PyDensity &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const Density &v) { return support_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit);
+    m.def(
+        "support_moments",
+        [](ArrayArg a, unsigned threads, std::size_t cap) {
+            return borrowed(a, [&](const auto &v) { return detail::support_moments(v, threads, cap); });
+        },
+        "state"_a.noconvert(), "threads"_a = 1, "max_elements"_a = default_support_limit, borrow_note);
+
+    m.def(
+        "subsystem_moments",
+        [](const PyState &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const State &v) { return subsystem_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit,
+        "Return moments for all 2**n bitmasks, including the empty subsystem. Bit i selects "
+        "qubit i. Weight spectra are empty. max_elements limits masks and total worker bins.");
+    m.def(
+        "subsystem_moments",
+        [](const PyDensity &s, unsigned threads, std::size_t cap) {
+            return read(s, [&](const Density &v) { return subsystem_moments(v, threads, cap); });
+        },
+        "state"_a, "threads"_a = 1, "max_elements"_a = default_support_limit);
+    m.def(
+        "subsystem_moments",
+        [](ArrayArg a, unsigned threads, std::size_t cap) {
+            return borrowed(a, [&](const auto &v) {
+                return detail::support_moments(v, threads, cap).moments();
+            });
+        },
+        "state"_a.noconvert(), "threads"_a = 1, "max_elements"_a = default_support_limit, borrow_note);
 
     m.def(
         "fourth_moment",

@@ -1,5 +1,7 @@
 // Matrix-product states and operators, Hamiltonian MPOs and DMRG.
 #include "common.hpp"
+#include "core/views.hpp"
+#include <array>
 #include <nanobind/stl/complex.h>
 #include <nanobind/stl/optional.h>
 #include <nanobind/stl/pair.h>
@@ -29,6 +31,41 @@ std::vector<nb::ndarray<nb::numpy, Complex>> tensor_arrays(const std::vector<Sit
     }
     return out;
 }
+// Pack columns before crossing into Python. The native row vector can be
+// released before allocating the interval labels or the filtered witness.
+// numpy_array attaches a capsule to the moved vector after read restores the GIL.
+template <bool Projection>
+nb::ndarray<nb::numpy, double> interval_columns(const PyMPO &p, unsigned max_length,
+                                                std::size_t max_elements, unsigned start,
+                                                unsigned stop) {
+    constexpr std::size_t fields = Projection ? 2 : 3;
+    auto columns = read(p, [&](const MPO &v) {
+        const auto rows = [&] {
+            if constexpr (Projection)
+                return v.interval_projection(max_length, max_elements, start, stop);
+            else
+                return v.interval_moments(max_length, max_elements, start, stop);
+        }();
+        const auto n = rows.size();
+        std::vector<double> out(fields * n);
+        if (!n)
+            out.reserve(1); // Provide a valid buffer address for an empty array.
+        for (std::size_t i = 0; i < n; ++i) {
+            if constexpr (Projection) {
+                out[i] = rows[i].first;
+                out[n + i] = rows[i].second;
+            } else {
+                out[i] = rows[i].purity;
+                out[n + i] = rows[i].fourth_moment;
+                out[2 * n + i] = rows[i].witness2;
+            }
+        }
+        return out;
+    });
+    const std::array<std::size_t, 2> shape{fields, columns.size() / fields};
+    return numpy_array(std::move(columns), shape);
+}
+
 struct PyGroundState {
     PyMPS state;
     std::vector<double> sweep_energies;
@@ -271,6 +308,30 @@ void bind_networks(nb::module_ &m) {
             "count"_a = 0, "max_elements"_a = replica_cap,
             "Exact moments of the left blocks of 1..count sites (0 = all) in one sweep.")
         .def(
+            "interval_moments",
+            [](const PyMPO &p, unsigned max_length, std::size_t max_elements, unsigned start,
+               unsigned stop) {
+                return read(p, [&](const MPO &v) {
+                    return v.interval_moments(max_length, max_elements, start, stop);
+                });
+            },
+            "max_length"_a = 0, "max_elements"_a = replica_cap, "start"_a = 0, "stop"_a = 0,
+            "Moments of all nonempty intervals up to max_length, ordered by left endpoint then "
+            "length. The left endpoint lies in [start, stop). Zero stop or max_length means the "
+            "chain length. max_elements bounds each workspace and the number of returned rows.")
+        .def(
+            "interval_projection",
+            [](const PyMPO &p, unsigned max_length, std::size_t max_elements, unsigned start,
+               unsigned stop) {
+                return read(p, [&](const MPO &v) {
+                    return v.interval_projection(max_length, max_elements, start, stop);
+                });
+            },
+            "max_length"_a = 0, "max_elements"_a = replica_cap, "start"_a = 0, "stop"_a = 0,
+            "Return (success probability, unnormalized margin) in interval_moments order. "
+            "Project each block onto its all-zero and all-one strings and decode to one qubit. "
+            "A positive margin above numerical error certifies magic. Nonpositive is inconclusive.")
+        .def(
             "sample_witness2",
             [](const PyMPO &p, std::size_t samples, std::uint64_t seed, unsigned prefix) {
                 return read(p, [&](const MPO &v) { return v.sample_witness2(samples, seed, prefix); });
@@ -293,6 +354,30 @@ void bind_networks(nb::module_ &m) {
     mpo.def("copy", copy_mpo, "Return an independent copy of the tensors.")
         .def("__copy__", copy_mpo)
         .def("__deepcopy__", [copy_mpo](const PyMPO &p, nb::handle) { return copy_mpo(p); }, "memo"_a);
+
+    // Implementation details of magicq.regions. Keep MPO.interval_* returning
+    // lists for users of the native API.
+    m.def("_mpo_interval_moments", &interval_columns<false>, "state"_a, "max_length"_a,
+          "max_elements"_a, "start"_a, "stop"_a);
+    m.def("_mpo_interval_projection", &interval_columns<true>, "state"_a, "max_length"_a,
+          "max_elements"_a, "start"_a, "stop"_a);
+    // Empty dense queries still validate a borrowed input without a Pauli sweep.
+    m.def(
+        "_validate_region_array",
+        [](const nb::ndarray<const Complex, nb::c_contig, nb::device::cpu> &a) {
+            require_aligned(a.data());
+            const auto ndim = a.ndim();
+            if (ndim != 1 && ndim != 2)
+                throw nb::type_error("expected a state vector or density matrix");
+            const auto *data = a.data();
+            const auto rows = a.shape(0), cols = ndim == 2 ? a.shape(1) : 0;
+            nb::gil_scoped_release unlocked;
+            if (ndim == 1)
+                detail::borrow_state(data, rows);
+            else
+                detail::borrow_density(data, rows, cols);
+        },
+        "state"_a.noconvert());
 
     // ---- Hamiltonians and DMRG ----------------------------------------------------------------
     // OperatorMPO has no mutating method, so it needs no guard.
