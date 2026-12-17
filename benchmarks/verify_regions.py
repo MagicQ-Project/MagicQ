@@ -5,7 +5,7 @@ import hashlib
 import json
 import math
 import statistics as stats
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "data" / "regions"
@@ -204,6 +204,88 @@ def check_oracles():
             checked_error(abs(finite(r[key]) - finite(peer[key])))
 
 
+def check_noise_study():
+    """Recover counts from individual paired records without importing MagicQ."""
+    root = ROOT.parents[2] / "applications/noise_placement/results/stream"
+    n, runs = 65536, set(range(74100, 74132))
+    training = read(root / "training.csv")
+    if sorted(int(r["seed"]) for r in training) != list(range(74000, 74016)):
+        raise ValueError("Missing calibration circuits")
+    counts = defaultdict(Counter)
+    starts = defaultdict(set)
+    paths = ("cumulative", "calibrated")
+    for row in read(root / "robustness.csv"):
+        seed, length, start = (int(row[k]) for k in ("seed", "length", "start"))
+        group = starts[seed, length]
+        if int(row["n"]) != n or not 0 <= start <= n - length or start in group:
+            raise ValueError("Invalid or duplicate robustness sample")
+        group.add(start)
+        for path in paths:
+            a, b = (finite(row[k]) for k in ("interleaved", path))
+            c = counts[seed, path]
+            if min(a, b) < 1 - 1e-9:
+                raise ValueError("Invalid robustness")
+            c["sampled"] += 1
+            if 1 + 1e-10 < a <= 1 + 1e-6 or 1 + 1e-10 < b <= 1 + 1e-6:
+                c["unresolved"] += 1
+            elif a > 1 + 1e-6 and b <= 1 + 1e-10:
+                c["interleaved_only"] += 1
+            elif b > 1 + 1e-6 and a <= 1 + 1e-10:
+                c["terminal_only"] += 1
+    if {k: len(v) for k, v in starts.items()} != {(s, k): 64 for s in runs for k in (1, 2, 3)}:
+        raise ValueError("Incomplete sample of short intervals")
+    per = read(root / "per_circuit.csv")
+    summary = read(root / "summary.csv")
+    if sorted((int(r["seed"]), r["schedule"]) for r in per) != sorted(counts):
+        raise ValueError("Unexpected held-out circuit list")
+    if sorted(r["schedule"] for r in summary) != sorted(paths):
+        raise ValueError("Missing terminal schedule")
+    fields = ("sampled", "interleaved_only", "terminal_only", "unresolved", "windows")
+    for r in per:
+        c = counts[int(r["seed"]), r["schedule"]]
+        c["windows"] = 6 * n - 15
+        if any(c[k] != int(r[k]) for k in fields):
+            raise ValueError("Inconsistent circuit counts")
+        checked_error(r["sampled_error"])
+        if int(r["seed"]) == min(runs) or r["slab_drift"]:
+            checked_error(r["slab_drift"])
+    for r in summary:
+        path = r["schedule"]
+        total = sum((counts[s, path] for s in runs), Counter())
+        if any(total[k] != int(r[k]) for k in fields):
+            raise ValueError("Inconsistent aggregate counts")
+        flips = total["interleaved_only"] + total["terminal_only"]
+        checked_error(abs(flips / total["sampled"] - finite(r["flip_rate"])))
+        mean = stats.mean(finite(t["purity_difference"]) for t in per if t["schedule"] == path)
+        checked_error(abs(mean - finite(r["purity_difference"])))
+        if path == "calibrated":
+            x = (1 - finite(r["terminal_p"])) ** 2
+            checked_error(
+                abs(
+                    stats.mean(
+                        finite(t["constant"])
+                        + x * (finite(t["linear"]) + x * finite(t["quadratic"]))
+                        - finite(t["target"])
+                        for t in training
+                    )
+                )
+            )
+    with (root / "independent_all.txt").open() as f:
+        records = list(csv.DictReader(f, delimiter=" "))
+    if sorted(int(r["seed"]) for r in records) != sorted(runs):
+        raise ValueError("Missing independent check")
+    for r in records:
+        if (
+            int(r["lp_count"]) != 576
+            or int(r["probes"]) != 45
+            or int(r["magic_disagreements"])
+            or int(r["free_disagreements"])
+            or not 0 <= finite(r["max_lp_error"]) <= 1e-9
+            or not 0 <= finite(r["max_probe_error"]) <= 1e-9
+        ):
+            raise ValueError("Independent check failed")
+
+
 def report():
     base = ROOT / "apple"
 
@@ -316,6 +398,7 @@ if __name__ == "__main__":
     import sys
 
     check_archive()
+    check_noise_study()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(
         [

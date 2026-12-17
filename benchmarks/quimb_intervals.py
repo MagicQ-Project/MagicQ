@@ -188,8 +188,8 @@ def main():
     parser.add_argument("--depth", type=int, choices=[1, 2, 3, 4], default=2)
     parser.add_argument("--repeats", type=int, default=3)
     args = parser.parse_args()
-    if min(args.sizes) < 2 or max(args.sizes) > 2048 or args.repeats < 1:
-        parser.error("use 2 to 2048 sites and a positive number of repeats")
+    if min(args.sizes) < 2 or max(args.sizes) > 65536 or args.repeats < 1:
+        parser.error("use 2 to 65536 sites and a positive number of repeats")
     if min(args.lengths) < 1 or max(args.lengths) > min(6, min(args.sizes)):
         parser.error("window length must lie in [1, min(6, n)]")
     # The largest live open-label batch scales as sites * 4**(length-1) * bond.
