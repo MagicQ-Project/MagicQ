@@ -117,3 +117,36 @@ def test_scalar_workspace_and_validation(cuda):
     for bad in ([0j, 0j], [np.nan, 0j], [np.inf, 0j], [0j, 1j, 0j]):
         with pytest.raises(ValueError):
             gpu.sre2(cuda.asarray(bad, dtype=cuda.complex128))
+
+
+@pytest.mark.parametrize("n,mixed", [(1, False), (2, True), (5, True), (8, False), (13, False)])
+def test_gpu_support_tables(cuda, n, mixed):
+    from magicq import gpu
+
+    rng = np.random.default_rng(7283 + n)
+    d = 1 << n
+    a = rng.normal(size=d) + 1j * rng.normal(size=d)
+    a /= np.linalg.norm(a)
+    if mixed:
+        a = 0.77 * np.outer(a, a.conj()) + 0.23 * np.eye(d) / d
+    expected = mq.support_moments(a)
+    buf = cuda.asarray(a)
+    result = gpu.support_moments(buf, workspace_bytes=1 << 22)
+    assert result.qubits == n
+    before = result.bins.copy()
+    for p in ([], [1.0] * n, rng.random(n).tolist()):
+        got = result.moments(p)
+        ref = expected.moments(p)
+        for name in ("purity", "fourth_moment", "sre2", "witness2"):
+            np.testing.assert_allclose(
+                getattr(got, name).get(), [getattr(r, name) for r in ref], rtol=0, atol=1e-10
+            )
+    np.testing.assert_array_equal(before.get(), result.bins.get())
+    if n < 10:
+        tiny = gpu.subsystem_moments(buf, workspace_bytes=16 * d)
+        np.testing.assert_allclose(tiny.purity.get(), result.moments().purity.get(), atol=1e-12)
+    with pytest.raises(MemoryError):
+        gpu.support_moments(buf, workspace_bytes=16 * d - 1)
+    for invalid in ([np.nan] * n, [1.01] * n, [0.3] * (n + 1)):
+        with pytest.raises(ValueError):
+            result.moments(invalid)
