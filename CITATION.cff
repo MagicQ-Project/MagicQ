@@ -30,7 +30,7 @@ keywords:
   - Python
 preferred-citation:
   type: article
-  title: "MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states"
+  title: "MagicQ: a high-performance library for studying quantum magic in pure and mixed many-body states"
   authors:
     - family-names: "Li"
       given-names: "Han-Ze"
@@ -47,6 +47,6 @@ preferred-citation:
     - family-names: "Zhong"
       given-names: "Jian-Xin"
   year: 2026
-  journal: "arXiv preprint arXiv:2612.20433 [quant-ph]"
+  journal: "arXiv:2612.20433v2 [quant-ph]"
   doi: "10.48550/arXiv.2612.20433"
   url: "https://arxiv.org/abs/2612.20433"

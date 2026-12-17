@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/MagicQ-Project/MagicQ/blob/main/LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
 [![PyPI version](https://img.shields.io/pypi/v/magicq.svg)](https://pypi.org/project/magicq/)
-[![arXiv paper](https://img.shields.io/badge/arXiv-2612.20433-b31b1b.svg)](https://arxiv.org/abs/2612.20433)
+[![arXiv paper](https://img.shields.io/badge/arXiv-2612.20433v2-b31b1b.svg)](https://arxiv.org/abs/2612.20433)
 
 <p align="center">
   <strong>Quantum magic, from a single qubit to many-body systems</strong><br>
@@ -192,21 +192,22 @@ Use `find_package(MagicQ CONFIG REQUIRED)` and link `MagicQ::magicq`. See the [c
 
 ## Citation
 
-Please cite [the MagicQ paper](https://arxiv.org/abs/2612.20433) and record the software tag or commit you used.
+Please cite [MagicQ: a high-performance library for studying quantum magic in pure and mixed many-body states](https://arxiv.org/abs/2612.20433) (arXiv:2612.20433v2) and report the software tag or commit you used.
 
 ```bibtex
-@misc{li2026magicqclibrarystudying,
-      title={MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states},
-      author={Han-Ze Li and Xianquan Yan and Yu-Jun Zhao and Yi-Rui Zhang and Shuo Liu and Ching Hua Lee and Jian-Xin Zhong},
-      year={2026},
-      eprint={2612.20433},
-      archivePrefix={arXiv},
-      primaryClass={quant-ph},
-      url={https://arxiv.org/abs/2612.20433},
+@misc{Li2026MagicQ,
+  title = {{MagicQ}: a high-performance library for studying quantum magic in pure and mixed many-body states},
+  author = {Han-Ze Li and Xianquan Yan and Yu-Jun Zhao and Yi-Rui Zhang and Shuo Liu and Ching Hua Lee and Jian-Xin Zhong},
+  year = {2026},
+  eprint = {2612.20433v2},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2612.20433},
+  url = {https://arxiv.org/abs/2612.20433}
 }
 ```
 
-[Official BibTeX](https://arxiv.org/bibtex/2612.20433) · [Citation metadata](CITATION.cff)
+[BibTeX](https://raw.githubusercontent.com/MagicQ-Project/MagicQ/main/CITATION.bib) · [Citation metadata](CITATION.cff)
 
 For the XOR–FWHT algorithm, also cite the [Physical Review Research article](https://doi.org/10.1103/f7ss-6tl1).
 

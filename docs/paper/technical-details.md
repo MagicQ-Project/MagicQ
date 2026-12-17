@@ -1,6 +1,6 @@
 # MagicQ article: technical notes
 
-These notes accompany the article *MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states*. The appendices of the article give the core algorithms and estimators (Appendix A) and the numerical validation and benchmark settings needed to reproduce its figures (Appendix B). The material that the article refers to but no longer reproduces is collected here:
+These notes accompany the article *MagicQ: a high-performance library for studying quantum magic in pure and mixed many-body states* ([arXiv:2612.20433v2](https://arxiv.org/abs/2612.20433)). The appendices of the article give the core algorithms and estimators (Appendix A) and the numerical validation and benchmark settings needed to reproduce its figures (Appendix B). The material that the article refers to but no longer reproduces is collected here:
 
 - the derivation of the transform and the implementation, interface and threading details;
 - the conditions under which positivity is checked;
