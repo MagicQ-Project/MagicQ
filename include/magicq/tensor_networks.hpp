@@ -2,6 +2,7 @@
 
 #include "magic.hpp"
 #include <string>
+#include <utility>
 
 namespace magicq {
 struct SiteTensor {
@@ -88,6 +89,17 @@ class MPO {
     Moments replica_moments(std::size_t max_elements = 2000000) const;
     // Prefixes of length 1 through count (zero = all sites), in one forward sweep.
     std::vector<Moments> prefix_moments(unsigned count = 0, std::size_t max_elements = 2000000) const;
+    // All nonempty contiguous blocks with left endpoint in [start, stop), ordered
+    // by left endpoint then increasing length. Zero stop/max_length means chain length.
+    // max_elements limits each contraction buffer and the number of output rows.
+    std::vector<Moments> interval_moments(unsigned max_length = 0, std::size_t max_elements = 2000000,
+                                          unsigned start = 0, unsigned stop = 0) const;
+    // Same block order. Return (probability, unnormalized octahedron margin) for
+    // projection onto the two uniform computational strings. Positive certifies magic.
+    std::vector<std::pair<double, double>> interval_projection(unsigned max_length = 0,
+                                                               std::size_t max_elements = 2000000,
+                                                               unsigned start = 0,
+                                                               unsigned stop = 0) const;
     // Independent Pauli draws directly from a mixed MPO or its left prefix (0 = all sites).
     SampledWitness sample_witness2(std::size_t samples, std::uint64_t seed, unsigned prefix = 0) const;
     // All left prefixes; cap bounds the number of complex entries in one charge table.

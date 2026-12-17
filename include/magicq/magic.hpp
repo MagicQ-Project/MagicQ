@@ -10,7 +10,7 @@ struct Moments {
     double fourth_moment;              // 2^-N sum_P tr(rho P)^4
     double sre2;                       // pure SRE or purity-corrected mixed diagnostic, in bits
     double witness2;                   // W2 = sre2 - 2 S2(rho), in bits
-    // Both spectra are absent for MPO replica contractions.
+    // Both spectra are absent for MPO contractions and subsystem results.
     std::vector<double> weight_fourth; // normalized fourth-moment contributions by Pauli weight
     std::vector<double> weight_second; // normalized purity contributions by Pauli weight
 };
@@ -19,6 +19,36 @@ void pauli_blocks(const State &, const PauliBlock &);
 void pauli_blocks(const Density &, const PauliBlock &);
 Moments moments(const State &, unsigned threads = 1);
 Moments moments(const Density &, unsigned threads = 1);
+// Each mask selects its set bits, starting with qubit 0 at the least significant bit.
+// Bin S stores the unnormalized sums of r_P^2 and r_P^4 over strings supported
+// on exactly S. These are sufficient for every reduced state at each terminal
+// noise setting. No amplitudes or pointers to the input are retained.
+struct SupportMoments {
+    struct Bin {
+        double second = 0;
+        double fourth = 0;
+    };
+    std::vector<Bin> bins;
+    unsigned qubits() const;
+    // All 2^n subsystems, including the empty mask, in increasing mask order.
+    // Supply an empty vector for no noise, or one final depolarization probability per site.
+    std::vector<Moments> moments(const std::vector<double> &probabilities = {}) const;
+    // Query only one mask using the same noise convention. For k selected sites
+    // the tree reduction takes O(n + 2^k) time and O(k) auxiliary space.
+    Moments region(std::size_t mask, const std::vector<double> &probabilities = {}) const;
+};
+
+// max_elements bounds both the number of masks and the aggregate number of
+// support bins across workers. The worker count is reduced to meet this limit.
+inline constexpr std::size_t default_support_limit = std::size_t{1} << 22;
+SupportMoments support_moments(const State &, unsigned threads = 1,
+                               std::size_t max_elements = default_support_limit);
+SupportMoments support_moments(const Density &, unsigned threads = 1,
+                               std::size_t max_elements = default_support_limit);
+std::vector<Moments> subsystem_moments(const State &, unsigned threads = 1,
+                                       std::size_t max_elements = default_support_limit);
+std::vector<Moments> subsystem_moments(const Density &, unsigned threads = 1,
+                                       std::size_t max_elements = default_support_limit);
 // Apply independent local depolarization with the same probability p on every qubit,
 // after all gates. The input must include both spectra from a dense moment calculation.
 Moments terminal_depolarization(const Moments &, double p);
