@@ -1,6 +1,6 @@
 # docs/paper: companion material for the MagicQ article
 
-This directory belongs to the article *MagicQ: a C++ library for studying quantum magic in pure and mixed many-body states*. The article keeps two short appendices. Appendix A covers the core algorithms and estimators, and Appendix B the numerical validation and benchmark settings behind its figures. The longer technical material is kept here.
+This directory belongs to the article *MagicQ: a high-performance library for studying quantum magic in pure and mixed many-body states* ([arXiv:2612.20433v2](https://arxiv.org/abs/2612.20433)). The article keeps two short appendices. Appendix A covers the core algorithms and estimators, and Appendix B the numerical validation and benchmark settings behind its figures. The longer technical material is kept here.
 
 | File | Contents |
 |---|---|
