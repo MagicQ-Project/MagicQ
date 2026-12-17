@@ -16,6 +16,7 @@ median times can differ from the median ratio.
 | Question | Measurements | Reference |
 |---|---|---|
 | Does Hermitian pairing help when all masks are required? | [M4](apple/) and [EPYC](epyc/) dense series | Full-length Walsh rows with identical binning and postprocessing |
+| How does the CPU batch scan compare with a second implementation? | [M4](apple/) Qiskit series | Qiskit tensorized Pauli decomposition and batched NumPy subset sums |
 | Can we reuse an input across local noise settings? | [M4](apple/) depolarization scans | Explicit local channels and a fresh paired sweep at each setting |
 | Can we compute every short block of a noisy MPO? | [EPYC](epyc/) chain series | Repeated prefix sweeps with cached exterior contractions |
 | How does a batched adapter perform on short blocks? | [M4](apple/) and [Colab](l4/) | quimb with NumPy or CuPy, identical input tensors and host results |
