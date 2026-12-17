@@ -315,6 +315,25 @@ def report():
         lambda k: [1],
         seeds,
     )
+    adapter = read(base / "qiskit.csv")
+    for row in adapter:
+        expected_raw = (row["profiles"], row["repeat"]) == ("100", "3")
+        if (
+            bool(row["raw_array_s"]) != expected_raw
+            or (expected_raw and finite(row["raw_array_s"]) <= 0)
+            or finite(row["list_s"]) <= 0
+        ):
+            raise ValueError("Missing or invalid diagnostic timing")
+    yield from summarize(
+        adapter,
+        "M4 Qiskit adapter",
+        "n profiles",
+        "magicq_s",
+        "adapter_s",
+        "max_abs_error",
+        three,
+        lambda k: range(9670, 9675),
+    )
     peer = [row for f in sorted(base.glob("quimb*.csv")) for row in read(f)]
     yield from summarize(
         peer,
