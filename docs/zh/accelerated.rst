@@ -309,3 +309,30 @@ Ising 晶格近邻关联对耦合强度的一阶导数。双方的关联值与�
 对可训练的 PyTorch 格点张量，可以在 ``torch_mps.local_witness2`` 中传入
 ``checkpoint=True``。反向传播时分段重算环境，以额外的计算时间换取更低的
 显存峰值。NVIDIA L4 上的实测结果见 ``benchmarks/BONDS.md``。
+
+在 CUDA 上计算所有子系统
+------------------------
+
+对同一输入态扫描多组末端退极化概率时，可以复用支集表。
+计算结果保留在当前 GPU 上。最低位表示第 0 个格点。
+掩码 5 选择格点 0 和 2，第 0 行对应空子系统。
+
+.. code-block:: python
+
+   import cupy as cp
+   import magicq as mq
+   from magicq import gpu
+
+   state = mq.State.plus(3)
+   mq.Circuit(3).t(0).cnot(0, 2).apply(state)
+   data = cp.asarray(state.amplitudes())
+   table = gpu.support_moments(data)
+   for p in (0., .05, .1):
+       result = table.moments([p, 0., p])
+       print(float(result.witness2[5]))
+
+CUDA 支集表接受 1 到 20 个量子比特的单个 complex128 态矢量或密度矩阵。
+密度矩阵的存储开销仍随量子比特数指数增长。工作区上限包括分组累加与 Walsh 变换的临时存储。
+输入、验证、后端归约、输出和 CUDA 内存池须单独计入。
+并发加法顺序可能改变末位舍入，判断见证量符号时须设置容差。
+使用 CPU 时，``mq.support_moments(state).region(5)`` 可只计算一个掩码的结果。

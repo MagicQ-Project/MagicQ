@@ -3,7 +3,7 @@
 
 建议在独立环境中安装 `PyPI 发行版 <https://pypi.org/project/magicq/0.7.0/>`_。
 预编译的 Python 包包含 C++17 内核，pip 会一并安装 NumPy。
-普通 CPU 就能运行 :doc:`quickstart` 中的 Python 示例。
+普通 CPU 就能运行 :doc:`quickstart` 的第一个示例。要使用新增的支集表和区间查询，请 :ref:`从源码安装 0.8.0 <zh-source>`。
 
 Python 包
 ---------
@@ -50,7 +50,7 @@ NVIDIA 用户根据驱动和工具链只选一种 CuPy。需要自动微分时�
 * 64 位 Windows。
 
 wheel 无需编译器，pip 会同时安装 NumPy。在其他平台上可以尝试从源码构建（见
-`从源码构建 Python 模块`_），但这些平台不在测试范围内。自由线程 CPython 未经测试。
+:ref:`zh-source`），但这些平台不在测试范围内。自由线程 CPython 未经测试。
 
 较旧 Linux 上的 NumPy
 ~~~~~~~~~~~~~~~~~~~~~
@@ -82,7 +82,7 @@ C++ 库、测试与程序
 
 .. code-block:: sh
 
-   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
+   git clone https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
    cmake --build build --parallel 4
@@ -128,13 +128,15 @@ C++ 库、测试与程序
    :language: cmake
    :caption: tests/consumer/CMakeLists.txt
 
-``find_package(MagicQ 0.7 CONFIG REQUIRED)`` 还会要求兼容的版本；该软件包接受任何 0.7.x。若通过
+``find_package(MagicQ 0.8 CONFIG REQUIRED)`` 还会要求兼容的版本；该软件包接受任何 0.8.x。若通过
 ``add_subdirectory`` 或 ``FetchContent`` 引入，MagicQ 只构建库本身，除非设置了上面的选项。
 
-从源码构建 Python 模块
-----------------------
+.. _zh-source:
 
-在有合适 wheel 的平台上，从源码构建是可选的。该模块需要 Python 3.9 或更高版本以及 NumPy。pip 使用
+从源码安装 MagicQ 0.8.0
+-----------------------------
+
+建议为源码版新建虚拟环境。该模块需要 Python 3.9 或更高版本以及 NumPy。pip 使用
 scikit-build-core 和 nanobind（作为构建依赖自动下载）以及同一个 C++17 编译器从源码构建它。构建还需要
 Python 开发头文件。多数 Linux 发行版把它们放在单独的软件包里，例如 Debian 和 Ubuntu 上的
 ``python3-dev``、Fedora 和 RHEL 上的 ``python3-devel``；未安装时 CMake 会报错
@@ -142,10 +144,10 @@ Python 开发头文件。多数 Linux 发行版把它们放在单独的软件包
 
 .. code-block:: sh
 
-   git clone --branch v0.7.0 https://github.com/MagicQ-Project/MagicQ.git
+   git clone https://github.com/MagicQ-Project/MagicQ.git
    cd MagicQ
    python -m pip install .
-   python -c "import magicq; print(magicq.__version__)"
+   python -c "import magicq as mq; print(mq.__version__); print(mq.interval_moments)"
 
 若要用 PyPI 上的源码分发包构建，而不是安装 wheel，请运行
 ``python -m pip install --no-binary magicq magicq``。
